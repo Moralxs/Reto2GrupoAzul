@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú común para Inicio y Clientes. Java abre/cierra el bloque de opciones. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/menuLateral"
+    android:layout_width="48dp" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <Button android:id="@+id/btnMenu" android:layout_width="match_parent"
+        android:layout_height="48dp" android:minWidth="0dp" android:padding="0dp"
+        android:text="☰" android:contentDescription="Abrir o cerrar menú" />
+    <LinearLayout android:id="@+id/opcionesMenu" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <Button android:id="@+id/btnInicio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Inicio"/>
+        <Button android:id="@+id/button6" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Productos"/>
+        <Button android:id="@+id/button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ventas"/>
+        <Button android:id="@+id/button3" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Clientes"/>
+        <Button android:id="@+id/button2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pedidos"/>
+    </LinearLayout>
+</LinearLayout>
