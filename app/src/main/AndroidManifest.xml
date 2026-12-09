@@ -25,6 +25,8 @@
             android:name=".Iniciarsesion"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Pantalla interna de gestion de clientes. -->
+        <activity android:name=".ClientesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

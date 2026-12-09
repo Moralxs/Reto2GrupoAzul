@@ -3,6 +3,7 @@ package com.example.reto1azul;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.MotionEvent;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -15,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     private TextView tvSaludo;
+    private MenuLateral menu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         tvSaludo = findViewById(R.id.tvSaludo);
+        // Inicializamos el menu compartido con Clientes.
+        menu = new MenuLateral(this);
 
         // Si venimos del login, mostramos el saludo
         mostrarSaludo(getIntent().getStringExtra("nombre_usuario"));
@@ -53,6 +57,13 @@ public class MainActivity extends AppCompatActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         mostrarSaludo(intent.getStringExtra("nombre_usuario"));
+    }
+
+    // El controlador abre el menu al acercar el raton al borde izquierdo.
+    @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (menu != null) menu.procesarRaton(event);
+        return super.dispatchGenericMotionEvent(event);
     }
 
     private void mostrarSaludo(String nombre) {

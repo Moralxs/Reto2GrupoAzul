@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La pantalla comparte el tema y el menú de la aplicación original. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainClientes" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="horizontal">
+    <include layout="@layout/menu_lateral"/>
+    <!-- El contenido tiene scroll para que también quepa en móviles pequeños. -->
+    <ScrollView android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="DecaSport" android:textStyle="bold" android:textSize="20sp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Clientes" android:textStyle="bold" android:textSize="28sp" android:layout_marginTop="8dp"/>
+            <TextView android:id="@+id/totalClientes" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="18sp" android:padding="8dp"/>
+            <Button android:id="@+id/agregarCliente" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Agregar cliente"/>
+            <Button android:id="@+id/eliminarCliente" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Eliminar cliente"/>
+            <Button android:id="@+id/verTodos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ver todos"/>
+            <EditText android:id="@+id/buscarCliente" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Buscar por nombre o ID"
+                android:inputType="text" android:singleLine="true"/>
+            <TextView android:id="@+id/tituloLista" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textStyle="bold" android:padding="8dp"/>
+            <!-- Java añade una fila por cliente que coincide con la búsqueda. -->
+            <LinearLayout android:id="@+id/listaClientes" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

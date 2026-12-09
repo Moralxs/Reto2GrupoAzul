@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Este XML sirve tanto para crear clientes como para editar los existentes. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nombre"/>
+        <EditText android:id="@+id/campo_nombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPersonName" android:singleLine="true"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dirección"/>
+        <EditText android:id="@+id/campo_direccion" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPostalAddress" android:singleLine="true"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Teléfono"/>
+        <EditText android:id="@+id/campo_telefono" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="phone" android:singleLine="true"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Email"/>
+        <EditText android:id="@+id/campo_email" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textEmailAddress" android:singleLine="true"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Empresa"/>
+        <EditText android:id="@+id/campo_empresa" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:singleLine="true"/>
+    </LinearLayout>
+</ScrollView>
