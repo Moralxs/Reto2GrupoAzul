@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#E3F2FD"
+    android:padding="20dp">
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Agenda DecaSport"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:textColor="#1768C5"
+        android:gravity="center"
+        android:padding="20dp"/>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gestiona tus reuniones y actividades"
+        android:textSize="15sp"
+        android:textColor="#263B59"
+        android:gravity="center"
+        android:padding="10dp"/>
+
+
+    <EditText
+        android:id="@+id/txtTitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Título del evento"
+        android:inputType="text"
+        android:padding="12dp"
+        android:background="@android:drawable/edit_text"/>
+
+
+    <EditText
+        android:id="@+id/txtLugar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Lugar de la reunión"
+        android:inputType="text"
+        android:layout_marginTop="12dp"
+        android:padding="12dp"
+        android:background="@android:drawable/edit_text"/>
+
+
+    <Button
+        android:id="@+id/btnAnadirEvento"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="+ Añadir evento"
+        android:textAllCaps="false"
+        android:layout_marginTop="25dp"
+        android:backgroundTint="#1768C5"
+        android:textColor="#FFFFFF"/>
+
+
+    <Button
+        android:id="@+id/btnAbrirCalendario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Abrir Google Calendar"
+        android:textAllCaps="false"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#1768C5"
+        android:textColor="#FFFFFF"/>
+
+
+    <activity
+        android:name=".CalendarActivity"
+        android:exported="false"/>
+
+
+    <Button
+        android:id="@+id/btnAgenda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Agenda"
+        android:textAllCaps="false"
+        android:backgroundTint="#1768C5"
+        android:textColor="#FFFFFF"/>
+
+</LinearLayout>
