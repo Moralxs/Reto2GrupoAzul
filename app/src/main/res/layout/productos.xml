@@ -7,17 +7,13 @@
     android:orientation="vertical"
     android:background="#E3F2FD">
 
-
     <!-- CABECERA -->
-
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="10dp">
-
 
         <TextView
             android:id="@+id/txtCesta"
@@ -27,7 +23,6 @@
             android:textColor="#1768C5"
             android:textStyle="bold"
             android:textSize="15sp"/>
-
 
         <TextView
             android:layout_width="0dp"
@@ -39,21 +34,16 @@
             android:textStyle="bold"
             android:textSize="23sp"/>
 
-
         <ImageView
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:src="@drawable/logotipo_deportivo_decasport_en_movimiento"
+            android:src="@drawable/decasport"
             android:scaleType="fitCenter"
             android:contentDescription="Logo DecaSport"/>
 
-
     </LinearLayout>
 
-
     <!-- TITULO -->
-
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -63,129 +53,33 @@
         android:textStyle="bold"
         android:padding="12dp"/>
 
-
     <!-- CONTENIDO -->
-
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:baselineAligned="false">
 
-
-        <!-- MENU LATERAL -->
-
-
-        <LinearLayout
-            android:layout_width="105dp"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:background="#FFFFFF"
-            android:padding="5dp">
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Deportes"
-                android:textSize="14sp"
-                android:textColor="#1768C5"
-                android:textStyle="bold"
-                android:padding="12dp"/>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Fitness"
-                android:textSize="14sp"
-                android:textColor="#263B59"
-                android:padding="12dp"/>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Outdoor"
-                android:textSize="14sp"
-                android:textColor="#263B59"
-                android:padding="12dp"/>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Ciclismo"
-                android:textSize="14sp"
-                android:textColor="#263B59"
-                android:padding="12dp"/>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Running"
-                android:textSize="14sp"
-                android:textColor="#263B59"
-                android:padding="12dp"/>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Natación"
-                android:textSize="14sp"
-                android:textColor="#263B59"
-                android:padding="12dp"/>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Tenis"
-                android:textSize="14sp"
-                android:textColor="#263B59"
-                android:padding="12dp"/>
-
-
-        </LinearLayout>
-
-
-        <ImageView
-            android:id="@+id/imageView3"
-            android:layout_width="wrap_content"
-            android:layout_height="281dp"
-            android:layout_weight="1"
-            app:srcCompat="@drawable/bici" />
-
-
-        <ImageView
-            android:id="@+id/imageView7"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            app:srcCompat="@drawable/images__1_" />
-
+        <!-- MENU LATERAL RETRACTIL -->
+        <include layout="@layout/menu_lateral" />
 
         <!-- LISTADO DE PRODUCTOS -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fillViewport="true">
 
+            <LinearLayout
+                android:id="@+id/listaProductos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp" />
+
+        </ScrollView>
 
     </LinearLayout>
-
-
-    <!-- BARRA INFERIOR -->
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="#FFFFFF"
-        android:gravity="center"
-        android:orientation="horizontal">
-
-
-    </LinearLayout>
-
 
 </LinearLayout>

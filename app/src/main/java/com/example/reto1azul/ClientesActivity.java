@@ -162,6 +162,8 @@ public class ClientesActivity extends AppCompatActivity {
         if (mostrados == 0) {
             TextView vacio = new TextView(this);
             vacio.setText("No se encontraron clientes");
+            vacio.setTextColor(0xFF263B59);
+            vacio.setPadding(16, 16, 16, 16);
             lista.addView(vacio);
         }
     }

@@ -18,22 +18,60 @@ public class MenuLateral {
         menu = activity.findViewById(R.id.menuLateral);
         opciones = activity.findViewById(R.id.opcionesMenu);
 
+        if (menu == null || opciones == null) return;
+
         // En una pantalla táctil se abre o se cierra mediante el botón.
-        activity.findViewById(R.id.btnMenu).setOnClickListener(v -> cambiar(!abierto));
-        activity.findViewById(R.id.btnInicio).setOnClickListener(v -> {
-            if (!(activity instanceof MainActivity)) activity.finish();
-            else cambiar(false);
-        });
-        activity.findViewById(R.id.button3).setOnClickListener(v -> {
-            if (!(activity instanceof ClientesActivity)) {
-                activity.startActivity(new Intent(activity, ClientesActivity.class));
-                cambiar(false);
-            } else cambiar(false);
-        });
-        // Las otras pantallas todavía no existen en el proyecto original.
-        for (int id : new int[]{R.id.button6, R.id.button, R.id.button2}) {
-            activity.findViewById(id).setOnClickListener(v ->
-                Toast.makeText(activity, "Sección pendiente de implementar", Toast.LENGTH_SHORT).show());
+        View btnMenu = activity.findViewById(R.id.btnMenu);
+        if (btnMenu != null) {
+            btnMenu.setOnClickListener(v -> cambiar(!abierto));
+        }
+
+        View btnInicio = activity.findViewById(R.id.btnInicio);
+        if (btnInicio != null) {
+            btnInicio.setOnClickListener(v -> {
+                if (!(activity instanceof MainActivity)) {
+                    Intent intent = new Intent(activity, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    activity.startActivity(intent);
+                    activity.finish();
+                } else cambiar(false);
+            });
+        }
+
+        View btnProductos = activity.findViewById(R.id.button6);
+        if (btnProductos != null) {
+            btnProductos.setOnClickListener(v -> {
+                if (!(activity instanceof Productos)) {
+                    activity.startActivity(new Intent(activity, Productos.class));
+                    cambiar(false);
+                } else cambiar(false);
+            });
+        }
+
+        View btnAgenda = activity.findViewById(R.id.button);
+        if (btnAgenda != null) {
+            btnAgenda.setOnClickListener(v -> {
+                if (!(activity instanceof Agenda)) {
+                    activity.startActivity(new Intent(activity, Agenda.class));
+                    cambiar(false);
+                } else cambiar(false);
+            });
+        }
+
+        View btnClientes = activity.findViewById(R.id.button3);
+        if (btnClientes != null) {
+            btnClientes.setOnClickListener(v -> {
+                if (!(activity instanceof ClientesActivity)) {
+                    activity.startActivity(new Intent(activity, ClientesActivity.class));
+                    cambiar(false);
+                } else cambiar(false);
+            });
+        }
+
+        View btnPedidos = activity.findViewById(R.id.button2);
+        if (btnPedidos != null) {
+            btnPedidos.setOnClickListener(v ->
+                Toast.makeText(activity, "Sección de pedidos pendiente de implementar", Toast.LENGTH_SHORT).show());
         }
     }
 
@@ -43,6 +81,7 @@ public class MenuLateral {
     }
 
     private void cambiar(boolean abrir) {
+        if (opciones == null || menu == null) return;
         if (abierto == abrir) return;
         abierto = abrir;
         opciones.setVisibility(abrir ? View.VISIBLE : View.GONE);
@@ -54,6 +93,7 @@ public class MenuLateral {
     // La Activity recibe el movimiento del ratón incluso encima de los botones.
     // Si sale del área del menú, se vuelve a esconder automáticamente.
     public void procesarRaton(MotionEvent event) {
+        if (menu == null) return;
         int accion = event.getActionMasked();
         if (accion == MotionEvent.ACTION_HOVER_EXIT) {
             cambiar(false);

@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Reto 1 Azul</string>
+    <string-array name="menu_options">
+        <item>Inicio</item>
+        <item>Productos</item>
+        <item>Ventas</item>
+        <item>Clientes</item>
+        <item>Pedidos</item>
+    </string-array>
 </resources>
