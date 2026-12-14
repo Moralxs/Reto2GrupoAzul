@@ -2,3 +2,5 @@ API/node_modules/
 API/package-lock.json
 .idea/
 *.iml
+API/.env
+API/exportaciones/
