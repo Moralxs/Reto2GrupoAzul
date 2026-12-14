@@ -1,2 +1,4 @@
 API/node_modules/
 API/package-lock.json
+.idea/
+*.iml
