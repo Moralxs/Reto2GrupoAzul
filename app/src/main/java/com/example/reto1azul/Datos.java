@@ -20,8 +20,7 @@ final class Datos {
     private static class Base extends SQLiteOpenHelper {
         final Context app;
         Base(Context app) {
-            // Versión 3: catálogo con tipo y existencias (assets/catalogo.sql).
-            super(app, "decasport.db", null, 3);
+            super(app, "decasport.db", null, 4);
             this.app = app;
         }
 
@@ -36,6 +35,7 @@ final class Datos {
             columnasMoviles(db);
             ejecutar(db, "catalogo.sql");
             importar(db);
+            crearPedidoDemoMarta(db);
         }
 
         // Lee un script de assets y ejecuta sus sentencias una a una (execSQL solo admite una).
@@ -103,10 +103,22 @@ final class Datos {
                     new Object[]{"Zapatillas deportivas cómodas y ligeras, perfectas para entrenamientos y actividades al aire libre."});
         }
 
+        // Se ejecuta una vez al instalar o actualizar la base.
+        private void crearPedidoDemoMarta(SQLiteDatabase db) {
+            db.execSQL("INSERT INTO ventas(cliente_id,usuario_id,fecha,estado,base_imponible,total,titulo,nota,partner) " +
+                    "SELECT c.id,u.id,strftime('%d/%m/%Y','now','localtime'),'CONFIRMADA',p.precio_venta," +
+                    "p.precio_venta,p.nombre,'Pedido de prueba: 1 unidad',c.razon_social " +
+                    "FROM usuarios u JOIN clientes c ON c.id=u.cliente_id " +
+                    "JOIN productos p ON p.sku='BIC-001' WHERE u.username='marta' AND u.activo=1 " +
+                    "AND NOT EXISTS (SELECT 1 FROM ventas v WHERE v.cliente_id=c.id AND v.usuario_id=u.id " +
+                    "AND v.nota='Pedido de prueba: 1 unidad')");
+        }
+
         public void onUpgrade(SQLiteDatabase db,int from,int to) {
             // Los móviles que ya tenían la base la actualizan sin perder sus datos.
             if (from<2) columnasMoviles(db);
             if (from<3) ejecutar(db, "catalogo.sql");
+            if (from<4) crearPedidoDemoMarta(db);
         }
     }
 
@@ -152,8 +164,22 @@ final class Datos {
         }
     }
 
+    private static final String CUENTA =
+            " FROM usuarios u JOIN roles r ON r.id=u.rol_id WHERE u.id=? AND u.activo=1";
+
+    boolean puedeGestionarClientes() {
+        return numero("SELECT count(*)" + CUENTA + " AND r.nombre <> 'CLIENTE'", usuario) == 1;
+    }
+
+    void ocultarCliente(int id) {
+        if (puedeGestionarClientes()) {
+            db.execSQL("UPDATE clientes SET visible=0 WHERE id=?", new Object[]{id});
+        }
+    }
+
     ArrayList<Cliente> clientes() {
         ArrayList<Cliente> lista=new ArrayList<>();
+        if (!puedeGestionarClientes()) return lista;
         try (Cursor c=consultar("SELECT id,coalesce(contacto,razon_social),coalesce(direccion,''),"+
                 "coalesce(telefono,''),coalesce(email,''),razon_social FROM clientes WHERE visible=1 ORDER BY id DESC")) {
             while(c.moveToNext()) lista.add(new Cliente(c.getInt(0),c.getString(1),c.getString(2),
@@ -163,6 +189,7 @@ final class Datos {
     }
 
     void guardar(Cliente c,boolean nuevo) {
+        if (!puedeGestionarClientes()) return;
         android.content.ContentValues valores=new android.content.ContentValues();
         valores.put("razon_social",c.nom_empresa);
         valores.put("contacto",c.nombre);
@@ -188,26 +215,50 @@ final class Datos {
         }
         long cliente = DatabaseUtils.longForQuery(db,
                 "SELECT id FROM clientes WHERE razon_social=? ORDER BY visible DESC,id LIMIT 1",nombre);
+        insertarVenta(db,usuario,p,cliente,p.partner);
+    }
+
+    private static void insertarVenta(SQLiteDatabase db, long usuario, Pedido p, long cliente, String partner) {
         long total = Math.round(p.total*100);
         db.execSQL("INSERT INTO ventas(id,cliente_id,usuario_id,fecha,estado,base_imponible,total,titulo,nota,partner) "+
                 "VALUES(?,?,?,?,'CONFIRMADA',?,?,?,?,?)",
-                new Object[]{p.numero,cliente,usuario,p.fecha,total,total,p.nombre,p.descripcion,p.partner});
+                new Object[]{p.numero,cliente,usuario,p.fecha,total,total,p.nombre,p.descripcion,partner});
     }
 
-    void guardarPedido(Pedido pedido) {
+    boolean guardarPedido(Pedido pedido) {
         db.beginTransaction();
         try {
-            insertar(db,usuario,pedido);
+            if (puedeGestionarClientes()) {
+                insertar(db,usuario,pedido);
+            } else {
+                String sql = "SELECT c.id,c.razon_social FROM clientes c JOIN usuarios u ON u.cliente_id=c.id " +
+                        "JOIN roles r ON r.id=u.rol_id WHERE u.id=? AND u.activo=1 AND r.nombre='CLIENTE' AND c.visible=1";
+                try (Cursor cuenta = consultar(sql, usuario)) {
+                    if (!cuenta.moveToFirst()) return false;
+                    insertarVenta(db, usuario, pedido, cuenta.getLong(0), cuenta.getString(1));
+                }
+            }
             db.setTransactionSuccessful();
+            return true;
         } finally {
             db.endTransaction();
         }
     }
 
+    // El propietario es el cliente de la venta, aunque la registre un comercial.
+    private static final String PERMISO_PEDIDO =
+            "EXISTS (SELECT 1" + CUENTA + " AND (r.nombre <> 'CLIENTE' OR u.cliente_id=ventas.cliente_id))";
+
+    boolean eliminarPedido(int numero) {
+        return db.delete("ventas", "id=? AND estado='CONFIRMADA' AND " + PERMISO_PEDIDO,
+                new String[]{String.valueOf(numero), String.valueOf(usuario)}) == 1;
+    }
+
     void cargarPedidos(ArrayList<Pedido> pedidos) {
-        try (Cursor c=consultar("SELECT v.id,coalesce(v.titulo,'Pedido #'||v.id),coalesce(v.nota,''),v.fecha,"+
-                "coalesce(v.partner,c.razon_social),v.total FROM ventas v JOIN clientes c ON v.cliente_id=c.id "+
-                "WHERE v.estado='CONFIRMADA' ORDER BY v.id DESC")) {
+        pedidos.clear();
+        try (Cursor c=consultar("SELECT ventas.id,coalesce(titulo,'Pedido #'||ventas.id),coalesce(nota,''),fecha,"+
+                "coalesce(partner,c.razon_social),total FROM ventas JOIN clientes c ON ventas.cliente_id=c.id "+
+                "WHERE estado='CONFIRMADA' AND " + PERMISO_PEDIDO + " ORDER BY ventas.id DESC", usuario)) {
             while(c.moveToNext()) {
                 pedidos.add(new Pedido(c.getInt(0),c.getString(1),c.getString(2),c.getString(3),c.getString(4),c.getLong(5)/100.0));
             }

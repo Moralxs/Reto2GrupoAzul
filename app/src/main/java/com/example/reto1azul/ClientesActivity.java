@@ -47,6 +47,10 @@ public class ClientesActivity extends AppCompatActivity {
         total = findViewById(R.id.totalClientes);
         titulo = findViewById(R.id.tituloLista);
         datos = new Datos(this);
+        if (!datos.puedeGestionarClientes()) {
+            finish();
+            return;
+        }
         cargarClientes();
 
         // Cada botón cambia el modo de la lista o abre el formulario.
@@ -190,7 +194,7 @@ public class ClientesActivity extends AppCompatActivity {
                 .setMessage("¿Seguro que quieres eliminar a " + c.nombre + " (ID " + c.id + ")?")
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Eliminar", (d, w) -> {
-                    datos.db.execSQL("UPDATE clientes SET visible=0 WHERE id=?", new Object[]{c.id});
+                    datos.ocultarCliente(c.id);
                     cargarClientes();
                     mostrarClientes();
                     Toast.makeText(this, "Cliente eliminado", Toast.LENGTH_SHORT).show();

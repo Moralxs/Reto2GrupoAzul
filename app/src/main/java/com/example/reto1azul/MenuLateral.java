@@ -89,7 +89,11 @@ public class MenuLateral {
 
         irA(R.id.button6, Productos.class);
         irA(R.id.button, Agenda.class);
-        irA(R.id.button3, ClientesActivity.class);
+        if (new Datos(activity).puedeGestionarClientes()) {
+            irA(R.id.button3, ClientesActivity.class);
+        } else {
+            raiz.findViewById(R.id.button3).setVisibility(View.GONE);
+        }
         irA(R.id.button2, Pedidos.class);
 
         // Cerrar sesión: borra el usuario y vuelve a la pantalla de inicio de sesión.

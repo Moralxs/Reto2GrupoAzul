@@ -24,7 +24,7 @@ import java.util.Locale;
 /** Pantalla de pedidos: registrar un pedido nuevo y consultar los ya registrados. */
 public class Pedidos extends AppCompatActivity {
     private static final Locale ES = Locale.forLanguageTag("es-ES");
-    // Mientras no haya conexión con la API, los pedidos nuevos se asignan a DecaSport.
+    // Partner predeterminado para pedidos internos.
     private static final String PARTNER_POR_DEFECTO = "DecaSport";
 
     private final ArrayList<Pedido> pedidos = new ArrayList<>();
@@ -140,10 +140,13 @@ public class Pedidos extends AppCompatActivity {
         }
 
         String hoy = new SimpleDateFormat("dd/MM/yyyy", ES).format(new Date());
-        Pedido nuevo = new Pedido(siguienteNumero++, valor(nombre), valor(descripcion),
+        Pedido nuevo = new Pedido(siguienteNumero, valor(nombre), valor(descripcion),
                 hoy, PARTNER_POR_DEFECTO, importe);
-        datos.guardarPedido(nuevo);
-        pedidos.add(0, nuevo);
+        if (!datos.guardarPedido(nuevo)) {
+            Toast.makeText(this, "La cuenta necesita un cliente activo asociado", Toast.LENGTH_LONG).show();
+            return;
+        }
+        cargarPedidos();
         limpiar();
         mostrarPedidos();
         Toast.makeText(this, "Pedido #" + nuevo.numero + " registrado", Toast.LENGTH_SHORT).show();
@@ -163,10 +166,10 @@ public class Pedidos extends AppCompatActivity {
                 .setMessage("¿Seguro que quieres eliminar el pedido #" + p.numero + " (" + p.nombre + ")?")
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Eliminar", (d, w) -> {
-                    datos.db.delete("ventas", "id=?", new String[]{String.valueOf(p.numero)});
-                    pedidos.remove(p);
+                    boolean eliminado = datos.eliminarPedido(p.numero);
+                    cargarPedidos();
                     mostrarPedidos();
-                    Toast.makeText(this, "Pedido eliminado", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, eliminado ? "Pedido eliminado" : "Pedido no disponible", Toast.LENGTH_SHORT).show();
                 }).show();
     }
 
