@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cabecera de la pantalla de pedidos, igual que la de Clientes y Productos.
+     El paddingStart deja sitio al botón ☰ del menú lateral. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="65dp"
+    android:paddingStart="64dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/totalPedidos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total de pedidos: 0"
+        android:textColor="#1768C5"
+        android:textStyle="bold"
+        android:textSize="15sp"/>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="DECASPORT"
+        android:textColor="#1768C5"
+        android:textStyle="bold"
+        android:textSize="23sp"/>
+
+    <ImageView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/decasport"
+        android:scaleType="fitCenter"
+        android:contentDescription="Logo DecaSport"/>
+
+</LinearLayout>

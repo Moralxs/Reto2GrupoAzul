@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila del listado de pedidos: Nº, fecha, partner, total y botón de opciones (⋯). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="#FFFFFF"
+    android:paddingStart="10dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
+    android:layout_marginTop="1dp"
+    android:minHeight="52dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/filaNumeroPedido"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.8"
+        android:textColor="#1768C5"
+        android:textStyle="bold"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/filaFechaPedido"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.4"
+        android:textColor="#263B59"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/filaPartnerPedido"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.4"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="#263B59"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/filaTotalPedido"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.3"
+        android:gravity="end"
+        android:textColor="#263B59"
+        android:textStyle="bold"
+        android:textSize="14sp"/>
+
+    <Button
+        android:id="@+id/filaOpcionesPedido"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="⋯"
+        android:textColor="#1768C5"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:contentDescription="Opciones del pedido"/>
+
+</LinearLayout>
