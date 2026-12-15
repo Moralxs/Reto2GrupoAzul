@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
-    android:background="#E3F2FD">
+    android:background="@color/light_blue_background">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -16,19 +16,19 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Agenda DecaSport"
-            android:textSize="25sp"
+            android:text="@string/titulo_agenda"
+            android:textSize="@dimen/texto_grande"
             android:textStyle="bold"
-            android:textColor="#1768C5"
+            android:textColor="@color/azul_decasport"
             android:gravity="center"
             android:padding="10dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Gestiona tus reuniones y actividades"
-            android:textSize="15sp"
-            android:textColor="#263B59"
+            android:text="@string/subtitulo_agenda"
+            android:textSize="@dimen/texto_boton"
+            android:textColor="@color/azul_oscuro"
             android:gravity="center"
             android:padding="10dp"/>
 
@@ -36,50 +36,50 @@
             android:id="@+id/txtTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Título del evento"
+            android:hint="@string/hint_titulo_evento"
             android:inputType="text"
-            android:padding="12dp"
+            android:padding="@dimen/margen_medio"
             android:background="@android:drawable/edit_text"/>
 
         <EditText
             android:id="@+id/txtLugar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Lugar de la reunión"
+            android:hint="@string/hint_lugar_reunion"
             android:inputType="text"
-            android:layout_marginTop="12dp"
-            android:padding="12dp"
+            android:layout_marginTop="@dimen/margen_medio"
+            android:padding="@dimen/margen_medio"
             android:background="@android:drawable/edit_text"/>
 
         <Button
             android:id="@+id/btnAnadirEvento"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="+ Añadir evento"
+            android:text="@string/btn_anadir_evento"
             android:textAllCaps="false"
             android:layout_marginTop="25dp"
-            android:backgroundTint="#1768C5"
-            android:textColor="#FFFFFF"/>
+            android:backgroundTint="@color/azul_decasport"
+            android:textColor="@color/white"/>
 
         <Button
             android:id="@+id/btnAbrirCalendario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Abrir Google Calendar"
+            android:text="@string/btn_abrir_calendar"
             android:textAllCaps="false"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="#1768C5"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginTop="@dimen/margen_medio"
+            android:backgroundTint="@color/azul_decasport"
+            android:textColor="@color/white"/>
 
         <Button
             android:id="@+id/btnAgenda"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Volver al Inicio"
+            android:text="@string/btn_volver_inicio"
             android:textAllCaps="false"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="#1768C5"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginTop="@dimen/margen_medio"
+            android:backgroundTint="@color/azul_decasport"
+            android:textColor="@color/white"/>
 
     </LinearLayout>
 

@@ -11,7 +11,7 @@
         android:id="@+id/menuFondo"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#66000000"
+        android:background="@color/fondo_oscurecido"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone" />
@@ -22,13 +22,13 @@
         android:layout_width="240dp"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="#263B59"
+        android:background="@color/azul_oscuro"
         android:elevation="16dp"
         android:clickable="true"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
+        android:paddingStart="@dimen/margen_medio"
+        android:paddingEnd="@dimen/margen_medio"
         android:paddingTop="64dp"
-        android:paddingBottom="16dp"
+        android:paddingBottom="@dimen/margen_grande"
         android:visibility="gone">
 
         <LinearLayout
@@ -41,60 +41,60 @@
                 android:id="@+id/btnInicio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:backgroundTint="#1768C5"
-                android:text="Inicio"
+                android:layout_marginBottom="@dimen/margen_pequeno"
+                android:backgroundTint="@color/azul_decasport"
+                android:text="@string/menu_inicio"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/white" />
 
             <Button
                 android:id="@+id/button6"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:backgroundTint="#1768C5"
-                android:text="Productos"
+                android:layout_marginBottom="@dimen/margen_pequeno"
+                android:backgroundTint="@color/azul_decasport"
+                android:text="@string/menu_productos"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/white" />
 
             <Button
                 android:id="@+id/button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:backgroundTint="#1768C5"
-                android:text="Ventas"
+                android:layout_marginBottom="@dimen/margen_pequeno"
+                android:backgroundTint="@color/azul_decasport"
+                android:text="@string/menu_agenda"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/white" />
 
             <Button
                 android:id="@+id/button3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:backgroundTint="#1768C5"
-                android:text="Clientes"
+                android:layout_marginBottom="@dimen/margen_pequeno"
+                android:backgroundTint="@color/azul_decasport"
+                android:text="@string/menu_clientes"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/white" />
 
             <Button
                 android:id="@+id/button2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#1768C5"
-                android:text="Pedidos"
+                android:backgroundTint="@color/azul_decasport"
+                android:text="@string/menu_pedidos"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/white" />
 
             <Button
                 android:id="@+id/btnExportar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:backgroundTint="#1768C5"
-                android:text="Exportar cambios"
+                android:backgroundTint="@color/azul_decasport"
+                android:text="@string/menu_exportar"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/white" />
         </LinearLayout>
 
         <!-- Empuja saludo y cierre de sesión hacia la parte inferior -->
@@ -107,9 +107,9 @@
             android:id="@+id/tvSaludoMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:layout_marginBottom="@dimen/margen_pequeno"
+            android:textColor="@color/white"
+            android:textSize="@dimen/texto_medio"
             android:textStyle="bold"
             android:visibility="gone" />
 
@@ -117,10 +117,10 @@
             android:id="@+id/btnCerrarSesion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="#C62828"
-            android:text="Cerrar sesión"
+            android:backgroundTint="@color/rojo_error"
+            android:text="@string/btn_cerrar_sesion"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF" />
+            android:textColor="@color/white" />
     </LinearLayout>
 
     <!-- Botón ☰ siempre visible arriba a la izquierda (por encima del panel) -->
@@ -128,12 +128,12 @@
         android:id="@+id/btnMenu"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_margin="8dp"
+        android:layout_margin="@dimen/margen_pequeno"
         android:elevation="24dp"
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:padding="0dp"
-        android:text="☰"
-        android:contentDescription="Abrir o cerrar menú" />
+        android:text="@string/icono_menu"
+        android:contentDescription="@string/desc_menu" />
 
 </FrameLayout>

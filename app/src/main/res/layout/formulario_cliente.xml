@@ -8,13 +8,13 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp"
-        android:background="#FFFFFF">
+        android:background="@color/white">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Nombre completo"
-            android:textColor="#263B59"
+            android:text="@string/campo_nombre_completo"
+            android:textColor="@color/azul_oscuro"
             android:textStyle="bold" />
 
         <EditText
@@ -25,14 +25,14 @@
             android:singleLine="true"
             android:padding="10dp"
             android:background="@android:drawable/edit_text"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginTop="@dimen/margen_minimo"
+            android:layout_marginBottom="@dimen/margen_medio" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Dirección"
-            android:textColor="#263B59"
+            android:text="@string/campo_direccion"
+            android:textColor="@color/azul_oscuro"
             android:textStyle="bold" />
 
         <EditText
@@ -43,14 +43,14 @@
             android:singleLine="true"
             android:padding="10dp"
             android:background="@android:drawable/edit_text"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginTop="@dimen/margen_minimo"
+            android:layout_marginBottom="@dimen/margen_medio" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Teléfono"
-            android:textColor="#263B59"
+            android:text="@string/campo_telefono"
+            android:textColor="@color/azul_oscuro"
             android:textStyle="bold" />
 
         <EditText
@@ -61,14 +61,14 @@
             android:singleLine="true"
             android:padding="10dp"
             android:background="@android:drawable/edit_text"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginTop="@dimen/margen_minimo"
+            android:layout_marginBottom="@dimen/margen_medio" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Email"
-            android:textColor="#263B59"
+            android:text="@string/campo_email"
+            android:textColor="@color/azul_oscuro"
             android:textStyle="bold" />
 
         <EditText
@@ -79,14 +79,14 @@
             android:singleLine="true"
             android:padding="10dp"
             android:background="@android:drawable/edit_text"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginTop="@dimen/margen_minimo"
+            android:layout_marginBottom="@dimen/margen_medio" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Empresa"
-            android:textColor="#263B59"
+            android:text="@string/campo_empresa"
+            android:textColor="@color/azul_oscuro"
             android:textStyle="bold" />
 
         <EditText
@@ -97,7 +97,7 @@
             android:singleLine="true"
             android:padding="10dp"
             android:background="@android:drawable/edit_text"
-            android:layout_marginTop="4dp" />
+            android:layout_marginTop="@dimen/margen_minimo" />
 
     </LinearLayout>
 </ScrollView>

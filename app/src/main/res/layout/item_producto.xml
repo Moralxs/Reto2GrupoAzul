@@ -1,60 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ficha de un artículo: imagen, código, nombre, precio, existencias y descripción. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#FFFFFF"
-    android:padding="16dp"
-    android:layout_marginBottom="16dp">
+    android:background="@color/white"
+    android:padding="@dimen/margen_grande"
+    android:layout_marginBottom="@dimen/margen_grande">
 
     <ImageView
         android:id="@+id/imgProducto"
         android:layout_width="match_parent"
-        android:layout_height="180dp"
+        android:layout_height="@dimen/alto_imagen_producto"
         android:scaleType="centerInside"
-        android:contentDescription="Imagen producto" />
+        android:contentDescription="@string/desc_imagen_producto" />
+
+    <TextView
+        android:id="@+id/txtCodigo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/texto_normal"
+        android:textColor="@color/gris_texto"
+        android:layout_marginTop="@dimen/margen_medio" />
 
     <TextView
         android:id="@+id/txtNombre"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="18sp"
+        android:textSize="@dimen/texto_destacado"
         android:textStyle="bold"
-        android:textColor="#1768C5"
-        android:layout_marginTop="8dp" />
+        android:textColor="@color/azul_decasport"
+        android:layout_marginTop="@dimen/margen_minimo" />
 
-    <TextView
-        android:id="@+id/txtPrecio"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#263B59"
-        android:layout_marginTop="4dp" />
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/margen_minimo">
+
+        <TextView
+            android:id="@+id/txtPrecio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="@dimen/texto_medio"
+            android:textStyle="bold"
+            android:textColor="@color/azul_oscuro" />
+
+        <TextView
+            android:id="@+id/txtStock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/texto_normal"
+            android:textColor="@color/azul_oscuro" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/txtDescripcion"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="14sp"
-        android:textColor="#555555"
-        android:layout_marginTop="6dp" />
-
-    <LinearLayout
-        android:id="@+id/colores"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="8dp" />
+        android:textSize="@dimen/texto_normal"
+        android:textColor="@color/gris_texto"
+        android:layout_marginTop="@dimen/margen_pequeno" />
 
     <Button
         android:id="@+id/btnAnadir"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Añadir a la cesta"
+        android:text="@string/btn_anadir_cesta"
         android:textAllCaps="false"
-        android:backgroundTint="#1768C5"
-        android:textColor="#FFFFFF"
-        android:layout_marginTop="12dp" />
+        android:backgroundTint="@color/azul_decasport"
+        android:textColor="@color/white"
+        android:layout_marginTop="@dimen/margen_medio" />
 
 </LinearLayout>

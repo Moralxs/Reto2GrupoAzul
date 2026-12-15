@@ -57,6 +57,12 @@ public class Exportar extends AppCompatActivity {
         });
 
         menu = new MenuLateral(this);
+        if (isFinishing()) return; // sin sesión, MenuLateral ya ha mandado al login
+        // El registro incluye datos de todos los clientes: solo para empleados, no para clientes.
+        if (!new Datos(this).puedeGestionarClientes()) {
+            finish();
+            return;
+        }
         total = findViewById(R.id.totalCambios);
         resumen = findViewById(R.id.resumenCambios);
         destino = findViewById(R.id.destinoCorreo);
@@ -80,6 +86,7 @@ public class Exportar extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (total == null) return; // la pantalla se está cerrando por falta de sesión
         mostrar();
     }
 

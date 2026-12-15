@@ -18,7 +18,7 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="10dp"
-        android:paddingStart="64dp"
+        android:paddingStart="@dimen/espacio_boton_menu"
         android:paddingEnd="10dp">
 
         <TextView
@@ -26,17 +26,17 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="DECASPORT"
-            android:textColor="#1768C5"
+            android:text="@string/cabecera_marca"
+            android:textColor="@color/azul_decasport"
             android:textStyle="bold"
-            android:textSize="23sp" />
+            android:textSize="@dimen/texto_cabecera" />
 
         <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/ancho_logo_cabecera"
+            android:layout_height="@dimen/alto_logo_cabecera"
             android:src="@drawable/decasport"
             android:scaleType="fitCenter"
-            android:contentDescription="Logo DecaSport" />
+            android:contentDescription="@string/desc_logo" />
 
     </LinearLayout>
 
@@ -52,27 +52,65 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:padding="16dp">
+            android:padding="@dimen/margen_grande">
 
-            <ImageView
-                android:id="@+id/imageView2"
-                android:layout_width="180dp"
-                android:layout_height="180dp"
-                android:scaleType="centerInside"
-                app:srcCompat="@drawable/bici" />
+            <!-- DATOS DE LA DELEGACIÓN. Teléfono y email se pulsan (ver MainActivity). -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/margen_medio"
+                android:background="@color/light_blue_background">
 
-            <ImageView
-                android:id="@+id/imageView"
-                android:layout_width="180dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="12dp"
-                android:scaleType="centerInside"
-                app:srcCompat="@drawable/images__1_" />
+                <TextView
+                    android:id="@+id/txtDelegacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/delegacion_nombre"
+                    android:textColor="@color/azul_decasport"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/texto_destacado" />
+
+                <TextView
+                    android:id="@+id/txtDireccion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/delegacion_direccion"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="@dimen/texto_boton" />
+
+                <!-- minHeight 48dp: tamaño mínimo recomendado para tocar con el dedo -->
+                <TextView
+                    android:id="@+id/txtTelefono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/delegacion_telefono"
+                    android:textColor="@color/azul_decasport"
+                    android:textSize="@dimen/texto_boton"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="@string/desc_llamar" />
+
+                <TextView
+                    android:id="@+id/txtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/delegacion_email"
+                    android:textColor="@color/azul_decasport"
+                    android:textSize="@dimen/texto_boton"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="@string/desc_enviar_correo" />
+
+            </LinearLayout>
 
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:layout_marginTop="16dp">
+                android:layout_marginTop="@dimen/margen_grande">
 
                 <fragment
                     android:id="@+id/map"
@@ -85,11 +123,11 @@
                 android:id="@+id/btnMapa"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Ver ubicación de DecaSport"
+                android:layout_marginTop="@dimen/margen_pequeno"
+                android:text="@string/btn_ver_ubicacion"
                 android:textAllCaps="false"
-                android:backgroundTint="#1768C5"
-                android:textColor="#FFFFFF" />
+                android:backgroundTint="@color/azul_decasport"
+                android:textColor="@color/white" />
 
         </LinearLayout>
     </ScrollView>

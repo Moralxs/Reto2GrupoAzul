@@ -22,8 +22,9 @@ Después de cambiar `local.properties` hay que **sincronizar Gradle y volver a c
 los valores se copian en `BuildConfig` al compilar.
 
 ## Cómo funciona
-1. Cada pantalla, después de guardar sus datos, llama a `RegistroCambios.registrar(...)`.
-   El historial se guarda como JSON en SharedPreferences (`registro_cambios`).
+1. Cada pantalla, después de guardar sus datos en SQLite (`Datos`), llama a
+   `RegistroCambios.registrar(...)`. El historial va aparte, como JSON en
+   SharedPreferences (`registro_cambios`), así no hace falta cambiar la base de datos.
 2. En **Exportar cambios** se ve el resumen y los últimos 50 cambios.
 3. **Generar JSON y CSV** crea `cambios_<fecha>.json` y `cambios_<fecha>.csv` en
    `getFilesDir()/exportaciones` (solo se guarda la última exportación).
@@ -35,13 +36,16 @@ los valores se copian en `BuildConfig` al compilar.
 | Pantalla | Entidad | Acciones |
 | --- | --- | --- |
 | Clientes | `cliente` | alta, modificacion (antes/después), baja |
-| Pedidos | `pedido` | alta, baja |
-| Productos | `cesta` | alta (producto añadido a la cesta) |
+| Resumen del pedido | `pedido` | alta al confirmar (cabecera, comercial y líneas) |
+| Pedidos | `pedido` | baja |
 | Agenda | `agenda` | alta (evento enviado al calendario) |
+
+El registro es del dispositivo, no de cada usuario, e incluye datos de clientes:
+por eso **Exportar cambios** solo aparece para empleados (igual que Clientes).
 
 Para registrar algo nuevo:
 ```java
-RegistroCambios.registrar(this, "pedido", RegistroCambios.ALTA, pedido.numero, pedido.toJson());
+RegistroCambios.registrar(this, "pedido", RegistroCambios.BAJA, p.numero, p.toJson());
 RegistroCambios.registrarModificacion(this, "cliente", nuevo.id, anterior.toJson(), nuevo.toJson());
 ```
 
@@ -63,6 +67,7 @@ RegistroCambios.registrarModificacion(this, "cliente", nuevo.id, anterior.toJson
 ```
 fecha;usuario;entidad;accion;id;detalle
 2026-12-15T17:25:12+01:00;ane;cliente;modificacion;3;email: viejo@x.com → nuevo@x.com
+2026-12-15T17:31:40+01:00;ane;pedido;alta;7;numero=7 | fecha=15/12/2026 | partner=Sport Center | comercial=ane | total=659.98 | lineas=[BIC-001 Bicicleta… 1 599.99 599.99, ZAP-001 Zapatillas… 1 59.99 59.99]
 ```
 
 ## Archivos

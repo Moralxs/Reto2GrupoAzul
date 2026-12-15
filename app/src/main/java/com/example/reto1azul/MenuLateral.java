@@ -22,6 +22,7 @@ import androidx.core.view.WindowInsetsCompat;
  */
 public class MenuLateral {
     public static final String PREFS = "sesion";
+    static final String CLAVE_ID = "usuario_sqlite_id";
     public static final String CLAVE_NOMBRE = "nombre_usuario";
 
     private static final int ANCHO_PANEL_DP = 240;
@@ -35,6 +36,10 @@ public class MenuLateral {
 
     public MenuLateral(Activity activity) {
         this.activity = activity;
+
+        // Todas las pantallas internas crean el menú, así que aquí se protege toda la app:
+        // sin sesión iniciada no se puede ver ninguna pantalla, solo el login.
+        comprobarSesion(activity);
 
         // Añadimos el menú encima del contenido de la pantalla (sin tocar su layout).
         ViewGroup contenido = activity.findViewById(android.R.id.content);
@@ -84,14 +89,22 @@ public class MenuLateral {
 
         irA(R.id.button6, Productos.class);
         irA(R.id.button, Agenda.class);
-        irA(R.id.button3, ClientesActivity.class);
+        if (new Datos(activity).puedeGestionarClientes()) {
+            irA(R.id.button3, ClientesActivity.class);
+            irA(R.id.btnExportar, Exportar.class);
+        } else {
+            // Un cliente no gestiona clientes ni envía los cambios a la delegación.
+            raiz.findViewById(R.id.button3).setVisibility(View.GONE);
+            raiz.findViewById(R.id.btnExportar).setVisibility(View.GONE);
+        }
         irA(R.id.button2, Pedidos.class);
-        irA(R.id.btnExportar, Exportar.class);
 
         // Cerrar sesión: borra el usuario y vuelve a la pantalla de inicio de sesión.
         raiz.findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> {
             activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                    .edit().remove(CLAVE_NOMBRE).apply();
+                    .edit().remove(CLAVE_NOMBRE).remove(CLAVE_ID).apply();
+            // El pedido a medias era del usuario que sale: no debe verlo el siguiente.
+            Carrito.vaciar();
             Intent intent = new Intent(activity, Iniciarsesion.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             activity.startActivity(intent);
@@ -122,6 +135,17 @@ public class MenuLateral {
             return insets;
         });
         ViewCompat.requestApplyInsets(raiz);
+    }
+
+    // Si no hay usuario guardado (nadie ha iniciado sesión o se ha cerrado), se va al login.
+    // CLEAR_TASK borra las pantallas anteriores: con el botón atrás no se puede volver a ellas.
+    private static void comprobarSesion(Activity activity) {
+        if (!Datos.sesionActiva(activity)) {
+            Intent login = new Intent(activity, Iniciarsesion.class);
+            login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            activity.startActivity(login);
+            activity.finish();
+        }
     }
 
     // El nombre se guarda al iniciar sesión, así se ve igual en todas las pantallas.

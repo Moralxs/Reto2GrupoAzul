@@ -20,7 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/margen_grande">
 
             <!-- Top Header: Inicia sesión & Cerrar sesión side by side at the very top -->
             <LinearLayout
@@ -28,20 +28,20 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="end"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/margen_grande">
 
                 <Button
                     android:id="@+id/button4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Inicia sesión" />
+                    android:text="@string/btn_inicia_sesion" />
 
                 <Button
                     android:id="@+id/button5"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="Cerrar sesión" />
+                    android:layout_marginStart="@dimen/margen_medio"
+                    android:text="@string/btn_cerrar_sesion" />
 
             </LinearLayout>
 
@@ -61,17 +61,17 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="@dimen/margen_grande"
                     android:gravity="end">
 
                     <TextView
                         android:id="@+id/textView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="DecaSport"
-                        android:textSize="20sp"
+                        android:text="@string/app_name"
+                        android:textSize="@dimen/texto_subtitulo"
                         android:textStyle="bold"
-                        android:layout_marginBottom="12dp" />
+                        android:layout_marginBottom="@dimen/margen_medio" />
 
                     <ImageView
                         android:id="@+id/imageView2"
@@ -84,7 +84,7 @@
                         android:id="@+id/imageView"
                         android:layout_width="180dp"
                         android:layout_height="120dp"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/margen_medio"
                         android:scaleType="centerInside"
                         app:srcCompat="@drawable/images__1_" />
 
@@ -92,14 +92,14 @@
                         android:id="@+id/tvSaludo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textSize="16sp"
+                        android:layout_marginTop="@dimen/margen_medio"
+                        android:textSize="@dimen/texto_medio"
                         android:visibility="gone" />
 
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="220dp"
-                        android:layout_marginTop="16dp">
+                        android:layout_marginTop="@dimen/margen_grande">
 
                         <fragment
                             android:id="@+id/map"
@@ -112,11 +112,11 @@
                         android:id="@+id/btnMapa"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Ver ubicación de DecaSport"
+                        android:layout_marginTop="@dimen/margen_pequeno"
+                        android:text="@string/btn_ver_ubicacion"
                         android:textAllCaps="false"
-                        android:backgroundTint="#1768C5"
-                        android:textColor="#FFFFFF" />
+                        android:backgroundTint="@color/azul_decasport"
+                        android:textColor="@color/white" />
 
                 </LinearLayout>
 

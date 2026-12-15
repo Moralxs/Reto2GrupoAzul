@@ -1,5 +1,6 @@
 package com.example.reto1azul;
 
+import android.content.ActivityNotFoundException;
 import android.content.ContentUris;
 import android.content.Intent;
 import android.net.Uri;
@@ -10,9 +11,6 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.util.Calendar;
 
@@ -78,11 +76,11 @@ public class Agenda extends AppCompatActivity {
                     fin.getTimeInMillis()
             );
 
-            if (intent.resolveActivity(getPackageManager()) != null) {
+            try {
+                startActivity(intent);
                 // Se apunta al abrir el calendario: si el usuario cancela allí, la app no se entera.
                 registrarEvento(titulo, lugar, inicio);
-                startActivity(intent);
-            } else {
+            } catch (ActivityNotFoundException e) {
                 Toast.makeText(
                         this,
                         "No hay una aplicación de calendario disponible",
@@ -102,9 +100,9 @@ public class Agenda extends AppCompatActivity {
                     builder.build()
             );
 
-            if (intent.resolveActivity(getPackageManager()) != null) {
+            try {
                 startActivity(intent);
-            } else {
+            } catch (ActivityNotFoundException e) {
                 Toast.makeText(
                         this,
                         "No hay una aplicación de calendario disponible",
@@ -123,13 +121,13 @@ public class Agenda extends AppCompatActivity {
     }
 
     private void registrarEvento(String titulo, String lugar, Calendar inicio) {
-        JSONObject datos = new JSONObject();
+        org.json.JSONObject datos = new org.json.JSONObject();
         try {
             datos.put("titulo", titulo);
             datos.put("lugar", lugar);
             datos.put("inicio", new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm",
                     java.util.Locale.ROOT).format(inicio.getTime()));
-        } catch (JSONException e) {
+        } catch (org.json.JSONException e) {
             return;
         }
         RegistroCambios.registrar(this, "agenda", RegistroCambios.ALTA, null, datos);

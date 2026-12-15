@@ -155,10 +155,34 @@ public final class RegistroCambios {
             for (Iterator<String> it = datos.keys(); it.hasNext(); ) {
                 String campo = it.next();
                 if (texto.length() > 0) texto.append(" | ");
-                texto.append(campo).append('=').append(datos.optString(campo));
+                texto.append(campo).append('=').append(valor(datos.opt(campo)));
             }
         }
         return texto.toString();
+    }
+
+    // Las listas (p. ej. las líneas de un pedido) se escriben como [a, b, c];
+    // un objeto de la lista se resume con sus valores separados por espacios.
+    private static String valor(Object v) {
+        if (v instanceof JSONArray) {
+            JSONArray lista = (JSONArray) v;
+            StringBuilder s = new StringBuilder("[");
+            for (int i = 0; i < lista.length(); i++) {
+                if (i > 0) s.append(", ");
+                s.append(valor(lista.opt(i)));
+            }
+            return s.append(']').toString();
+        }
+        if (v instanceof JSONObject) {
+            JSONObject o = (JSONObject) v;
+            StringBuilder s = new StringBuilder();
+            for (Iterator<String> it = o.keys(); it.hasNext(); ) {
+                if (s.length() > 0) s.append(' ');
+                s.append(o.optString(it.next()));
+            }
+            return s.toString();
+        }
+        return v == null || v == JSONObject.NULL ? "" : String.valueOf(v);
     }
 
     // ---------- Auxiliares ----------
