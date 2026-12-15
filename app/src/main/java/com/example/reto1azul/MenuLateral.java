@@ -36,6 +36,10 @@ public class MenuLateral {
     public MenuLateral(Activity activity) {
         this.activity = activity;
 
+        // Todas las pantallas internas crean el menú, así que aquí se protege toda la app:
+        // sin sesión iniciada no se puede ver ninguna pantalla, solo el login.
+        comprobarSesion(activity);
+
         // Añadimos el menú encima del contenido de la pantalla (sin tocar su layout).
         ViewGroup contenido = activity.findViewById(android.R.id.content);
         View existente = contenido.findViewById(R.id.menuRaiz);
@@ -121,6 +125,19 @@ public class MenuLateral {
             return insets;
         });
         ViewCompat.requestApplyInsets(raiz);
+    }
+
+    // Si no hay usuario guardado (nadie ha iniciado sesión o se ha cerrado), se va al login.
+    // CLEAR_TASK borra las pantallas anteriores: con el botón atrás no se puede volver a ellas.
+    private static void comprobarSesion(Activity activity) {
+        String usuario = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString(CLAVE_NOMBRE, null);
+        if (usuario == null || usuario.isEmpty()) {
+            Intent login = new Intent(activity, Iniciarsesion.class);
+            login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            activity.startActivity(login);
+            activity.finish();
+        }
     }
 
     // El nombre se guarda al iniciar sesión, así se ve igual en todas las pantallas.
