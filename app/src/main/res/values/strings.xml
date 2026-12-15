@@ -11,6 +11,7 @@
     <string name="menu_agenda">Agenda</string>
     <string name="menu_clientes">Clientes</string>
     <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_exportar">Exportar cambios</string>
     <string name="icono_menu">☰</string>
     <string name="desc_menu">Abrir o cerrar menú</string>
     <string name="btn_cerrar_sesion">Cerrar sesión</string>

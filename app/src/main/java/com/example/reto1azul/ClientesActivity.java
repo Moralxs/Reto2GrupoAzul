@@ -173,6 +173,13 @@ public class ClientesActivity extends AppCompatActivity {
             datos.guardar(nuevo, anterior == null);
             cargarClientes();
             if (anterior == null) {
+                // La lista va ordenada por id descendente: el cliente recién creado es el primero.
+                Cliente creado = clientes.isEmpty() ? nuevo : clientes.get(0);
+                RegistroCambios.registrar(this, "cliente", RegistroCambios.ALTA, creado.id, creado.toJson());
+            } else {
+                RegistroCambios.registrarModificacion(this, "cliente", nuevo.id, anterior.toJson(), nuevo.toJson());
+            }
+            if (anterior == null) {
                 todos = false;
                 eliminando = false;
                 buscar.setText("");
@@ -195,6 +202,7 @@ public class ClientesActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Eliminar", (d, w) -> {
                     datos.ocultarCliente(c.id);
+                    RegistroCambios.registrar(this, "cliente", RegistroCambios.BAJA, c.id, c.toJson());
                     cargarClientes();
                     mostrarClientes();
                     Toast.makeText(this, "Cliente eliminado", Toast.LENGTH_SHORT).show();

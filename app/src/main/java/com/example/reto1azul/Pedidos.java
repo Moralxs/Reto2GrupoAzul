@@ -218,6 +218,9 @@ public class Pedidos extends AppCompatActivity {
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Eliminar", (d, w) -> {
                     boolean eliminado = datos.eliminarPedido(p.numero);
+                    if (eliminado) {
+                        RegistroCambios.registrar(this, "pedido", RegistroCambios.BAJA, p.numero, p.toJson());
+                    }
                     datos.cargarPedidos(pedidos);
                     mostrarCarrito();
                     mostrarPedidos();

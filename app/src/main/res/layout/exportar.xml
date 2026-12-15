@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla Exportar cambios: resumen del registro, generar JSON/CSV y enviarlos por correo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainExportar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#E3F2FD">
+
+    <!-- CABECERA (igual que Clientes y Pedidos; paddingStart deja sitio al botón ☰) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:paddingStart="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:id="@+id/totalCambios"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cambios: 0"
+            android:textColor="#1768C5"
+            android:textStyle="bold"
+            android:textSize="15sp"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="DECASPORT"
+            android:textColor="#1768C5"
+            android:textStyle="bold"
+            android:textSize="23sp"/>
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/decasport"
+            android:scaleType="fitCenter"
+            android:contentDescription="Logo DecaSport"/>
+
+    </LinearLayout>
+
+    <!-- TITULO -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Exportar cambios"
+        android:textColor="#263B59"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:padding="12dp"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- RESUMEN -->
+            <TextView
+                android:id="@+id/resumenCambios"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FFFFFF"
+                android:padding="12dp"
+                android:textColor="#263B59"
+                android:textSize="15sp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/destinoCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#263B59"
+                android:textSize="14sp"
+                android:padding="4dp"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- ACCIONES -->
+            <Button
+                android:id="@+id/btnGenerarArchivos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Generar JSON y CSV"
+                android:textAllCaps="false"
+                android:backgroundTint="#1768C5"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnEnviarCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enviar por correo"
+                android:textAllCaps="false"
+                android:backgroundTint="#1768C5"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnVaciarRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vaciar registro"
+                android:textAllCaps="false"
+                android:backgroundTint="#C62828"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- ESTADO DEL ENVÍO -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <ProgressBar
+                    android:id="@+id/progresoEnvio"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="8dp"
+                    android:indeterminate="true"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/estadoExportar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="#263B59"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+            <!-- ÚLTIMOS CAMBIOS -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Últimos cambios"
+                android:textColor="#263B59"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:padding="6dp"/>
+
+            <LinearLayout
+                android:id="@+id/listaCambios"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

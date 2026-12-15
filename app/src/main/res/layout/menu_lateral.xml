@@ -85,6 +85,16 @@
                 android:text="@string/menu_pedidos"
                 android:textAllCaps="false"
                 android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btnExportar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/azul_decasport"
+                android:text="@string/menu_exportar"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
         </LinearLayout>
 
         <!-- Empuja saludo y cierre de sesión hacia la parte inferior -->

@@ -78,6 +78,8 @@ public class Agenda extends AppCompatActivity {
 
             try {
                 startActivity(intent);
+                // Se apunta al abrir el calendario: si el usuario cancela allí, la app no se entera.
+                registrarEvento(titulo, lugar, inicio);
             } catch (ActivityNotFoundException e) {
                 Toast.makeText(
                         this,
@@ -116,5 +118,18 @@ public class Agenda extends AppCompatActivity {
             );
             startActivity(intent);
         });
+    }
+
+    private void registrarEvento(String titulo, String lugar, Calendar inicio) {
+        org.json.JSONObject datos = new org.json.JSONObject();
+        try {
+            datos.put("titulo", titulo);
+            datos.put("lugar", lugar);
+            datos.put("inicio", new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm",
+                    java.util.Locale.ROOT).format(inicio.getTime()));
+        } catch (org.json.JSONException e) {
+            return;
+        }
+        RegistroCambios.registrar(this, "agenda", RegistroCambios.ALTA, null, datos);
     }
 }

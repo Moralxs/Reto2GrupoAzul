@@ -16,6 +16,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 /**
  * Última pantalla del pedido: muestra la cabecera (nº, fecha, partner, comercial),
  * las líneas con código, cantidad, precio y subtotal, y el total.
@@ -130,12 +134,39 @@ public class ResumenPedido extends AppCompatActivity {
             Toast.makeText(this, R.string.pedido_no_guardado, Toast.LENGTH_LONG).show();
             return;
         }
+        registrarPedido(numero);
         Carrito.vaciar();
         Toast.makeText(this, getString(R.string.pedido_registrado, numero), Toast.LENGTH_LONG).show();
         Intent intent = new Intent(this, Pedidos.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
         finish();
+    }
+
+    // Apunta el pedido confirmado en el registro de cambios (pantalla Exportar).
+    private void registrarPedido(long numero) {
+        try {
+            JSONObject pedido = new JSONObject();
+            pedido.put("numero", numero);
+            pedido.put("fecha", Carrito.fecha());
+            pedido.put("partner", Carrito.partner());
+            pedido.put("comercial", datos.comercial());
+            pedido.put("total", Carrito.total() / 100.0);
+            JSONArray lineas = new JSONArray();
+            for (Carrito.Linea l : Carrito.lineas()) {
+                JSONObject linea = new JSONObject();
+                linea.put("codigo", l.codigo);
+                linea.put("nombre", l.nombre);
+                linea.put("cantidad", l.cantidad);
+                linea.put("precio", l.precio / 100.0);
+                linea.put("subtotal", l.subtotal() / 100.0);
+                lineas.put(linea);
+            }
+            pedido.put("lineas", lineas);
+            RegistroCambios.registrar(this, "pedido", RegistroCambios.ALTA, numero, pedido);
+        } catch (JSONException e) {
+            // El pedido ya está guardado: un fallo aquí solo deja sin apuntar el cambio.
+        }
     }
 
     // Céntimos -> "1.234,50 €"

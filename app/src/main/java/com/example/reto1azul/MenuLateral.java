@@ -91,8 +91,11 @@ public class MenuLateral {
         irA(R.id.button, Agenda.class);
         if (new Datos(activity).puedeGestionarClientes()) {
             irA(R.id.button3, ClientesActivity.class);
+            irA(R.id.btnExportar, Exportar.class);
         } else {
+            // Un cliente no gestiona clientes ni envía los cambios a la delegación.
             raiz.findViewById(R.id.button3).setVisibility(View.GONE);
+            raiz.findViewById(R.id.btnExportar).setVisibility(View.GONE);
         }
         irA(R.id.button2, Pedidos.class);
 
