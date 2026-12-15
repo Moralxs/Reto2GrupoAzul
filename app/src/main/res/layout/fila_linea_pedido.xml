@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Línea del resumen: imagen, código y nombre, cantidad con − y +, precio, subtotal y quitar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@color/white"
+    android:padding="@dimen/margen_pequeno"
+    android:layout_marginTop="1dp">
+
+    <ImageView
+        android:id="@+id/imgLinea"
+        android:layout_width="@dimen/imagen_linea_pedido"
+        android:layout_height="@dimen/imagen_linea_pedido"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/desc_imagen_producto"/>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/margen_pequeno"
+        android:paddingEnd="@dimen/margen_minimo">
+
+        <TextView
+            android:id="@+id/txtCodigoLinea"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/gris_texto"
+            android:textSize="@dimen/texto_pequeno"/>
+
+        <TextView
+            android:id="@+id/txtNombreLinea"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/azul_oscuro"
+            android:textStyle="bold"
+            android:textSize="@dimen/texto_normal"/>
+
+        <TextView
+            android:id="@+id/txtPrecioLinea"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/gris_texto"
+            android:textSize="@dimen/texto_pequeno"/>
+
+        <!-- Cantidad: − n + -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnMenosLinea"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="@dimen/boton_cantidad"
+                android:layout_height="@dimen/boton_cantidad"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="@string/btn_menos"
+                android:textColor="@color/azul_decasport"
+                android:textSize="@dimen/texto_subtitulo"
+                android:contentDescription="@string/desc_menos"/>
+
+            <TextView
+                android:id="@+id/txtCantidadLinea"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="28dp"
+                android:gravity="center"
+                android:textColor="@color/azul_oscuro"
+                android:textStyle="bold"
+                android:textSize="@dimen/texto_medio"/>
+
+            <Button
+                android:id="@+id/btnMasLinea"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="@dimen/boton_cantidad"
+                android:layout_height="@dimen/boton_cantidad"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="@string/btn_mas"
+                android:textColor="@color/azul_decasport"
+                android:textSize="@dimen/texto_subtitulo"
+                android:contentDescription="@string/desc_mas"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtSubtotalLinea"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/azul_oscuro"
+        android:textStyle="bold"
+        android:textSize="@dimen/texto_normal"/>
+
+    <Button
+        android:id="@+id/btnQuitarLinea"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="@dimen/boton_cantidad"
+        android:layout_height="@dimen/boton_cantidad"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="@string/btn_quitar"
+        android:textColor="@color/rojo_error"
+        android:textSize="@dimen/texto_medio"
+        android:contentDescription="@string/desc_quitar_linea"/>
+
+</LinearLayout>

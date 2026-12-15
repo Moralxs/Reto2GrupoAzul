@@ -100,6 +100,8 @@ public class MenuLateral {
         raiz.findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> {
             activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                     .edit().remove(CLAVE_NOMBRE).remove(CLAVE_ID).apply();
+            // El pedido a medias era del usuario que sale: no debe verlo el siguiente.
+            Carrito.vaciar();
             Intent intent = new Intent(activity, Iniciarsesion.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             activity.startActivity(intent);

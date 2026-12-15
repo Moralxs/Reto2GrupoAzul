@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resumen del pedido antes de confirmarlo: cabecera, líneas (fila_linea_pedido.xml) y total. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainResumen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/light_blue_background">
+
+    <!-- CABECERA (el paddingStart deja sitio al botón ☰) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:paddingStart="@dimen/espacio_boton_menu"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/cabecera_marca"
+            android:textColor="@color/azul_decasport"
+            android:textStyle="bold"
+            android:textSize="@dimen/texto_cabecera"/>
+
+        <ImageView
+            android:layout_width="@dimen/ancho_logo_cabecera"
+            android:layout_height="@dimen/alto_logo_cabecera"
+            android:src="@drawable/decasport"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_logo"/>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo_resumen"
+        android:textColor="@color/azul_oscuro"
+        android:textSize="@dimen/texto_titulo"
+        android:textStyle="bold"
+        android:padding="@dimen/margen_medio"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margen_grande">
+
+            <!-- Datos de cabecera del pedido -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/white"
+                android:padding="@dimen/margen_grande">
+
+                <TextView
+                    android:id="@+id/txtNumeroResumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_decasport"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/texto_subtitulo"
+                    android:layout_marginBottom="@dimen/margen_pequeno"/>
+
+                <TextView
+                    android:id="@+id/txtFechaResumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="@dimen/texto_normal"/>
+
+                <TextView
+                    android:id="@+id/txtPartnerResumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="@dimen/texto_normal"/>
+
+                <TextView
+                    android:id="@+id/txtComercialResumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="@dimen/texto_normal"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_delegacion"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="@dimen/texto_normal"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_fechas_sede"
+                    android:textColor="@color/gris_texto"
+                    android:textSize="@dimen/texto_pequeno"
+                    android:layout_marginTop="@dimen/margen_minimo"/>
+            </LinearLayout>
+
+            <!-- Líneas del pedido -->
+            <LinearLayout
+                android:id="@+id/listaLineas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/margen_grande"/>
+
+            <TextView
+                android:id="@+id/txtVacioResumen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/pedido_vacio"
+                android:textColor="@color/gris_texto"
+                android:background="@color/white"
+                android:padding="@dimen/margen_grande"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/txtTotalResumen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:textColor="@color/azul_oscuro"
+                android:textStyle="bold"
+                android:textSize="@dimen/texto_subtitulo"
+                android:layout_marginTop="@dimen/margen_medio"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Botones fijos abajo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/white"
+        android:padding="@dimen/margen_medio">
+
+        <Button
+            android:id="@+id/btnSeguirAnadiendo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/margen_pequeno"
+            android:text="@string/btn_seguir_anadiendo"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/azul_oscuro"
+            android:textColor="@color/white"/>
+
+        <Button
+            android:id="@+id/btnConfirmarResumen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/margen_pequeno"
+            android:text="@string/btn_confirmar_pedido"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/azul_decasport"
+            android:textColor="@color/white"/>
+    </LinearLayout>
+
+</LinearLayout>
