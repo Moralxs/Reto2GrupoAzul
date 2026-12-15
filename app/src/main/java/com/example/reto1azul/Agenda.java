@@ -11,6 +11,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.Calendar;
 
 public class Agenda extends AppCompatActivity {
@@ -76,6 +79,8 @@ public class Agenda extends AppCompatActivity {
             );
 
             if (intent.resolveActivity(getPackageManager()) != null) {
+                // Se apunta al abrir el calendario: si el usuario cancela allí, la app no se entera.
+                registrarEvento(titulo, lugar, inicio);
                 startActivity(intent);
             } else {
                 Toast.makeText(
@@ -115,5 +120,18 @@ public class Agenda extends AppCompatActivity {
             );
             startActivity(intent);
         });
+    }
+
+    private void registrarEvento(String titulo, String lugar, Calendar inicio) {
+        JSONObject datos = new JSONObject();
+        try {
+            datos.put("titulo", titulo);
+            datos.put("lugar", lugar);
+            datos.put("inicio", new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm",
+                    java.util.Locale.ROOT).format(inicio.getTime()));
+        } catch (JSONException e) {
+            return;
+        }
+        RegistroCambios.registrar(this, "agenda", RegistroCambios.ALTA, null, datos);
     }
 }

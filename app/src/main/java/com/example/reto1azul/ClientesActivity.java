@@ -228,6 +228,11 @@ public class ClientesActivity extends AppCompatActivity {
                 if (indice >= 0) clientes.set(indice, nuevo);
             }
             guardarClientes();
+            if (anterior == null) {
+                RegistroCambios.registrar(this, "cliente", RegistroCambios.ALTA, nuevo.id, nuevo.toJson());
+            } else {
+                RegistroCambios.registrarModificacion(this, "cliente", nuevo.id, anterior.toJson(), nuevo.toJson());
+            }
             mostrarClientes();
             dialogo.dismiss();
             Toast.makeText(this, anterior == null ? "Cliente agregado" : "Datos modificados", Toast.LENGTH_SHORT).show();
@@ -247,6 +252,7 @@ public class ClientesActivity extends AppCompatActivity {
                 .setPositiveButton("Eliminar", (d, w) -> {
                     clientes.remove(c);
                     guardarClientes();
+                    RegistroCambios.registrar(this, "cliente", RegistroCambios.BAJA, c.id, c.toJson());
                     mostrarClientes();
                     Toast.makeText(this, "Cliente eliminado", Toast.LENGTH_SHORT).show();
                 }).show();

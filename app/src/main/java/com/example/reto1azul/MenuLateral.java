@@ -86,6 +86,7 @@ public class MenuLateral {
         irA(R.id.button, Agenda.class);
         irA(R.id.button3, ClientesActivity.class);
         irA(R.id.button2, Pedidos.class);
+        irA(R.id.btnExportar, Exportar.class);
 
         // Cerrar sesión: borra el usuario y vuelve a la pantalla de inicio de sesión.
         raiz.findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> {

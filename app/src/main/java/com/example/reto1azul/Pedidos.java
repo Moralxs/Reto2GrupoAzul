@@ -191,6 +191,7 @@ public class Pedidos extends AppCompatActivity {
                 hoy, PARTNER_POR_DEFECTO, importe);
         pedidos.add(0, nuevo);
         guardarPedidos();
+        RegistroCambios.registrar(this, "pedido", RegistroCambios.ALTA, nuevo.numero, nuevo.toJson());
         limpiar();
         mostrarPedidos();
         Toast.makeText(this, "Pedido #" + nuevo.numero + " registrado", Toast.LENGTH_SHORT).show();
@@ -212,6 +213,7 @@ public class Pedidos extends AppCompatActivity {
                 .setPositiveButton("Eliminar", (d, w) -> {
                     pedidos.remove(p);
                     guardarPedidos();
+                    RegistroCambios.registrar(this, "pedido", RegistroCambios.BAJA, p.numero, p.toJson());
                     mostrarPedidos();
                     Toast.makeText(this, "Pedido eliminado", Toast.LENGTH_SHORT).show();
                 }).show();

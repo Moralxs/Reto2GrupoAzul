@@ -85,6 +85,16 @@
                 android:text="Pedidos"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnExportar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#1768C5"
+                android:text="Exportar cambios"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
         </LinearLayout>
 
         <!-- Empuja saludo y cierre de sesión hacia la parte inferior -->

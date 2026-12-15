@@ -12,6 +12,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class Productos extends AppCompatActivity {
 
     private int contadorCesta = 0;
@@ -114,6 +117,7 @@ public class Productos extends AppCompatActivity {
         // Añadir producto a la cesta
         btnAnadir.setOnClickListener(v -> {
             contadorCesta++;
+            registrarCesta(nombre, precio);
 
             txtCesta.setText(
                     "🛒 Cesta (" + contadorCesta + ")"
@@ -127,5 +131,17 @@ public class Productos extends AppCompatActivity {
         });
 
         listaProductos.addView(vista);
+    }
+
+    // Cada producto añadido a la cesta queda en el registro de cambios.
+    private void registrarCesta(String nombre, String precio) {
+        JSONObject datos = new JSONObject();
+        try {
+            datos.put("producto", nombre);
+            datos.put("precio", precio);
+        } catch (JSONException e) {
+            return;
+        }
+        RegistroCambios.registrar(this, "cesta", RegistroCambios.ALTA, null, datos);
     }
 }
