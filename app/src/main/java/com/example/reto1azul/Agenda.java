@@ -1,5 +1,6 @@
 package com.example.reto1azul;
 
+import android.content.ActivityNotFoundException;
 import android.content.ContentUris;
 import android.content.Intent;
 import android.net.Uri;
@@ -75,9 +76,9 @@ public class Agenda extends AppCompatActivity {
                     fin.getTimeInMillis()
             );
 
-            if (intent.resolveActivity(getPackageManager()) != null) {
+            try {
                 startActivity(intent);
-            } else {
+            } catch (ActivityNotFoundException e) {
                 Toast.makeText(
                         this,
                         "No hay una aplicación de calendario disponible",
@@ -97,9 +98,9 @@ public class Agenda extends AppCompatActivity {
                     builder.build()
             );
 
-            if (intent.resolveActivity(getPackageManager()) != null) {
+            try {
                 startActivity(intent);
-            } else {
+            } catch (ActivityNotFoundException e) {
                 Toast.makeText(
                         this,
                         "No hay una aplicación de calendario disponible",
