@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Tamaños de texto -->
+    <dimen name="texto_pequeno">12sp</dimen>
     <dimen name="texto_normal">14sp</dimen>
     <dimen name="texto_boton">15sp</dimen>
     <dimen name="texto_medio">16sp</dimen>
@@ -22,4 +23,6 @@
     <dimen name="ancho_logo_cabecera">72dp</dimen>
     <dimen name="alto_logo_cabecera">45dp</dimen>
     <dimen name="alto_imagen_producto">180dp</dimen>
+    <dimen name="imagen_linea_pedido">56dp</dimen>
+    <dimen name="boton_cantidad">40dp</dimen>
 </resources>

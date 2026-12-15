@@ -9,6 +9,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.List;
 
 import java.util.Scanner;
 
@@ -225,23 +226,113 @@ final class Datos {
                 new Object[]{p.numero,cliente,usuario,p.fecha,total,total,p.nombre,p.descripcion,partner});
     }
 
-    boolean guardarPedido(Pedido pedido) {
+    /** Partner del desplegable: id, nombre de la empresa y persona de contacto. */
+    static final class Opcion {
+        final long id;
+        final String nombre, contacto;
+
+        Opcion(long id, String nombre, String contacto) {
+            this.id = id;
+            this.nombre = nombre;
+            this.contacto = contacto;
+        }
+
+        // Lo que se ve en el Spinner. El contacto distingue empresas con el mismo nombre.
+        @Override
+        public String toString() {
+            return contacto.isEmpty() || contacto.equals(nombre) ? nombre : nombre + " · " + contacto;
+        }
+    }
+
+    // Un comercial elige entre todos los partners visibles; un cliente solo puede pedir para su empresa.
+    ArrayList<Opcion> partners() {
+        ArrayList<Opcion> lista = new ArrayList<>();
+        String sql = puedeGestionarClientes()
+                ? "SELECT id, razon_social, coalesce(contacto,'') FROM clientes WHERE visible=1 ORDER BY razon_social, id"
+                : "SELECT c.id, c.razon_social, coalesce(c.contacto,'') FROM clientes c JOIN usuarios u ON u.cliente_id=c.id " +
+                  "WHERE u.id=? AND u.activo=1 AND c.visible=1";
+        try (Cursor c = puedeGestionarClientes() ? consultar(sql) : consultar(sql, usuario)) {
+            while (c.moveToNext()) lista.add(new Opcion(c.getLong(0), c.getString(1), c.getString(2)));
+        }
+        return lista;
+    }
+
+    // Nombre del comercial que tiene la sesión iniciada.
+    String comercial() {
+        try (Cursor c = consultar("SELECT username FROM usuarios WHERE id=?", usuario)) {
+            return c.moveToFirst() ? c.getString(0) : "";
+        }
+    }
+
+    long siguientePedido() {
+        return numero("SELECT seq FROM sqlite_sequence WHERE name='ventas'") + 1;
+    }
+
+    /**
+     * Guarda el pedido del carrito: la cabecera en ventas y una fila en lineas_venta por artículo.
+     * Todo va en una transacción: si algo falla no queda un pedido a medias.
+     * Devuelve el número del pedido, o 0 si no se ha podido guardar.
+     */
+    long guardarPedido(String fecha, long partnerId, String partner, List<Carrito.Linea> lineas) {
+        if (lineas.isEmpty()) return 0;
+        // Se comprueba que el usuario puede hacer pedidos para ese partner.
+        boolean permitido = false;
+        for (Opcion o : partners()) permitido |= o.id == partnerId;
+        if (!permitido) return 0;
+
+        long total = 0;
+        int unidades = 0;
+        for (Carrito.Linea l : lineas) {
+            total += l.subtotal();
+            unidades += l.cantidad;
+        }
         db.beginTransaction();
         try {
-            if (puedeGestionarClientes()) {
-                insertar(db,usuario,pedido);
-            } else {
-                String sql = "SELECT c.id,c.razon_social FROM clientes c JOIN usuarios u ON u.cliente_id=c.id " +
-                        "JOIN roles r ON r.id=u.rol_id WHERE u.id=? AND u.activo=1 AND r.nombre='CLIENTE' AND c.visible=1";
-                try (Cursor cuenta = consultar(sql, usuario)) {
-                    if (!cuenta.moveToFirst()) return false;
-                    insertarVenta(db, usuario, pedido, cuenta.getLong(0), cuenta.getString(1));
-                }
+            android.content.ContentValues venta = new android.content.ContentValues();
+            venta.put("cliente_id", partnerId);
+            venta.put("usuario_id", usuario);
+            venta.put("fecha", fecha);
+            venta.put("estado", "CONFIRMADA");
+            venta.put("base_imponible", total);
+            venta.put("total", total);
+            venta.put("partner", partner);
+            venta.put("nota", "Artículos: " + lineas.size() + ", unidades: " + unidades);
+            long numero = db.insertOrThrow("ventas", null, venta);
+
+            for (Carrito.Linea l : lineas) {
+                android.content.ContentValues linea = new android.content.ContentValues();
+                linea.put("venta_id", numero);
+                linea.put("producto_id", l.productoId);
+                linea.put("cantidad", l.cantidad);
+                linea.put("precio_unitario", l.precio);
+                linea.put("subtotal", l.subtotal());
+                db.insertOrThrow("lineas_venta", null, linea);
             }
             db.setTransactionSuccessful();
-            return true;
+            return numero;
         } finally {
             db.endTransaction();
+        }
+    }
+
+    /** Detalle de un pedido para la ficha: código, nombre, cantidad, precio y subtotal de cada línea. */
+    ArrayList<String> lineasPedido(int numero) {
+        ArrayList<String> lista = new ArrayList<>();
+        java.util.Locale es = java.util.Locale.forLanguageTag("es-ES");
+        try (Cursor c = consultar("SELECT p.sku, p.nombre, l.cantidad, l.precio_unitario, l.subtotal " +
+                "FROM lineas_venta l JOIN productos p ON p.id=l.producto_id WHERE l.venta_id=? ORDER BY l.id", numero)) {
+            while (c.moveToNext()) {
+                lista.add(String.format(es, "%s  %s\n   %d x %,.2f € = %,.2f €", c.getString(0), c.getString(1),
+                        c.getInt(2), c.getLong(3) / 100.0, c.getLong(4) / 100.0));
+            }
+        }
+        return lista;
+    }
+
+    // Comercial que registró el pedido.
+    String comercialDePedido(int numero) {
+        try (Cursor c = consultar("SELECT u.username FROM ventas v JOIN usuarios u ON u.id=v.usuario_id WHERE v.id=?", numero)) {
+            return c.moveToFirst() ? c.getString(0) : "";
         }
     }
 
