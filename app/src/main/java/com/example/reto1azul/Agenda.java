@@ -1,9 +1,10 @@
 package com.example.reto1azul;
 
+import android.content.ContentUris;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.CalendarContract;
-import android.view.MotionEvent;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -14,8 +15,8 @@ import java.util.Calendar;
 
 public class Agenda extends AppCompatActivity {
 
-    private EditText txtTitulo, txtLugar;
-    private Button btnAnadirEvento, btnAbrirCalendario, btnAgenda;
+    EditText txtTitulo, txtLugar;
+    Button btnAnadirEvento, btnAbrirCalendario, btnAgenda;
     private MenuLateral menu;
 
     @Override
@@ -78,7 +79,7 @@ public class Agenda extends AppCompatActivity {
                 startActivity(intent);
             } else {
                 Toast.makeText(
-                        Agenda.this,
+                        this,
                         "No hay una aplicación de calendario disponible",
                         Toast.LENGTH_LONG
                 ).show();
@@ -87,35 +88,32 @@ public class Agenda extends AppCompatActivity {
 
         // ABRIR CALENDARIO
         btnAbrirCalendario.setOnClickListener(v -> {
+            Uri.Builder builder = CalendarContract.CONTENT_URI.buildUpon();
+            builder.appendPath("time");
+            ContentUris.appendId(builder, System.currentTimeMillis());
+
             Intent intent = new Intent(
                     Intent.ACTION_VIEW,
-                    CalendarContract.CONTENT_URI
+                    builder.build()
             );
 
             if (intent.resolveActivity(getPackageManager()) != null) {
                 startActivity(intent);
             } else {
                 Toast.makeText(
-                        Agenda.this,
+                        this,
                         "No hay una aplicación de calendario disponible",
                         Toast.LENGTH_SHORT
                 ).show();
             }
         });
 
-        if (btnAgenda != null) {
-            btnAgenda.setOnClickListener(v -> {
-                Intent intent = new Intent(Agenda.this, MainActivity.class);
-                startActivity(intent);
-            });
-        }
-    }
-
-    @Override
-    public boolean dispatchGenericMotionEvent(MotionEvent event) {
-        if (menu != null) {
-            menu.procesarRaton(event);
-        }
-        return super.dispatchGenericMotionEvent(event);
+        btnAgenda.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    Agenda.this,
+                    MainActivity.class
+            );
+            startActivity(intent);
+        });
     }
 }
