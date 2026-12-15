@@ -20,7 +20,8 @@ final class Datos {
     private static class Base extends SQLiteOpenHelper {
         final Context app;
         Base(Context app) {
-            super(app, "decasport.db", null, 2);
+            // Versión 3: catálogo con tipo y existencias (assets/catalogo.sql).
+            super(app, "decasport.db", null, 3);
             this.app = app;
         }
 
@@ -30,20 +31,25 @@ final class Datos {
 
         public void onCreate(SQLiteDatabase db) {
             // SQLiteOpenHelper ya abre una transacción para la instalación.
-            for (String file : new String[]{"decasport.sql", "movil.sql"}) {
-                try (InputStream input = app.getAssets().open(file);
-                     Scanner scanner = new Scanner(input, "UTF-8").useDelimiter(";")) {
-                    while (scanner.hasNext()) {
-                        String sql = scanner.next().replaceAll("(?m)^--.*", "").trim();
-                        if (!sql.isEmpty() && !sql.startsWith("PRAGMA") &&
-                                !sql.equals("BEGIN") && !sql.equals("COMMIT")) db.execSQL(sql);
-                    }
-                } catch (java.io.IOException e) {
-                    throw new IllegalStateException(file, e);
-                }
-            }
+            ejecutar(db, "decasport.sql");
+            ejecutar(db, "movil.sql");
             columnasMoviles(db);
+            ejecutar(db, "catalogo.sql");
             importar(db);
+        }
+
+        // Lee un script de assets y ejecuta sus sentencias una a una (execSQL solo admite una).
+        private void ejecutar(SQLiteDatabase db, String file) {
+            try (InputStream input = app.getAssets().open(file);
+                 Scanner scanner = new Scanner(input, "UTF-8").useDelimiter(";")) {
+                while (scanner.hasNext()) {
+                    String sql = scanner.next().replaceAll("(?m)^--.*", "").trim();
+                    if (!sql.isEmpty() && !sql.startsWith("PRAGMA") &&
+                            !sql.equals("BEGIN") && !sql.equals("COMMIT")) db.execSQL(sql);
+                }
+            } catch (java.io.IOException e) {
+                throw new IllegalStateException(file, e);
+            }
         }
 
         // Los registros anteriores eran globales. Se conservan sin atribuirlos al primer usuario.
@@ -98,7 +104,9 @@ final class Datos {
         }
 
         public void onUpgrade(SQLiteDatabase db,int from,int to) {
-            if (from==1) columnasMoviles(db);
+            // Los móviles que ya tenían la base la actualizan sin perder sus datos.
+            if (from<2) columnasMoviles(db);
+            if (from<3) ejecutar(db, "catalogo.sql");
         }
     }
 

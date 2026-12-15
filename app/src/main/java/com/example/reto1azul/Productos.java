@@ -1,6 +1,6 @@
 package com.example.reto1azul;
 
-import android.content.res.ColorStateList;
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,7 +12,12 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Locale;
+
+/** Catálogo de la delegación: lee los artículos de SQLite y los agrupa por tipo. */
 public class Productos extends AppCompatActivity {
+
+    private static final Locale ES = Locale.forLanguageTag("es-ES");
 
     private int contadorCesta = 0;
     private TextView txtCesta;
@@ -30,96 +35,68 @@ public class Productos extends AppCompatActivity {
         txtCesta = findViewById(R.id.txtCesta);
         listaProductos = findViewById(R.id.listaProductos);
 
-        Datos datos = new Datos(this);
-        try (android.database.Cursor c = datos.consultar(
-                "SELECT nombre,precio_venta,descripcion,imagen FROM productos ORDER BY id")) {
+        cargarCatalogo(new Datos(this));
+    }
+
+    // Se ordena por tipo: cada vez que cambia el tipo se añade un título de grupo.
+    private void cargarCatalogo(Datos datos) {
+        String sql = "SELECT sku, nombre, precio_venta, stock_actual, coalesce(descripcion,''), " +
+                "coalesce(imagen,''), coalesce(tipo,'Otros') FROM productos ORDER BY tipo, nombre";
+        String tipoAnterior = null;
+        try (Cursor c = datos.consultar(sql)) {
             while (c.moveToNext()) {
-                int imagen = R.drawable.decasport;
-                if ("bici".equals(c.getString(3))) imagen = R.drawable.bici;
-                if ("images__1_".equals(c.getString(3))) imagen = R.drawable.images__1_;
-                String precio = String.format(java.util.Locale.FRANCE, "%.2f €", c.getLong(1) / 100.0);
-                cargarProducto(c.getString(0), precio, c.getString(2), imagen);
+                String tipo = c.getString(6);
+                if (!tipo.equals(tipoAnterior)) {
+                    anadirTitulo(tipo);
+                    tipoAnterior = tipo;
+                }
+                anadirProducto(c.getString(0), c.getString(1), c.getLong(2),
+                        c.getInt(3), c.getString(4), c.getString(5));
             }
         }
     }
 
-    private void cargarProducto(
-            String nombre,
-            String precio,
-            String descripcion,
-            int imagen
-    ) {
-        View vista = LayoutInflater.from(this)
-                .inflate(R.layout.item_producto,
-                        listaProductos, false);
+    private void anadirTitulo(String tipo) {
+        TextView titulo = (TextView) LayoutInflater.from(this)
+                .inflate(R.layout.titulo_tipo, listaProductos, false);
+        titulo.setText(tipo);
+        listaProductos.addView(titulo);
+    }
 
+    private void anadirProducto(String codigo, String nombre, long precioCentimos,
+                                int existencias, String descripcion, String imagen) {
+        View vista = LayoutInflater.from(this)
+                .inflate(R.layout.item_producto, listaProductos, false);
+
+        ImageView imgProducto = vista.findViewById(R.id.imgProducto);
+        TextView txtCodigo = vista.findViewById(R.id.txtCodigo);
         TextView txtNombre = vista.findViewById(R.id.txtNombre);
         TextView txtPrecio = vista.findViewById(R.id.txtPrecio);
-        TextView txtDescripcion =
-                vista.findViewById(R.id.txtDescripcion);
+        TextView txtStock = vista.findViewById(R.id.txtStock);
+        TextView txtDescripcion = vista.findViewById(R.id.txtDescripcion);
+        Button btnAnadir = vista.findViewById(R.id.btnAnadir);
 
-        ImageView imgProducto =
-                vista.findViewById(R.id.imgProducto);
-
-        Button btnAnadir =
-                vista.findViewById(R.id.btnAnadir);
-
-        LinearLayout colores =
-                vista.findViewById(R.id.colores);
-
+        imgProducto.setImageResource(imagenDe(imagen));
+        txtCodigo.setText(getString(R.string.producto_codigo, codigo));
         txtNombre.setText(nombre);
-        txtPrecio.setText(precio);
+        // Los precios se guardan en céntimos para no perder decimales.
+        txtPrecio.setText(String.format(ES, getString(R.string.producto_precio), precioCentimos / 100.0));
+        txtStock.setText(getString(R.string.producto_existencias, existencias));
         txtDescripcion.setText(descripcion);
-        imgProducto.setImageResource(imagen);
 
-        // Colores disponibles
-        int[] coloresDisponibles = {
-                0xFF1768C5,
-                0xFF000000,
-                0xFFE53935,
-                0xFFBDBDBD
-        };
-
-        for (int color : coloresDisponibles) {
-            View circulo = new View(this);
-
-            LinearLayout.LayoutParams parametros =
-                    new LinearLayout.LayoutParams(30, 30);
-
-            parametros.setMargins(5, 5, 10, 5);
-
-            circulo.setLayoutParams(parametros);
-            circulo.setBackground(
-                    getDrawable(R.drawable.fondo_color)
-            );
-            circulo.setBackgroundTintList(
-                    ColorStateList.valueOf(color)
-            );
-
-            circulo.setOnClickListener(v -> Toast.makeText(
-                    this,
-                    "Color seleccionado",
-                    Toast.LENGTH_SHORT
-            ).show());
-
-            colores.addView(circulo);
-        }
-
-        // Añadir producto a la cesta
         btnAnadir.setOnClickListener(v -> {
             contadorCesta++;
-
-            txtCesta.setText(
-                    "🛒 Cesta (" + contadorCesta + ")"
-            );
-
-            Toast.makeText(
-                    this,
-                    "Producto añadido a la cesta",
-                    Toast.LENGTH_SHORT
-            ).show();
+            txtCesta.setText(getString(R.string.cesta_contador, contadorCesta));
+            Toast.makeText(this, R.string.producto_anadido, Toast.LENGTH_SHORT).show();
         });
 
         listaProductos.addView(vista);
+    }
+
+    // La columna imagen guarda el nombre del fichero de res/drawable.
+    // Si todavía no existe esa imagen se muestra el logo de DecaSport.
+    private int imagenDe(String nombre) {
+        int id = nombre.isEmpty() ? 0 : getResources().getIdentifier(nombre, "drawable", getPackageName());
+        return id != 0 ? id : R.drawable.decasport;
     }
 }

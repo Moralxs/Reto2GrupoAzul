@@ -1,10 +1,87 @@
 <resources>
     <string name="app_name">DecaSport</string>
-    <string-array name="menu_options">
-        <item>Inicio</item>
-        <item>Productos</item>
-        <item>Ventas</item>
-        <item>Clientes</item>
-        <item>Pedidos</item>
-    </string-array>
+
+    <!-- Cabecera común -->
+    <string name="cabecera_marca">DECASPORT</string>
+    <string name="desc_logo">Logo DecaSport</string>
+
+    <!-- Menú lateral -->
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_productos">Productos</string>
+    <string name="menu_agenda">Agenda</string>
+    <string name="menu_clientes">Clientes</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="icono_menu">☰</string>
+    <string name="desc_menu">Abrir o cerrar menú</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="btn_inicia_sesion">Inicia sesión</string>
+
+    <!-- Inicio de sesión -->
+    <string name="titulo_login">Inicio de sesión</string>
+    <string name="hint_usuario">Usuario</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="btn_iniciar_sesion">Iniciar sesión</string>
+
+    <!-- Pantalla de inicio -->
+    <string name="delegacion_nombre">Delegación de Gipuzkoa</string>
+    <string name="delegacion_direccion">📍 Berio Pasealekua, 50, 20018 Donostia / San Sebastián, Gipuzkoa</string>
+    <string name="delegacion_telefono">📞 943 000 000</string>
+    <string name="delegacion_email">✉️ gipuzkoa@decasport.example</string>
+    <string name="desc_llamar">Llamar a la delegación</string>
+    <string name="desc_enviar_correo">Enviar un correo a la delegación</string>
+    <string name="btn_ver_ubicacion">Ver ubicación de DecaSport</string>
+
+    <!-- Catálogo -->
+    <string name="titulo_catalogo">Catálogo de productos</string>
+    <string name="cesta_vacia">Cesta (0)</string>
+    <string name="cesta_contador">Cesta (%1$d)</string>
+    <string name="desc_imagen_producto">Imagen del producto</string>
+    <string name="producto_codigo">Código: %1$s</string>
+    <string name="producto_precio">%1$.2f €</string>
+    <string name="producto_existencias">Existencias: %1$d uds</string>
+    <string name="btn_anadir_cesta">Añadir a la cesta</string>
+    <string name="producto_anadido">Producto añadido a la cesta</string>
+
+    <!-- Clientes -->
+    <string name="titulo_clientes">Gestión de clientes</string>
+    <string name="total_clientes_inicial">Total de clientes: 0</string>
+    <string name="btn_agregar_cliente">Agregar cliente</string>
+    <string name="btn_eliminar_cliente">Eliminar cliente</string>
+    <string name="btn_ver_todos">Ver todos</string>
+    <string name="hint_buscar_cliente">Buscar por nombre o ID</string>
+    <string name="campo_nombre_completo">Nombre completo</string>
+    <string name="campo_direccion">Dirección</string>
+    <string name="campo_telefono">Teléfono</string>
+    <string name="campo_email">Email</string>
+    <string name="campo_empresa">Empresa</string>
+
+    <!-- Pedidos -->
+    <string name="titulo_pedidos">Gestión de pedidos</string>
+    <string name="total_pedidos_inicial">Total de pedidos: 0</string>
+    <string name="nuevo_pedido_inicial">Nuevo pedido #1</string>
+    <string name="campo_nombre_obligatorio">Nombre *</string>
+    <string name="hint_nombre_pedido">Nombre del pedido</string>
+    <string name="campo_descripcion">Descripción</string>
+    <string name="hint_descripcion_pedido">Descripción del pedido</string>
+    <string name="campo_precio_obligatorio">Precio *</string>
+    <string name="hint_precio">0,00</string>
+    <string name="simbolo_euro">€</string>
+    <string name="btn_limpiar">Limpiar</string>
+    <string name="btn_confirmar">Confirmar</string>
+    <string name="titulo_pedidos_registrados">Pedidos registrados</string>
+    <string name="columna_numero">Nº</string>
+    <string name="columna_fecha">Fecha</string>
+    <string name="columna_partner">Partner</string>
+    <string name="columna_total">Total</string>
+    <string name="icono_opciones">⋯</string>
+    <string name="desc_opciones_pedido">Opciones del pedido</string>
+
+    <!-- Agenda -->
+    <string name="titulo_agenda">Agenda DecaSport</string>
+    <string name="subtitulo_agenda">Gestiona tus reuniones y actividades</string>
+    <string name="hint_titulo_evento">Título del evento</string>
+    <string name="hint_lugar_reunion">Lugar de la reunión</string>
+    <string name="btn_anadir_evento">+ Añadir evento</string>
+    <string name="btn_abrir_calendar">Abrir Google Calendar</string>
+    <string name="btn_volver_inicio">Volver al Inicio</string>
 </resources>

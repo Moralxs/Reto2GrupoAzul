@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#E3F2FD"
+    android:background="@color/light_blue_background"
     android:focusableInTouchMode="true">
 
     <!-- CABECERA -->
@@ -16,11 +16,11 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Gestión de pedidos"
-        android:textColor="#263B59"
-        android:textSize="22sp"
+        android:text="@string/titulo_pedidos"
+        android:textColor="@color/azul_oscuro"
+        android:textSize="@dimen/texto_titulo"
         android:textStyle="bold"
-        android:padding="12dp"/>
+        android:padding="@dimen/margen_medio"/>
 
     <!-- CONTENIDO -->
     <ScrollView
@@ -33,7 +33,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/margen_grande">
 
             <include layout="@layout/pedidos_formulario" />
 
@@ -41,7 +41,7 @@
                 layout="@layout/pedidos_listado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="@dimen/margen_grande" />
 
         </LinearLayout>
     </ScrollView>

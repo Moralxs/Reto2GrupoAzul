@@ -5,13 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#E3F2FD">
+    android:background="@color/light_blue_background">
 
     <!-- CABECERA -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
-        android:paddingStart="64dp"
+        android:paddingStart="@dimen/espacio_boton_menu"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="10dp">
@@ -20,27 +20,27 @@
             android:id="@+id/txtCesta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🛒 Cesta (0)"
-            android:textColor="#1768C5"
+            android:text="@string/cesta_vacia"
+            android:textColor="@color/azul_decasport"
             android:textStyle="bold"
-            android:textSize="15sp"/>
+            android:textSize="@dimen/texto_boton"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="DECASPORT"
-            android:textColor="#1768C5"
+            android:text="@string/cabecera_marca"
+            android:textColor="@color/azul_decasport"
             android:textStyle="bold"
-            android:textSize="23sp"/>
+            android:textSize="@dimen/texto_cabecera"/>
 
         <ImageView
-            android:layout_width="72dp"
-            android:layout_height="45dp"
+            android:layout_width="@dimen/ancho_logo_cabecera"
+            android:layout_height="@dimen/alto_logo_cabecera"
             android:src="@drawable/decasport"
             android:scaleType="fitCenter"
-            android:contentDescription="Logo DecaSport"/>
+            android:contentDescription="@string/desc_logo"/>
 
     </LinearLayout>
 
@@ -48,11 +48,11 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Catálogo de productos"
-        android:textColor="#263B59"
-        android:textSize="22sp"
+        android:text="@string/titulo_catalogo"
+        android:textColor="@color/azul_oscuro"
+        android:textSize="@dimen/texto_titulo"
         android:textStyle="bold"
-        android:padding="12dp"/>
+        android:padding="@dimen/margen_medio"/>
 
     <!-- CONTENIDO -->
     <LinearLayout
@@ -74,7 +74,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp" />
+                android:padding="@dimen/margen_pequeno" />
 
         </ScrollView>
 
