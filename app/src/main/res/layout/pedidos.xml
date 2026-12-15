@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#E3F2FD"
+    android:background="@color/decasport_fondo"
     android:focusableInTouchMode="true">
 
     <!-- CABECERA -->
@@ -16,8 +16,8 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Gestión de pedidos"
-        android:textColor="#263B59"
+        android:text="@string/pedidos_titulo"
+        android:textColor="@color/decasport_azul_oscuro"
         android:textSize="22sp"
         android:textStyle="bold"
         android:padding="12dp"/>

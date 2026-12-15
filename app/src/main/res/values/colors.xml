@@ -4,4 +4,9 @@
     <color name="white">#FFFFFFFF</color>
     <color name="light_blue_background">#E3F2FD</color>
     <color name="dark_blue_button">#1565C0</color>
+    <!-- Colores de DecaSport usados en todas las pantallas -->
+    <color name="decasport_azul">#1768C5</color>
+    <color name="decasport_azul_oscuro">#263B59</color>
+    <color name="decasport_fondo">#E3F2FD</color>
+    <color name="decasport_gris">#555555</color>
 </resources>

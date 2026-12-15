@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Línea de la tabla del resumen: código, artículo, cantidad, precio unitario y subtotal. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@color/white"
+    android:padding="10dp"
+    android:layout_marginTop="1dp">
+
+    <TextView
+        android:id="@+id/resLineaCodigo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:textColor="@color/decasport_azul"
+        android:textStyle="bold"
+        android:textSize="13sp"/>
+
+    <TextView
+        android:id="@+id/resLineaNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:textColor="@color/decasport_azul_oscuro"
+        android:textSize="13sp"/>
+
+    <TextView
+        android:id="@+id/resLineaCantidad"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.7"
+        android:gravity="center"
+        android:textColor="@color/decasport_azul_oscuro"
+        android:textSize="13sp"/>
+
+    <TextView
+        android:id="@+id/resLineaPrecio"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:gravity="end"
+        android:textColor="@color/decasport_azul_oscuro"
+        android:textSize="13sp"/>
+
+    <TextView
+        android:id="@+id/resLineaSubtotal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.4"
+        android:gravity="end"
+        android:textColor="@color/decasport_azul_oscuro"
+        android:textStyle="bold"
+        android:textSize="13sp"/>
+
+</LinearLayout>

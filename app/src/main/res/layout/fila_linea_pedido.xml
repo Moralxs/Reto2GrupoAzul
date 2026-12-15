@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Línea del pedido en curso: imagen, artículo, precio, cantidad (− / +), subtotal y quitar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@color/decasport_fondo"
+    android:padding="8dp"
+    android:layout_marginBottom="6dp">
+
+    <ImageView
+        android:id="@+id/imgLinea"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@color/white"
+        android:scaleType="centerInside"
+        android:contentDescription="@null"/>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="4dp">
+
+        <TextView
+            android:id="@+id/txtNombreLinea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/decasport_azul"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:maxLines="2"
+            android:ellipsize="end"/>
+
+        <TextView
+            android:id="@+id/txtDetalleLinea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/decasport_gris"
+            android:textSize="12sp"/>
+
+        <TextView
+            android:id="@+id/txtSubtotalLinea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/decasport_azul_oscuro"
+            android:textStyle="bold"
+            android:textSize="14sp"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnMenosLinea"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="36dp"
+        android:layout_height="40dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="−"
+        android:textColor="@color/decasport_azul"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/pedidos_menos"/>
+
+    <TextView
+        android:id="@+id/txtCantidadLinea"
+        android:layout_width="32dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/decasport_azul_oscuro"
+        android:textStyle="bold"
+        android:textSize="16sp"/>
+
+    <Button
+        android:id="@+id/btnMasLinea"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="36dp"
+        android:layout_height="40dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="+"
+        android:textColor="@color/decasport_azul"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/pedidos_mas"/>
+
+    <Button
+        android:id="@+id/btnQuitarLinea"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="36dp"
+        android:layout_height="40dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="✕"
+        android:textColor="#C62828"
+        android:textSize="16sp"
+        android:contentDescription="@string/pedidos_quitar_linea"/>
+
+</LinearLayout>

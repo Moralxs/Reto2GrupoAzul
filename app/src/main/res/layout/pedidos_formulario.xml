@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Formulario de nuevo pedido: número, Nombre, Descripción, Precio, Limpiar y Confirmar. -->
+<!-- Pedido en curso: fecha automática, partner, comercial, líneas de artículos y total. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#FFFFFF"
+    android:background="@color/white"
     android:padding="16dp">
 
     <!-- Número del pedido que se va a registrar -->
@@ -12,86 +12,117 @@
         android:id="@+id/numeroNuevoPedido"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Nuevo pedido #1"
-        android:textColor="#1768C5"
+        android:textColor="@color/decasport_azul"
         android:textStyle="bold"
         android:textSize="20sp"
         android:layout_marginBottom="12dp"/>
 
+    <!-- Fecha del sistema (no editable) -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Nombre *"
-        android:textColor="#263B59"
+        android:text="@string/pedidos_fecha"
+        android:textColor="@color/decasport_azul_oscuro"
         android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/campoNombrePedido"
+    <TextView
+        android:id="@+id/txtFechaPedido"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nombre del pedido"
-        android:inputType="textCapSentences"
-        android:singleLine="true"
-        android:padding="10dp"
-        android:background="@android:drawable/edit_text"
+        android:textColor="@color/decasport_azul_oscuro"
+        android:textSize="16sp"
+        android:paddingTop="4dp"
+        android:paddingBottom="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/pedidos_partner"
+        android:textColor="@color/decasport_azul_oscuro"
+        android:textStyle="bold" />
+
+    <Spinner
+        android:id="@+id/spPartner"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="12dp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Descripción"
-        android:textColor="#263B59"
+        android:text="@string/pedidos_comercial"
+        android:textColor="@color/decasport_azul_oscuro"
         android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/campoDescripcionPedido"
+    <Spinner
+        android:id="@+id/spComercial"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Descripción del pedido"
-        android:inputType="textCapSentences|textMultiLine"
-        android:maxLines="3"
-        android:padding="10dp"
-        android:background="@android:drawable/edit_text"
+        android:layout_height="48dp"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="12dp" />
 
+    <!-- Líneas del pedido -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Precio *"
-        android:textColor="#263B59"
+        android:text="@string/pedidos_articulos"
+        android:textColor="@color/decasport_azul_oscuro"
         android:textStyle="bold" />
 
-    <!-- Campo de precio con el símbolo € a la derecha -->
+    <LinearLayout
+        android:id="@+id/listaLineas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/txtSinLineas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/pedidos_sin_lineas"
+        android:textColor="@color/decasport_gris"
+        android:background="@color/decasport_fondo"
+        android:padding="12dp"
+        android:layout_marginTop="4dp"/>
+
+    <Button
+        android:id="@+id/btnAnadirArticulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/pedidos_anadir_articulo"
+        android:textAllCaps="false"
+        android:backgroundTint="@color/decasport_azul"
+        android:textColor="@color/white"/>
+
+    <!-- Total -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginTop="4dp">
+        android:background="@color/decasport_fondo"
+        android:padding="12dp"
+        android:layout_marginTop="12dp">
 
-        <EditText
-            android:id="@+id/campoPrecioPedido"
+        <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="0,00"
-            android:inputType="numberDecimal"
-            android:digits="0123456789.,"
-            android:singleLine="true"
-            android:padding="10dp"
-            android:background="@android:drawable/edit_text" />
+            android:text="@string/pedidos_total"
+            android:textColor="@color/decasport_azul_oscuro"
+            android:textStyle="bold"
+            android:textSize="18sp"/>
 
         <TextView
+            android:id="@+id/txtTotalPedido"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="€"
-            android:textColor="#1768C5"
+            android:textColor="@color/decasport_azul"
             android:textStyle="bold"
-            android:textSize="18sp"
-            android:paddingStart="10dp"
-            android:paddingEnd="4dp"/>
+            android:textSize="20sp"/>
     </LinearLayout>
 
     <!-- Botones -->
@@ -107,21 +138,21 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            android:text="Limpiar"
+            android:text="@string/pedidos_limpiar"
             android:textAllCaps="false"
-            android:backgroundTint="#263B59"
-            android:textColor="#FFFFFF"/>
+            android:backgroundTint="@color/decasport_azul_oscuro"
+            android:textColor="@color/white"/>
 
         <Button
-            android:id="@+id/btnConfirmarPedido"
+            android:id="@+id/btnRevisarPedido"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="8dp"
-            android:text="Confirmar"
+            android:text="@string/pedidos_revisar"
             android:textAllCaps="false"
-            android:backgroundTint="#1768C5"
-            android:textColor="#FFFFFF"/>
+            android:backgroundTint="@color/decasport_azul"
+            android:textColor="@color/white"/>
     </LinearLayout>
 
 </LinearLayout>

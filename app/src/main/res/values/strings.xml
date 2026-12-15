@@ -7,4 +7,62 @@
         <item>Clientes</item>
         <item>Pedidos</item>
     </string-array>
+
+    <!-- Pedidos -->
+    <string name="pedidos_titulo">Gestión de pedidos</string>
+    <string name="pedidos_total_cabecera">Total de pedidos: %1$d</string>
+    <string name="pedidos_nuevo">Nuevo pedido #%1$d</string>
+    <string name="pedidos_fecha">Fecha</string>
+    <string name="pedidos_partner">Partner *</string>
+    <string name="pedidos_comercial">Comercial *</string>
+    <string name="pedidos_articulos">Artículos del pedido</string>
+    <string name="pedidos_sin_lineas">Todavía no hay artículos. Pulsa «Añadir artículo».</string>
+    <string name="pedidos_anadir_articulo">+ Añadir artículo</string>
+    <string name="pedidos_total">Total</string>
+    <string name="pedidos_limpiar">Limpiar</string>
+    <string name="pedidos_revisar">Revisar pedido</string>
+    <string name="pedidos_registrados">Pedidos registrados</string>
+    <string name="pedidos_col_numero">Nº</string>
+    <string name="pedidos_col_fecha">Fecha</string>
+    <string name="pedidos_col_partner">Partner</string>
+    <string name="pedidos_col_total">Total</string>
+    <string name="pedidos_vacio">No hay pedidos registrados</string>
+    <string name="pedidos_opciones">Opciones del pedido</string>
+    <string name="pedidos_ver_detalle">Ver detalle</string>
+    <string name="pedidos_eliminar">Eliminar</string>
+    <string name="pedidos_cerrar">Cerrar</string>
+    <string name="pedidos_cancelar">Cancelar</string>
+    <string name="pedidos_anadir">Añadir</string>
+    <string name="pedidos_elegir_articulo">Elegir artículo</string>
+    <string name="pedidos_cantidad">Cantidad (máx. %1$d)</string>
+    <string name="pedidos_cantidad_invalida">Introduce una cantidad entre 1 y %1$d</string>
+    <string name="pedidos_sin_stock">No quedan existencias de este artículo</string>
+    <string name="pedidos_maximo_stock">Solo hay %1$d unidades en existencias</string>
+    <string name="pedidos_falta_articulo">Añade al menos un artículo al pedido</string>
+    <string name="pedidos_limpiar_titulo">Vaciar pedido</string>
+    <string name="pedidos_limpiar_mensaje">¿Quitar todos los artículos del pedido?</string>
+    <string name="pedidos_eliminar_titulo">Eliminar pedido</string>
+    <string name="pedidos_eliminar_mensaje">¿Seguro que quieres eliminar el pedido #%1$d de %2$s?</string>
+    <string name="pedidos_eliminado">Pedido eliminado</string>
+    <string name="pedidos_quitar_linea">Quitar artículo</string>
+    <string name="pedidos_menos">Restar una unidad</string>
+    <string name="pedidos_mas">Sumar una unidad</string>
+    <string name="pedidos_linea_detalle">%1$s · %2$s/ud.</string>
+    <string name="pedidos_articulo_detalle">%1$s · Existencias: %2$d</string>
+    <string name="pedidos_detalle_titulo">Pedido #%1$d</string>
+    <string name="logo_decasport">Logo DecaSport</string>
+
+    <!-- Resumen del pedido -->
+    <string name="resumen_titulo">Resumen del pedido</string>
+    <string name="resumen_numero">Nº pedido</string>
+    <string name="resumen_partner">Partner</string>
+    <string name="resumen_comercial">Comercial</string>
+    <string name="resumen_col_codigo">Código</string>
+    <string name="resumen_col_articulo">Artículo</string>
+    <string name="resumen_col_cantidad">Cant.</string>
+    <string name="resumen_col_precio">Precio</string>
+    <string name="resumen_col_subtotal">Subtotal</string>
+    <string name="resumen_editar">Editar pedido</string>
+    <string name="resumen_confirmar">Confirmar pedido</string>
+    <string name="resumen_confirmado">Pedido #%1$d confirmado</string>
 </resources>
