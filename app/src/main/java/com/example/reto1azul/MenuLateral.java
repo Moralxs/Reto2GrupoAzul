@@ -22,6 +22,7 @@ import androidx.core.view.WindowInsetsCompat;
  */
 public class MenuLateral {
     public static final String PREFS = "sesion";
+    static final String CLAVE_ID = "usuario_sqlite_id";
     public static final String CLAVE_NOMBRE = "nombre_usuario";
 
     private static final int ANCHO_PANEL_DP = 240;
@@ -94,7 +95,7 @@ public class MenuLateral {
         // Cerrar sesión: borra el usuario y vuelve a la pantalla de inicio de sesión.
         raiz.findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> {
             activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                    .edit().remove(CLAVE_NOMBRE).apply();
+                    .edit().remove(CLAVE_NOMBRE).remove(CLAVE_ID).apply();
             Intent intent = new Intent(activity, Iniciarsesion.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             activity.startActivity(intent);
@@ -130,9 +131,7 @@ public class MenuLateral {
     // Si no hay usuario guardado (nadie ha iniciado sesión o se ha cerrado), se va al login.
     // CLEAR_TASK borra las pantallas anteriores: con el botón atrás no se puede volver a ellas.
     private static void comprobarSesion(Activity activity) {
-        String usuario = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getString(CLAVE_NOMBRE, null);
-        if (usuario == null || usuario.isEmpty()) {
+        if (!Datos.sesionActiva(activity)) {
             Intent login = new Intent(activity, Iniciarsesion.class);
             login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             activity.startActivity(login);

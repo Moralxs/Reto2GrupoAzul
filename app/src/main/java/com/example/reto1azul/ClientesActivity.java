@@ -1,7 +1,6 @@
 package com.example.reto1azul;
 
 import android.os.Bundle;
-import android.content.SharedPreferences;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.MotionEvent;
@@ -16,21 +15,17 @@ import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.json.JSONException;
 import java.util.ArrayList;
 import java.util.Locale;
 
 /** Pantalla CRUD: crear, consultar, modificar y eliminar clientes. */
 public class ClientesActivity extends AppCompatActivity {
     private final ArrayList<Cliente> clientes = new ArrayList<>();
-    private SharedPreferences preferencias;
+    private Datos datos;
     private LinearLayout lista;
     private EditText buscar;
     private TextView total, titulo;
     private boolean todos, eliminando;
-    private int siguienteId = 1;
     private MenuLateral menu;
 
     @Override
@@ -46,11 +41,12 @@ public class ClientesActivity extends AppCompatActivity {
         });
 
         menu = new MenuLateral(this);
+        if (isFinishing()) return;
         lista = findViewById(R.id.listaClientes);
         buscar = findViewById(R.id.buscarCliente);
         total = findViewById(R.id.totalClientes);
         titulo = findViewById(R.id.tituloLista);
-        preferencias = getSharedPreferences("clientes", MODE_PRIVATE);
+        datos = new Datos(this);
         cargarClientes();
 
         // Cada botón cambia el modo de la lista o abre el formulario.
@@ -84,57 +80,9 @@ public class ClientesActivity extends AppCompatActivity {
         return super.dispatchGenericMotionEvent(event);
     }
 
-    // La primera vez se crean datos ficticios. Después se leen los datos guardados.
     private void cargarClientes() {
-        String json = preferencias.getString("lista", null);
-        if (json == null) {
-            String[] nombres = {"Iker García", "Ane Martínez", "Mikel López", "Laura Fernández",
-                    "Jon Ruiz", "Nerea Pérez", "Ander Alonso", "Maialen Díaz"};
-            String[] empresas = {"DecaSport", "Sport Center", "Fit Global", "Urban Sport",
-                    "Active Gym", "Sport Center", "Fit Global", "Urban Sport"};
-            for (int i = 0; i < nombres.length; i++) {
-                clientes.add(new Cliente(siguienteId++, nombres[i], "Bilbao",
-                        "60000000" + (i + 1), "cliente" + (i + 1) + "@example.com", empresas[i]));
-            }
-            guardarClientes();
-        } else {
-            try {
-                JSONArray array = new JSONArray(json);
-                // Cada objeto JSON se transforma en una instancia de Cliente.
-                for (int i = 0; i < array.length(); i++) {
-                    JSONObject c = array.getJSONObject(i);
-                    clientes.add(new Cliente(c.getInt("id"), c.getString("nombre"),
-                            c.getString("direccion"), c.getString("telefono"),
-                            c.getString("email"), c.getString("nom_empresa")));
-                }
-                siguienteId = preferencias.getInt("siguienteId", 1);
-                for (Cliente c : clientes) siguienteId = Math.max(siguienteId, c.id + 1);
-            } catch (JSONException e) {
-                Toast.makeText(this, "No se pudieron leer los datos guardados", Toast.LENGTH_LONG).show();
-            }
-        }
-    }
-
-    // Serializamos la lista como JSON y la guardamos localmente.
-    // SharedPreferences evita necesitar un servidor para esta práctica.
-    private void guardarClientes() {
-        try {
-            JSONArray array = new JSONArray();
-            for (Cliente c : clientes) {
-                JSONObject objeto = new JSONObject();
-                objeto.put("id", c.id);
-                objeto.put("nombre", c.nombre);
-                objeto.put("direccion", c.direccion);
-                objeto.put("telefono", c.telefono);
-                objeto.put("email", c.email);
-                objeto.put("nom_empresa", c.nom_empresa);
-                array.put(objeto);
-            }
-            preferencias.edit().putString("lista", array.toString())
-                    .putInt("siguienteId", siguienteId).apply();
-        } catch (JSONException e) {
-            Toast.makeText(this, "Error al guardar los clientes", Toast.LENGTH_SHORT).show();
-        }
+        clientes.clear();
+        clientes.addAll(datos.clientes());
     }
 
     private void mostrarClientes() {
@@ -216,22 +164,19 @@ public class ClientesActivity extends AppCompatActivity {
                 return;
             }
             // Al editar conservamos el ID; al crear usamos uno nuevo y nunca lo reutilizamos.
-            Cliente nuevo = new Cliente(anterior == null ? siguienteId++ : anterior.id,
+            Cliente nuevo = new Cliente(anterior == null ? 0 : anterior.id,
                     valor(nombre), valor(direccion), valor(telefono), valor(email), valor(empresa));
+            datos.guardar(nuevo, anterior == null);
+            cargarClientes();
             if (anterior == null) {
-                clientes.add(0, nuevo);
                 todos = false;
                 eliminando = false;
                 buscar.setText("");
-            } else {
-                int indice = clientes.indexOf(anterior);
-                if (indice >= 0) clientes.set(indice, nuevo);
             }
-            guardarClientes();
             mostrarClientes();
             dialogo.dismiss();
             Toast.makeText(this, anterior == null ? "Cliente agregado" : "Datos modificados", Toast.LENGTH_SHORT).show();
-            if (anterior != null) ficha(nuevo);
+            if (anterior != null) ficha(clientes.stream().filter(c -> c.id == nuevo.id).findFirst().orElse(nuevo));
         });
     }
 
@@ -245,8 +190,8 @@ public class ClientesActivity extends AppCompatActivity {
                 .setMessage("¿Seguro que quieres eliminar a " + c.nombre + " (ID " + c.id + ")?")
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Eliminar", (d, w) -> {
-                    clientes.remove(c);
-                    guardarClientes();
+                    datos.db.execSQL("UPDATE clientes SET visible=0 WHERE id=?", new Object[]{c.id});
+                    cargarClientes();
                     mostrarClientes();
                     Toast.makeText(this, "Cliente eliminado", Toast.LENGTH_SHORT).show();
                 }).show();

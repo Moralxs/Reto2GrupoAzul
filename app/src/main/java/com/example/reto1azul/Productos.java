@@ -25,28 +25,22 @@ public class Productos extends AppCompatActivity {
         setContentView(R.layout.productos);
 
         menu = new MenuLateral(this);
+        if (isFinishing()) return;
 
         txtCesta = findViewById(R.id.txtCesta);
         listaProductos = findViewById(R.id.listaProductos);
 
-        // Cargar productos
-        cargarProducto(
-                "Bicicleta de Montaña DecaSport Pro",
-                "599,99 €",
-                "Bicicleta de montaña de alto rendimiento, " +
-                        "ideal para todo tipo de terrenos. Ligera, " +
-                        "resistente y con un diseño moderno.",
-                R.drawable.bici
-        );
-
-        cargarProducto(
-                "Zapatillas Deportivas DecaSport",
-                "79,99 €",
-                "Zapatillas deportivas cómodas y ligeras, " +
-                        "perfectas para entrenamientos y actividades " +
-                        "al aire libre.",
-                R.drawable.images__1_
-        );
+        Datos datos = new Datos(this);
+        try (android.database.Cursor c = datos.consultar(
+                "SELECT nombre,precio_venta,descripcion,imagen FROM productos ORDER BY id")) {
+            while (c.moveToNext()) {
+                int imagen = R.drawable.decasport;
+                if ("bici".equals(c.getString(3))) imagen = R.drawable.bici;
+                if ("images__1_".equals(c.getString(3))) imagen = R.drawable.images__1_;
+                String precio = String.format(java.util.Locale.FRANCE, "%.2f €", c.getLong(1) / 100.0);
+                cargarProducto(c.getString(0), precio, c.getString(2), imagen);
+            }
+        }
     }
 
     private void cargarProducto(
