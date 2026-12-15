@@ -10,6 +10,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
+        android:paddingStart="64dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="10dp">
@@ -59,9 +60,6 @@
         android:layout_weight="1"
         android:orientation="horizontal"
         android:baselineAligned="false">
-
-        <!-- MENU LATERAL RETRACTIL -->
-        <include layout="@layout/menu_lateral" />
 
         <!-- CONTENIDO PRINCIPAL -->
         <ScrollView

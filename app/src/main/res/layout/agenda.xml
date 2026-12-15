@@ -6,8 +6,6 @@
     android:orientation="horizontal"
     android:background="#E3F2FD">
 
-    <include layout="@layout/menu_lateral" />
-
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
