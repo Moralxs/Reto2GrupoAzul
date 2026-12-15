@@ -1,107 +1,175 @@
 package com.example.reto1azul;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
-/** Controlador reutilizable del menú: evita duplicar la lógica en cada pantalla. */
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+/**
+ * Menú desplegable flotante, reutilizable en todas las pantallas.
+ * Se añade solo encima del contenido de la Activity: basta con hacer
+ * new MenuLateral(this) después de setContentView(...).
+ */
 public class MenuLateral {
+    public static final String PREFS = "sesion";
+    public static final String CLAVE_NOMBRE = "nombre_usuario";
+
+    private static final int ANCHO_PANEL_DP = 240;
+    private static final int DURACION_MS = 200;
+
     private final Activity activity;
-    private final View menu, opciones;
+    private final View raiz, fondo, panel, btnMenu;
+    private final TextView tvSaludo;
+    private final OnBackPressedCallback alVolver;
     private boolean abierto;
 
     public MenuLateral(Activity activity) {
         this.activity = activity;
-        menu = activity.findViewById(R.id.menuLateral);
-        opciones = activity.findViewById(R.id.opcionesMenu);
 
-        if (menu == null || opciones == null) return;
-
-        // En una pantalla táctil se abre o se cierra mediante el botón.
-        View btnMenu = activity.findViewById(R.id.btnMenu);
-        if (btnMenu != null) {
-            btnMenu.setOnClickListener(v -> cambiar(!abierto));
+        // Añadimos el menú encima del contenido de la pantalla (sin tocar su layout).
+        ViewGroup contenido = activity.findViewById(android.R.id.content);
+        View existente = contenido.findViewById(R.id.menuRaiz);
+        if (existente != null) {
+            raiz = existente;
+        } else {
+            raiz = LayoutInflater.from(activity).inflate(R.layout.menu_lateral, contenido, false);
+            contenido.addView(raiz);
         }
 
-        View btnInicio = activity.findViewById(R.id.btnInicio);
-        if (btnInicio != null) {
-            btnInicio.setOnClickListener(v -> {
-                if (!(activity instanceof MainActivity)) {
-                    Intent intent = new Intent(activity, MainActivity.class);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    activity.startActivity(intent);
-                    activity.finish();
-                } else cambiar(false);
-            });
+        fondo = raiz.findViewById(R.id.menuFondo);
+        panel = raiz.findViewById(R.id.menuLateral);
+        btnMenu = raiz.findViewById(R.id.btnMenu);
+        tvSaludo = raiz.findViewById(R.id.tvSaludoMenu);
+
+        ajustarBarrasDelSistema();
+        actualizarSaludo();
+
+        // Abrir/cerrar con ☰, tocando fuera del panel o con el botón atrás.
+        btnMenu.setOnClickListener(v -> cambiar(!abierto));
+        fondo.setOnClickListener(v -> cambiar(false));
+
+        alVolver = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                cambiar(false);
+            }
+        };
+        if (activity instanceof ComponentActivity) {
+            ComponentActivity ca = (ComponentActivity) activity;
+            ca.getOnBackPressedDispatcher().addCallback(ca, alVolver);
         }
 
-        View btnProductos = activity.findViewById(R.id.button6);
-        if (btnProductos != null) {
-            btnProductos.setOnClickListener(v -> {
-                if (!(activity instanceof Productos)) {
-                    activity.startActivity(new Intent(activity, Productos.class));
-                    cambiar(false);
-                } else cambiar(false);
-            });
-        }
+        // Navegación
+        View btnInicio = raiz.findViewById(R.id.btnInicio);
+        btnInicio.setOnClickListener(v -> {
+            if (!(activity instanceof MainActivity)) {
+                Intent intent = new Intent(activity, MainActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                activity.startActivity(intent);
+                activity.finish();
+            } else {
+                cambiar(false);
+            }
+        });
 
-        View btnAgenda = activity.findViewById(R.id.button);
-        if (btnAgenda != null) {
-            btnAgenda.setOnClickListener(v -> {
-                if (!(activity instanceof Agenda)) {
-                    activity.startActivity(new Intent(activity, Agenda.class));
-                    cambiar(false);
-                } else cambiar(false);
-            });
-        }
+        irA(R.id.button6, Productos.class);
+        irA(R.id.button, Agenda.class);
+        irA(R.id.button3, ClientesActivity.class);
 
-        View btnClientes = activity.findViewById(R.id.button3);
-        if (btnClientes != null) {
-            btnClientes.setOnClickListener(v -> {
-                if (!(activity instanceof ClientesActivity)) {
-                    activity.startActivity(new Intent(activity, ClientesActivity.class));
-                    cambiar(false);
-                } else cambiar(false);
-            });
-        }
-
-        View btnPedidos = activity.findViewById(R.id.button2);
-        if (btnPedidos != null) {
-            btnPedidos.setOnClickListener(v ->
+        raiz.findViewById(R.id.button2).setOnClickListener(v ->
                 Toast.makeText(activity, "Sección de pedidos pendiente de implementar", Toast.LENGTH_SHORT).show());
+
+        // Cerrar sesión: borra el usuario y vuelve a la pantalla de inicio de sesión.
+        raiz.findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> {
+            activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .edit().remove(CLAVE_NOMBRE).apply();
+            Intent intent = new Intent(activity, Iniciarsesion.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            activity.startActivity(intent);
+            activity.finish();
+        });
+    }
+
+    private void irA(int idBoton, Class<? extends Activity> destino) {
+        raiz.findViewById(idBoton).setOnClickListener(v -> {
+            if (!destino.isInstance(activity)) {
+                activity.startActivity(new Intent(activity, destino));
+            }
+            cambiar(false);
+        });
+    }
+
+    // Deja el botón ☰ y el panel por debajo/dentro de las barras del sistema.
+    private void ajustarBarrasDelSistema() {
+        ViewCompat.setOnApplyWindowInsetsListener(raiz, (v, insets) -> {
+            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) btnMenu.getLayoutParams();
+            lp.topMargin = dp(8) + barras.top;
+            lp.leftMargin = dp(8) + barras.left;
+            btnMenu.setLayoutParams(lp);
+
+            panel.setPadding(dp(12) + barras.left, dp(64) + barras.top, dp(12), dp(16) + barras.bottom);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(raiz);
+    }
+
+    // El nombre se guarda al iniciar sesión, así se ve igual en todas las pantallas.
+    private void actualizarSaludo() {
+        String nombre = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString(CLAVE_NOMBRE, null);
+        if (nombre != null && !nombre.isEmpty()) {
+            tvSaludo.setText("Hola, " + nombre);
+            tvSaludo.setVisibility(View.VISIBLE);
+        } else {
+            tvSaludo.setVisibility(View.GONE);
         }
     }
 
-    // Convertimos dp a píxeles para conservar el ancho en cualquier pantalla.
     private int dp(int valor) {
         return Math.round(valor * activity.getResources().getDisplayMetrics().density);
     }
 
     private void cambiar(boolean abrir) {
-        if (opciones == null || menu == null) return;
         if (abierto == abrir) return;
         abierto = abrir;
-        opciones.setVisibility(abrir ? View.VISIBLE : View.GONE);
-        ViewGroup.LayoutParams params = menu.getLayoutParams();
-        params.width = dp(abrir ? 150 : 48);
-        menu.setLayoutParams(params);
+        alVolver.setEnabled(abrir);
+
+        if (abrir) {
+            actualizarSaludo();
+            fondo.setAlpha(0f);
+            fondo.setVisibility(View.VISIBLE);
+            fondo.animate().alpha(1f).setDuration(DURACION_MS).start();
+
+            panel.setTranslationX(-dp(ANCHO_PANEL_DP));
+            panel.setVisibility(View.VISIBLE);
+            panel.animate().translationX(0f).setDuration(DURACION_MS).start();
+        } else {
+            fondo.animate().alpha(0f).setDuration(DURACION_MS)
+                    .withEndAction(() -> {
+                        if (!abierto) fondo.setVisibility(View.GONE);
+                    }).start();
+            panel.animate().translationX(-dp(ANCHO_PANEL_DP)).setDuration(DURACION_MS)
+                    .withEndAction(() -> {
+                        if (!abierto) panel.setVisibility(View.GONE);
+                    }).start();
+        }
     }
 
-    // La Activity recibe el movimiento del ratón incluso encima de los botones.
-    // Si sale del área del menú, se vuelve a esconder automáticamente.
+    // Ya no se usa (el menú se abre con ☰). Se deja vacío para no romper las
+    // Activities que todavía llamen a este método.
     public void procesarRaton(MotionEvent event) {
-        if (menu == null) return;
-        int accion = event.getActionMasked();
-        if (accion == MotionEvent.ACTION_HOVER_EXIT) {
-            cambiar(false);
-        } else if (accion == MotionEvent.ACTION_HOVER_MOVE || accion == MotionEvent.ACTION_HOVER_ENTER) {
-            int[] posicion = new int[2];
-            menu.getLocationOnScreen(posicion);
-            float x = event.getRawX() - posicion[0];
-            cambiar(x >= 0 && x < dp(abierto ? 150 : 48));
-        }
     }
 }

@@ -1,5 +1,6 @@
 package com.example.reto1azul;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -31,11 +32,14 @@ public class Iniciarsesion extends AppCompatActivity {
             // Nombre = parte del email antes de la @
             String nombre = email.contains("@") ? email.substring(0, email.indexOf("@")) : email;
 
-            Intent intent = new Intent(Iniciarsesion.this, MainActivity.class);
-            intent.putExtra("nombre_usuario", nombre);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
+            // Se guarda para que el menú muestre "Hola, nombre" en todas las pantallas.
+            getSharedPreferences(MenuLateral.PREFS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(MenuLateral.CLAVE_NOMBRE, nombre)
+                    .apply();
+
+            startActivity(new Intent(Iniciarsesion.this, MainActivity.class));
+            finish(); // evita volver al login con el botón atrás
         });
     }
 }
