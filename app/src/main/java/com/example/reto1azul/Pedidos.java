@@ -1,6 +1,5 @@
 package com.example.reto1azul;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -16,9 +15,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -32,7 +28,7 @@ public class Pedidos extends AppCompatActivity {
     private static final String PARTNER_POR_DEFECTO = "DecaSport";
 
     private final ArrayList<Pedido> pedidos = new ArrayList<>();
-    private SharedPreferences preferencias;
+    private Datos datos;
     private LinearLayout lista;
     private EditText nombre, descripcion, precio;
     private TextView total, numeroNuevo;
@@ -52,13 +48,14 @@ public class Pedidos extends AppCompatActivity {
         });
 
         menu = new MenuLateral(this);
+        if (isFinishing()) return;
         lista = findViewById(R.id.listaPedidos);
         total = findViewById(R.id.totalPedidos);
         numeroNuevo = findViewById(R.id.numeroNuevoPedido);
         nombre = findViewById(R.id.campoNombrePedido);
         descripcion = findViewById(R.id.campoDescripcionPedido);
         precio = findViewById(R.id.campoPrecioPedido);
-        preferencias = getSharedPreferences("pedidos", MODE_PRIVATE);
+        datos = new Datos(this);
         cargarPedidos();
 
         findViewById(R.id.btnLimpiarPedido).setOnClickListener(v -> limpiar());
@@ -67,53 +64,9 @@ public class Pedidos extends AppCompatActivity {
     }
 
     // La primera vez se crean datos de prueba. Después se leen los datos guardados.
-    // Cuando exista la API REST, este método será el que pida los pedidos al servidor.
     private void cargarPedidos() {
-        String json = preferencias.getString("lista", null);
-        if (json == null) {
-            pedidos.add(new Pedido(siguienteNumero++, "Equipación club", "Camisetas y pantalones",
-                    "14/12/2026", "DecaSport", 249.90));
-            pedidos.add(new Pedido(siguienteNumero++, "Zapatillas running", "Reposición de tallas",
-                    "13/12/2026", "Nike", 89.95));
-            pedidos.add(new Pedido(siguienteNumero++, "Balones entrenamiento", "Lote de 10 balones",
-                    "12/12/2026", "Adidas", 159.00));
-            guardarPedidos();
-        } else {
-            try {
-                JSONArray array = new JSONArray(json);
-                for (int i = 0; i < array.length(); i++) {
-                    JSONObject p = array.getJSONObject(i);
-                    pedidos.add(new Pedido(p.getInt("numero"), p.getString("nombre"),
-                            p.getString("descripcion"), p.getString("fecha"),
-                            p.getString("partner"), p.getDouble("total")));
-                }
-                siguienteNumero = preferencias.getInt("siguienteNumero", 1);
-                for (Pedido p : pedidos) siguienteNumero = Math.max(siguienteNumero, p.numero + 1);
-            } catch (JSONException e) {
-                Toast.makeText(this, "No se pudieron leer los pedidos guardados", Toast.LENGTH_LONG).show();
-            }
-        }
-    }
-
-    // Igual que en Clientes: la lista se guarda como JSON en SharedPreferences.
-    private void guardarPedidos() {
-        try {
-            JSONArray array = new JSONArray();
-            for (Pedido p : pedidos) {
-                JSONObject objeto = new JSONObject();
-                objeto.put("numero", p.numero);
-                objeto.put("nombre", p.nombre);
-                objeto.put("descripcion", p.descripcion);
-                objeto.put("fecha", p.fecha);
-                objeto.put("partner", p.partner);
-                objeto.put("total", p.total);
-                array.put(objeto);
-            }
-            preferencias.edit().putString("lista", array.toString())
-                    .putInt("siguienteNumero", siguienteNumero).apply();
-        } catch (JSONException e) {
-            Toast.makeText(this, "Error al guardar los pedidos", Toast.LENGTH_SHORT).show();
-        }
+        datos.cargarPedidos(pedidos);
+        siguienteNumero = (int) datos.numero("SELECT seq FROM sqlite_sequence WHERE name='ventas'") + 1;
     }
 
     private void mostrarPedidos() {
@@ -189,8 +142,8 @@ public class Pedidos extends AppCompatActivity {
         String hoy = new SimpleDateFormat("dd/MM/yyyy", ES).format(new Date());
         Pedido nuevo = new Pedido(siguienteNumero++, valor(nombre), valor(descripcion),
                 hoy, PARTNER_POR_DEFECTO, importe);
+        datos.guardarPedido(nuevo);
         pedidos.add(0, nuevo);
-        guardarPedidos();
         limpiar();
         mostrarPedidos();
         Toast.makeText(this, "Pedido #" + nuevo.numero + " registrado", Toast.LENGTH_SHORT).show();
@@ -210,8 +163,8 @@ public class Pedidos extends AppCompatActivity {
                 .setMessage("¿Seguro que quieres eliminar el pedido #" + p.numero + " (" + p.nombre + ")?")
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Eliminar", (d, w) -> {
+                    datos.db.delete("ventas", "id=?", new String[]{String.valueOf(p.numero)});
                     pedidos.remove(p);
-                    guardarPedidos();
                     mostrarPedidos();
                     Toast.makeText(this, "Pedido eliminado", Toast.LENGTH_SHORT).show();
                 }).show();
