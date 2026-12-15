@@ -54,20 +54,58 @@
             android:gravity="center_horizontal"
             android:padding="16dp">
 
-            <ImageView
-                android:id="@+id/imageView2"
-                android:layout_width="180dp"
-                android:layout_height="180dp"
-                android:scaleType="centerInside"
-                app:srcCompat="@drawable/bici" />
+            <!-- DATOS DE LA DELEGACIÓN. Teléfono y email se pulsan (ver MainActivity). -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:background="@color/light_blue_background">
 
-            <ImageView
-                android:id="@+id/imageView"
-                android:layout_width="180dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="12dp"
-                android:scaleType="centerInside"
-                app:srcCompat="@drawable/images__1_" />
+                <TextView
+                    android:id="@+id/txtDelegacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Delegación de Gipuzkoa"
+                    android:textColor="#1768C5"
+                    android:textStyle="bold"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/txtDireccion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="📍 Berio Pasealekua, 50, 20018 Donostia / San Sebastián, Gipuzkoa"
+                    android:textColor="#263B59"
+                    android:textSize="15sp" />
+
+                <!-- minHeight 48dp: tamaño mínimo recomendado para tocar con el dedo -->
+                <TextView
+                    android:id="@+id/txtTelefono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:text="📞 943 000 000"
+                    android:textColor="#1768C5"
+                    android:textSize="15sp"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Llamar a la delegación" />
+
+                <TextView
+                    android:id="@+id/txtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:text="✉️ gipuzkoa@decasport.example"
+                    android:textColor="#1768C5"
+                    android:textSize="15sp"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Enviar un correo a la delegación" />
+
+            </LinearLayout>
 
             <FrameLayout
                 android:layout_width="match_parent"
