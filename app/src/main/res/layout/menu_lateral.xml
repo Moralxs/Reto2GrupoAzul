@@ -1,18 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Menú común para Inicio y Clientes. Java abre/cierra el bloque de opciones. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/menuLateral"
-    android:layout_width="48dp" android:layout_height="match_parent"
-    android:orientation="vertical">
-    <Button android:id="@+id/btnMenu" android:layout_width="match_parent"
-        android:layout_height="48dp" android:minWidth="0dp" android:padding="0dp"
-        android:text="☰" android:contentDescription="Abrir o cerrar menú" />
-    <LinearLayout android:id="@+id/opcionesMenu" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
-        <Button android:id="@+id/btnInicio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Inicio"/>
-        <Button android:id="@+id/button6" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Productos"/>
-        <Button android:id="@+id/button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ventas"/>
-        <Button android:id="@+id/button3" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Clientes"/>
-        <Button android:id="@+id/button2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pedidos"/>
+<!-- Menú flotante común. MenuLateral.java lo añade encima del contenido de cada pantalla,
+     por eso NO hay que usar <include> de este layout en las pantallas. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/menuRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Capa oscura detrás del panel: al tocarla se cierra el menú -->
+    <View
+        android:id="@+id/menuFondo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+
+    <!-- Panel del menú, con fondo propio y flotando sobre el contenido -->
+    <LinearLayout
+        android:id="@+id/menuLateral"
+        android:layout_width="240dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#263B59"
+        android:elevation="16dp"
+        android:clickable="true"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="64dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/opcionesMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnInicio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#1768C5"
+                android:text="Inicio"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/button6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#1768C5"
+                android:text="Productos"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#1768C5"
+                android:text="Ventas"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/button3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#1768C5"
+                android:text="Clientes"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/button2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#1768C5"
+                android:text="Pedidos"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Empuja saludo y cierre de sesión hacia la parte inferior -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvSaludoMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnCerrarSesion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#C62828"
+            android:text="Cerrar sesión"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
     </LinearLayout>
-</LinearLayout>
+
+    <!-- Botón ☰ siempre visible arriba a la izquierda (por encima del panel) -->
+    <Button
+        android:id="@+id/btnMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="8dp"
+        android:elevation="24dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="☰"
+        android:contentDescription="Abrir o cerrar menú" />
+
+</FrameLayout>

@@ -16,10 +16,11 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="YOUR_API_KEY_HERE" />
+            android:value="AIzaSyASv7Emhu1jmnTWwv3psJ5LL8WVzAniwGI" />
 
+        <!-- Pantalla de arranque: inicio de sesión -->
         <activity
-            android:name=".MainActivity"
+            android:name=".Iniciarsesion"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -29,8 +30,9 @@
             </intent-filter>
         </activity>
 
+        <!-- Pantalla principal: se abre tras el login -->
         <activity
-            android:name=".Iniciarsesion"
+            android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
