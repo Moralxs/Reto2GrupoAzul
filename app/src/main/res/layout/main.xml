@@ -32,8 +32,8 @@
             android:textSize="23sp" />
 
         <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="72dp"
+            android:layout_height="45dp"
             android:src="@drawable/decasport"
             android:scaleType="fitCenter"
             android:contentDescription="Logo DecaSport" />
