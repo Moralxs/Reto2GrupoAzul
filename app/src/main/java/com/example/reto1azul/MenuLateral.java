@@ -8,7 +8,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
@@ -86,9 +85,7 @@ public class MenuLateral {
         irA(R.id.button6, Productos.class);
         irA(R.id.button, Agenda.class);
         irA(R.id.button3, ClientesActivity.class);
-
-        raiz.findViewById(R.id.button2).setOnClickListener(v ->
-                Toast.makeText(activity, "Sección de pedidos pendiente de implementar", Toast.LENGTH_SHORT).show());
+        irA(R.id.button2, Pedidos.class);
 
         // Cerrar sesión: borra el usuario y vuelve a la pantalla de inicio de sesión.
         raiz.findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> {

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de pedidos (vertical / móviles): formulario arriba y listado debajo.
+     En pantallas anchas se usa layout-w600dp/pedidos.xml (dos columnas). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainPedidos"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#E3F2FD"
+    android:focusableInTouchMode="true">
+
+    <!-- CABECERA -->
+    <include layout="@layout/pedidos_cabecera" />
+
+    <!-- TITULO -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gestión de pedidos"
+        android:textColor="#263B59"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:padding="12dp"/>
+
+    <!-- CONTENIDO -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <include layout="@layout/pedidos_formulario" />
+
+            <include
+                layout="@layout/pedidos_listado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
