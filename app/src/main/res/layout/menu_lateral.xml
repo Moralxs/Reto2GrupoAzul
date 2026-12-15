@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:backgroundTint="#1768C5"
-                android:text="Ventas"
+                android:text="Agenda"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
 

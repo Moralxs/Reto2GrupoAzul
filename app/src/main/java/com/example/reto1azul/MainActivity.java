@@ -1,8 +1,13 @@
 package com.example.reto1azul;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,6 +23,13 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 
 public class MainActivity extends AppCompatActivity implements OnMapReadyCallback {
+
+    // Datos de contacto de la delegación (se muestran en main.xml).
+    private static final String TELEFONO = "943000000";
+    private static final String EMAIL = "gipuzkoa@decasport.example";
+    // Berio Pasealekua, 50, 20018 Donostia (coordenadas de OpenStreetMap).
+    private static final String DIRECCION = "Berio Pasealekua 50, 20018 Donostia";
+    private static final LatLng UBICACION = new LatLng(43.3045, -2.0166);
 
     private GoogleMap mMap;
     private MenuLateral menu;
@@ -45,14 +57,39 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             mapFragment.getMapAsync(this);
         }
 
+        // Teléfono: abre el marcador con el número ya escrito (ACTION_DIAL no necesita permisos).
+        TextView txtTelefono = findViewById(R.id.txtTelefono);
+        txtTelefono.setOnClickListener(v ->
+                abrir(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + TELEFONO)),
+                        "No hay una aplicación de teléfono disponible"));
+
+        // Email: abre la app de correo con el destinatario ya puesto.
+        TextView txtEmail = findViewById(R.id.txtEmail);
+        txtEmail.setOnClickListener(v -> {
+            Intent correo = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + EMAIL));
+            correo.putExtra(Intent.EXTRA_SUBJECT, "Contacto DecaSport");
+            abrir(correo, "No hay una aplicación de correo disponible");
+        });
+
+        // Abre la dirección en la app de Google Maps (o en el navegador si no está instalada).
+        // No depende de la API key, así que funciona aunque el mapa incrustado no cargue.
         Button btnMapa = findViewById(R.id.btnMapa);
         if (btnMapa != null) {
             btnMapa.setOnClickListener(v -> {
-                if (mMap != null) {
-                    LatLng donostia = new LatLng(43.3183, -1.9812);
-                    mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(donostia, 15));
-                }
+                Uri direccion = Uri.parse("https://www.google.com/maps/search/?api=1&query="
+                        + Uri.encode(DIRECCION));
+                abrir(new Intent(Intent.ACTION_VIEW, direccion),
+                        "No hay una aplicación de mapas ni navegador disponible");
             });
+        }
+    }
+
+    // Lanza otra app (teléfono, correo...). Si no hay ninguna instalada, avisa en vez de cerrarse.
+    private void abrir(Intent intent, String mensajeSiNoHay) {
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, mensajeSiNoHay, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -60,18 +97,15 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     public void onMapReady(@NonNull GoogleMap googleMap) {
         mMap = googleMap;
 
-        // Ubicación de referencia: centro de Donostia
-        LatLng donostia = new LatLng(43.3183, -1.9812);
-
         // Añadir marcador
         mMap.addMarker(
                 new MarkerOptions()
-                        .position(donostia)
+                        .position(UBICACION)
                         .title("DecaSport")
-                        .snippet("Equipamiento deportivo")
+                        .snippet("Berio Pasealekua, 50")
         );
 
         // Centrar el mapa
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(donostia, 15));
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(UBICACION, 16));
     }
 }
