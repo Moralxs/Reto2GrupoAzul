@@ -5,11 +5,11 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:background="#FFFFFF"
+    android:background="@color/white"
     android:paddingStart="10dp"
-    android:paddingEnd="4dp"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp"
+    android:paddingEnd="@dimen/margen_minimo"
+    android:paddingTop="@dimen/margen_minimo"
+    android:paddingBottom="@dimen/margen_minimo"
     android:layout_marginTop="1dp"
     android:minHeight="52dp"
     android:clickable="true"
@@ -20,17 +20,17 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="0.8"
-        android:textColor="#1768C5"
+        android:textColor="@color/azul_decasport"
         android:textStyle="bold"
-        android:textSize="14sp"/>
+        android:textSize="@dimen/texto_normal"/>
 
     <TextView
         android:id="@+id/filaFechaPedido"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1.4"
-        android:textColor="#263B59"
-        android:textSize="14sp"/>
+        android:textColor="@color/azul_oscuro"
+        android:textSize="@dimen/texto_normal"/>
 
     <TextView
         android:id="@+id/filaPartnerPedido"
@@ -39,8 +39,8 @@
         android:layout_weight="1.4"
         android:ellipsize="end"
         android:singleLine="true"
-        android:textColor="#263B59"
-        android:textSize="14sp"/>
+        android:textColor="@color/azul_oscuro"
+        android:textSize="@dimen/texto_normal"/>
 
     <TextView
         android:id="@+id/filaTotalPedido"
@@ -48,9 +48,9 @@
         android:layout_height="wrap_content"
         android:layout_weight="1.3"
         android:gravity="end"
-        android:textColor="#263B59"
+        android:textColor="@color/azul_oscuro"
         android:textStyle="bold"
-        android:textSize="14sp"/>
+        android:textSize="@dimen/texto_normal"/>
 
     <Button
         android:id="@+id/filaOpcionesPedido"
@@ -60,10 +60,10 @@
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:padding="0dp"
-        android:text="⋯"
-        android:textColor="#1768C5"
-        android:textSize="20sp"
+        android:text="@string/icono_opciones"
+        android:textColor="@color/azul_decasport"
+        android:textSize="@dimen/texto_subtitulo"
         android:textStyle="bold"
-        android:contentDescription="Opciones del pedido"/>
+        android:contentDescription="@string/desc_opciones_pedido"/>
 
 </LinearLayout>

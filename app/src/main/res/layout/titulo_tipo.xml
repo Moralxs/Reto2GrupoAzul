@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Título de cada grupo del catálogo (Ciclismo, Running...). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/margen_medio"
+    android:layout_marginBottom="@dimen/margen_pequeno"
+    android:background="@color/azul_decasport"
+    android:paddingHorizontal="@dimen/margen_grande"
+    android:paddingVertical="@dimen/margen_pequeno"
+    android:textColor="@color/white"
+    android:textSize="@dimen/texto_subtitulo"
+    android:textStyle="bold" />

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tamaños de texto -->
+    <dimen name="texto_normal">14sp</dimen>
+    <dimen name="texto_boton">15sp</dimen>
+    <dimen name="texto_medio">16sp</dimen>
+    <dimen name="texto_destacado">18sp</dimen>
+    <dimen name="texto_subtitulo">20sp</dimen>
+    <dimen name="texto_titulo">22sp</dimen>
+    <dimen name="texto_cabecera">23sp</dimen>
+    <dimen name="texto_grande">24sp</dimen>
+
+    <!-- Márgenes y rellenos -->
+    <dimen name="margen_minimo">4dp</dimen>
+    <dimen name="margen_pequeno">8dp</dimen>
+    <dimen name="margen_medio">12dp</dimen>
+    <dimen name="margen_grande">16dp</dimen>
+    <!-- Hueco a la izquierda de la cabecera para el botón del menú lateral -->
+    <dimen name="espacio_boton_menu">64dp</dimen>
+
+    <!-- Imágenes -->
+    <dimen name="ancho_logo_cabecera">72dp</dimen>
+    <dimen name="alto_logo_cabecera">45dp</dimen>
+    <dimen name="alto_imagen_producto">180dp</dimen>
+</resources>

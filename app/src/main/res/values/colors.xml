@@ -4,4 +4,11 @@
     <color name="white">#FFFFFFFF</color>
     <color name="light_blue_background">#E3F2FD</color>
     <color name="dark_blue_button">#1565C0</color>
+    <!-- Colores corporativos de DecaSport -->
+    <color name="azul_decasport">#1768C5</color>
+    <color name="azul_oscuro">#263B59</color>
+    <color name="gris_texto">#555555</color>
+    <color name="rojo_error">#C62828</color>
+    <!-- Fondo semitransparente detrás del menú lateral -->
+    <color name="fondo_oscurecido">#66000000</color>
 </resources>

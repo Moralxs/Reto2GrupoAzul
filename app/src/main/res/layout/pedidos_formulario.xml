@@ -4,63 +4,63 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#FFFFFF"
-    android:padding="16dp">
+    android:background="@color/white"
+    android:padding="@dimen/margen_grande">
 
     <!-- Número del pedido que se va a registrar -->
     <TextView
         android:id="@+id/numeroNuevoPedido"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Nuevo pedido #1"
-        android:textColor="#1768C5"
+        android:text="@string/nuevo_pedido_inicial"
+        android:textColor="@color/azul_decasport"
         android:textStyle="bold"
-        android:textSize="20sp"
-        android:layout_marginBottom="12dp"/>
+        android:textSize="@dimen/texto_subtitulo"
+        android:layout_marginBottom="@dimen/margen_medio"/>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Nombre *"
-        android:textColor="#263B59"
+        android:text="@string/campo_nombre_obligatorio"
+        android:textColor="@color/azul_oscuro"
         android:textStyle="bold" />
 
     <EditText
         android:id="@+id/campoNombrePedido"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nombre del pedido"
+        android:hint="@string/hint_nombre_pedido"
         android:inputType="textCapSentences"
         android:singleLine="true"
         android:padding="10dp"
         android:background="@android:drawable/edit_text"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginTop="@dimen/margen_minimo"
+        android:layout_marginBottom="@dimen/margen_medio" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Descripción"
-        android:textColor="#263B59"
+        android:text="@string/campo_descripcion"
+        android:textColor="@color/azul_oscuro"
         android:textStyle="bold" />
 
     <EditText
         android:id="@+id/campoDescripcionPedido"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Descripción del pedido"
+        android:hint="@string/hint_descripcion_pedido"
         android:inputType="textCapSentences|textMultiLine"
         android:maxLines="3"
         android:padding="10dp"
         android:background="@android:drawable/edit_text"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginTop="@dimen/margen_minimo"
+        android:layout_marginBottom="@dimen/margen_medio" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Precio *"
-        android:textColor="#263B59"
+        android:text="@string/campo_precio_obligatorio"
+        android:textColor="@color/azul_oscuro"
         android:textStyle="bold" />
 
     <!-- Campo de precio con el símbolo € a la derecha -->
@@ -69,14 +69,14 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginTop="4dp">
+        android:layout_marginTop="@dimen/margen_minimo">
 
         <EditText
             android:id="@+id/campoPrecioPedido"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="0,00"
+            android:hint="@string/hint_precio"
             android:inputType="numberDecimal"
             android:digits="0123456789.,"
             android:singleLine="true"
@@ -86,12 +86,12 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="€"
-            android:textColor="#1768C5"
+            android:text="@string/simbolo_euro"
+            android:textColor="@color/azul_decasport"
             android:textStyle="bold"
-            android:textSize="18sp"
+            android:textSize="@dimen/texto_destacado"
             android:paddingStart="10dp"
-            android:paddingEnd="4dp"/>
+            android:paddingEnd="@dimen/margen_minimo"/>
     </LinearLayout>
 
     <!-- Botones -->
@@ -99,29 +99,29 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="16dp">
+        android:layout_marginTop="@dimen/margen_grande">
 
         <Button
             android:id="@+id/btnLimpiarPedido"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:text="Limpiar"
+            android:layout_marginEnd="@dimen/margen_pequeno"
+            android:text="@string/btn_limpiar"
             android:textAllCaps="false"
-            android:backgroundTint="#263B59"
-            android:textColor="#FFFFFF"/>
+            android:backgroundTint="@color/azul_oscuro"
+            android:textColor="@color/white"/>
 
         <Button
             android:id="@+id/btnConfirmarPedido"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:text="Confirmar"
+            android:layout_marginStart="@dimen/margen_pequeno"
+            android:text="@string/btn_confirmar"
             android:textAllCaps="false"
-            android:backgroundTint="#1768C5"
-            android:textColor="#FFFFFF"/>
+            android:backgroundTint="@color/azul_decasport"
+            android:textColor="@color/white"/>
     </LinearLayout>
 
 </LinearLayout>
