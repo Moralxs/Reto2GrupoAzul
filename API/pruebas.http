@@ -1,0 +1,357 @@
+@url = http://127.0.0.1:3000/api
+@token = cambia-esto-por-un-token-largo
+
+### ================= SALUD =================
+
+### 1. Health (200)
+GET {{url}}/health
+
+### ================= GET =================
+
+### 2. Listar clientes (200)
+GET {{url}}/clientes
+
+### 3. Cliente por id (200)
+GET {{url}}/clientes/2
+
+### 4. Cliente que no existe (404)
+GET {{url}}/clientes/99
+
+### 5. Listar productos (200)
+GET {{url}}/productos
+
+### 6. Productos de un tipo (200)
+GET {{url}}/productos?tipo=Running
+
+### 7. Producto por id (200)
+GET {{url}}/productos/3
+
+### 8. Producto por SKU (200)
+GET {{url}}/productos/sku/DS-003
+
+### 9. Producto por SKU que no existe (404)
+GET {{url}}/productos/sku/XX-999
+
+### 10. Listar ventas (200)
+GET {{url}}/ventas
+
+### 11. Venta por id (200)
+GET {{url}}/ventas/1
+
+### 12. Venta que no existe (404)
+GET {{url}}/ventas/99
+
+### 13. Movimientos de inventario de un producto (200)
+GET {{url}}/inventario?producto_id=1
+
+### 14. Movimiento que no existe (404)
+GET {{url}}/inventario/99
+
+### 15. Listar partners (200)
+GET {{url}}/partners
+
+### 16. Partner que no existe (404)
+GET {{url}}/partners/99
+
+### 17. Ruta que no existe (404 HTML)
+GET {{url}}/noexiste
+
+### ================= TOKEN =================
+
+### 18. POST sin token (401)
+POST {{url}}/clientes
+Content-Type: application/json
+
+{
+  "razon_social": "Sin token",
+  "nif": "B00000001",
+  "usuario_id": 1
+}
+
+### 19. POST con token incorrecto (403)
+POST {{url}}/clientes
+Content-Type: application/json
+Authorization: Bearer token-falso
+
+{
+  "razon_social": "Token falso",
+  "nif": "B00000002",
+  "usuario_id": 1
+}
+
+### ================= POST =================
+
+### 20. Alta de cliente (201)
+POST {{url}}/clientes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "razon_social": "Montaña Durango S.L.",
+  "nif": "B48555555",
+  "email": "hola@montanadurango.es",
+  "telefono": "946111222",
+  "direccion": "Plaza Ezkurdi 5, Durango",
+  "usuario_id": 1
+}
+
+### 21. Alta de cliente con NIF repetido (409)
+POST {{url}}/clientes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "razon_social": "Copia",
+  "nif": "B48111111",
+  "usuario_id": 1
+}
+
+### 22. Alta de cliente sin campos obligatorios (400)
+POST {{url}}/clientes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "razon_social": "Sin NIF"
+}
+
+### 23. Alta de producto (201)
+POST {{url}}/productos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "sku": "DS-006",
+  "nombre": "Casco de bici",
+  "precio_venta": 39.9,
+  "precio_coste": 18,
+  "stock_actual": 12,
+  "stock_minimo": 2,
+  "tipo": "Ciclismo",
+  "imagen": "casco_bici.png"
+}
+
+### 24. Alta de producto con SKU repetido (409)
+POST {{url}}/productos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "sku": "DS-001",
+  "nombre": "Repetido",
+  "precio_venta": 1
+}
+
+### 25. Alta de venta (201) -> descuenta stock de los productos 1 y 3 y apunta 2 SALIDAS en el inventario
+POST {{url}}/ventas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cliente_id": 4,
+  "usuario_id": 1,
+  "delegacion": "Bizkaia",
+  "lineas": [
+    { "producto_id": 1, "cantidad": 4 },
+    { "producto_id": 3, "cantidad": 2 }
+  ]
+}
+
+### 26. Venta de un cliente que no existe (404)
+POST {{url}}/ventas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cliente_id": 99,
+  "usuario_id": 1,
+  "lineas": [ { "producto_id": 1, "cantidad": 1 } ]
+}
+
+### 27. Venta de un producto que no existe (404)
+POST {{url}}/ventas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cliente_id": 2,
+  "usuario_id": 1,
+  "lineas": [ { "producto_id": 99, "cantidad": 1 } ]
+}
+
+### 28. Venta sin stock suficiente (409)
+POST {{url}}/ventas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cliente_id": 2,
+  "usuario_id": 1,
+  "lineas": [ { "producto_id": 5, "cantidad": 1000 } ]
+}
+
+### 29. Alta de partner (201)
+POST {{url}}/partners
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cif": "G48666666",
+  "nombre": "Club de Pádel Leioa"
+}
+
+### 30. Alta de partner con CIF repetido (409)
+POST {{url}}/partners
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cif": "G48333333",
+  "nombre": "Copia"
+}
+
+### ================= PUT =================
+
+### 31. Modificar cliente (200) -> el _id, el NIF y el comercial no cambian
+PUT {{url}}/clientes/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "telefono": "944000111",
+  "_id": 500,
+  "nif": "OTRO",
+  "usuario_id": 9
+}
+
+### 32. Modificar cliente que no existe (404)
+PUT {{url}}/clientes/99
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "telefono": "944000111"
+}
+
+### 33. Modificar producto: stock a 0 (200)
+PUT {{url}}/productos/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "precio_venta": 54.9,
+  "stock_actual": 0
+}
+
+### 34. Poner fechas de pago y envío a la venta 1 (200)
+PUT {{url}}/ventas/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "fecha_pago": "2026-12-17",
+  "fecha_envio": "2026-12-18"
+}
+
+### 35. Venta 1 a CONFIRMADA (200)
+PUT {{url}}/ventas/1/estado
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "CONFIRMADA"
+}
+
+### 36. Venta 1 otra vez a CONFIRMADA (409)
+PUT {{url}}/ventas/1/estado
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "CONFIRMADA"
+}
+
+### 37. Anular venta 1 (200) -> devuelve stock a los productos 1 y 4 y apunta 2 ENTRADAS
+PUT {{url}}/ventas/1/estado
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "ANULADA"
+}
+
+### 38. Cambiar una venta anulada (409)
+PUT {{url}}/ventas/1/estado
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "BORRADOR"
+}
+
+### 39. Estado no válido (400)
+PUT {{url}}/ventas/3/estado
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "PAGADA"
+}
+
+### 40. Estado de una venta que no existe (404)
+PUT {{url}}/ventas/99/estado
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estado": "CONFIRMADA"
+}
+
+### 41. Modificar partner (200)
+PUT {{url}}/partners/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Club Deportivo Zabala Bilbao"
+}
+
+### ================= DELETE =================
+
+### 42. Borrar cliente con ventas activas (409) -> el 4 tiene la venta del paso 25
+DELETE {{url}}/clientes/4
+Authorization: Bearer {{token}}
+
+### 43. Borrar producto en una venta activa (409)
+DELETE {{url}}/productos/3
+Authorization: Bearer {{token}}
+
+### 44. Borrar venta activa (409)
+DELETE {{url}}/ventas/3
+Authorization: Bearer {{token}}
+
+### 45. Borrar venta anulada (200)
+DELETE {{url}}/ventas/1
+Authorization: Bearer {{token}}
+
+### 46. Borrar cliente sin ventas activas (200)
+DELETE {{url}}/clientes/2
+Authorization: Bearer {{token}}
+
+### 47. Borrar cliente que no existe (404)
+DELETE {{url}}/clientes/99
+Authorization: Bearer {{token}}
+
+### 48. Borrar partner (200)
+DELETE {{url}}/partners/3
+Authorization: Bearer {{token}}
+
+### 49. Alta tras borrar: el id NO se repite (201, partner id 4 y no 3)
+POST {{url}}/partners
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cif": "G48777777",
+  "nombre": "Escuela de Surf Sopela"
+}

@@ -1,0 +1,5 @@
+[
+  { "_id": 1, "producto_id": 1, "tipo": "SALIDA", "cantidad": 10, "fecha": "2026-12-14T09:30:00.000Z", "venta_id": 1, "compra_id": null, "orden_fabricacion_id": null },
+  { "_id": 2, "producto_id": 4, "tipo": "SALIDA", "cantidad": 5, "fecha": "2026-12-14T09:30:00.000Z", "venta_id": 1, "compra_id": null, "orden_fabricacion_id": null },
+  { "_id": 3, "producto_id": 3, "tipo": "SALIDA", "cantidad": 2, "fecha": "2026-12-10T11:00:00.000Z", "venta_id": 2, "compra_id": null, "orden_fabricacion_id": null }
+]

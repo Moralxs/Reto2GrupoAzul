@@ -1,0 +1,33 @@
+[
+  {
+    "_id": 1,
+    "cliente_id": 2,
+    "usuario_id": 1,
+    "fecha": "2026-12-14T09:30:00.000Z",
+    "estado": "BORRADOR",
+    "base_imponible": 274.85,
+    "total": 332.57,
+    "lineas": [
+      { "_id": 1, "producto_id": 1, "cantidad": 10, "precio_unitario": 19.99, "subtotal": 199.9 },
+      { "_id": 2, "producto_id": 4, "cantidad": 5, "precio_unitario": 14.99, "subtotal": 74.95 }
+    ],
+    "fecha_pago": null,
+    "fecha_envio": null,
+    "delegacion": "Bizkaia"
+  },
+  {
+    "_id": 2,
+    "cliente_id": 3,
+    "usuario_id": 1,
+    "fecha": "2026-12-10T11:00:00.000Z",
+    "estado": "ENTREGADA",
+    "base_imponible": 159,
+    "total": 192.39,
+    "lineas": [
+      { "_id": 3, "producto_id": 3, "cantidad": 2, "precio_unitario": 79.5, "subtotal": 159 }
+    ],
+    "fecha_pago": "2026-12-11",
+    "fecha_envio": "2026-12-12",
+    "delegacion": "Bizkaia"
+  }
+]
