@@ -2,6 +2,7 @@ package interfaz;
 
 import java.awt.*;
 import javax.swing.*;
+import util.Registro;
 
 class LoginFrame extends JFrame {
     LoginFrame() {
@@ -16,6 +17,7 @@ class LoginFrame extends JFrame {
                 JOptionPane.showMessageDialog(this, "Escribe el usuario y la contraseña.");
                 return;
             }
+            Registro.anotar(usuario.getText().trim(), "Inicio de sesión");
             new MainFrame(usuario.getText().trim()).setVisible(true);
             dispose();
         });

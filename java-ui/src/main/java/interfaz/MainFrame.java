@@ -22,10 +22,7 @@ class MainFrame extends JFrame {
                 new Object[][]{{"Deportes Ane", "Kale Nagusia 4", "943000001", "ane@ejemplo.com", "Iker"},
                         {"Mendi Sport", "Av. Libertad 12", "943000002", "mendi@ejemplo.com", "Leire"}}));
         anadir("Pedidos", new PedidosPanel());
-        anadir("Productos", new ModuloPanel("Productos",
-                new String[]{"Código", "Nombre", "Categoría", "Precio", "Existencias", "Imagen"},
-                new Object[][]{{"BAL01", "Balón de fútbol", "Fútbol", "19,90", 40, ""},
-                        {"RAQ02", "Raqueta de pádel", "Pádel", "79,00", 12, ""}}));
+        anadir("Productos", new ProductosPanel());
         anadir("Comerciales", new ModuloPanel("Comerciales",
                 new String[]{"Número", "Nombre", "Delegación", "Email"},
                 new Object[][]{{"C01", "Iker", "Gipuzkoa", "iker@ejemplo.com"}}));

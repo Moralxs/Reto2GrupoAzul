@@ -2,6 +2,8 @@ package interfaz;
 
 import java.awt.*;
 import javax.swing.*;
+import java.io.*;
+import util.Registro;
 
 /** Pantallas sencillas. */
 final class Paginas {
@@ -33,11 +35,31 @@ final class Paginas {
     }
 
     static JPanel actividad() {
-        JTextArea log = new JTextArea("17/12/2026 09:00  iker  Inicio de sesión (ejemplo)\n");
+        JTextArea log = new JTextArea();
         log.setEditable(false);
+        Runnable cargar = () -> {
+            try {
+                log.setText(String.join("\n", Registro.leer()));
+            } catch (IOException e) {
+                log.setText("No se pudo leer el registro: " + e.getMessage());
+            }
+        };
+        JButton actualizar = UI.boton("Actualizar", false);
+        actualizar.addActionListener(e -> cargar.run());
         JButton html = UI.boton("Exportar a HTML", true);
-        html.addActionListener(e -> UI.pendiente(html));
-        return UI.pagina("Actividad", new JScrollPane(log), html);
+        html.addActionListener(e -> {
+            JFileChooser selector = new JFileChooser();
+            selector.setSelectedFile(new File("actividad.html"));
+            if (selector.showSaveDialog(html) != JFileChooser.APPROVE_OPTION) return;
+            try {
+                Registro.exportarHtml(selector.getSelectedFile().toPath());
+                JOptionPane.showMessageDialog(html, "Registro exportado.");
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(html, "No se pudo exportar: " + ex.getMessage());
+            }
+        });
+        cargar.run();
+        return UI.pagina("Actividad", new JScrollPane(log), actualizar, html);
     }
 
     static JPanel configuracion() {
