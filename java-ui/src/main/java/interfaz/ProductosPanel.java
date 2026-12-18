@@ -26,7 +26,7 @@ class ProductosPanel extends JPanel {
         // La llamada va en segundo plano para no bloquear la ventana
         new SwingWorker<List<Producto>, Void>() {
             @Override protected List<Producto> doInBackground() throws Exception {
-                return new ApiClient().listar("/productos", Producto.class);
+                return new ApiClient().listarProductos();
             }
 
             @Override protected void done() {

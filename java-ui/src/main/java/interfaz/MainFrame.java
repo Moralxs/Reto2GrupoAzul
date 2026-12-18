@@ -17,18 +17,13 @@ class MainFrame extends JFrame {
         menu.setBorder(new EmptyBorder(12, 8, 12, 8));
 
         anadir("Inicio", Paginas.inicio());
-        anadir("Partners", new ModuloPanel("Partners",
-                new String[]{"Nombre", "Dirección", "Teléfono", "Email", "Comercial"},
-                new Object[][]{{"Deportes Ane", "Kale Nagusia 4", "943000001", "ane@ejemplo.com", "Iker"},
-                        {"Mendi Sport", "Av. Libertad 12", "943000002", "mendi@ejemplo.com", "Leire"}}));
+        anadir("Partners", Modulos.partners());
+        anadir("Clientes", Modulos.clientes());
         anadir("Pedidos", new PedidosPanel());
         anadir("Productos", new ProductosPanel());
-        anadir("Comerciales", new ModuloPanel("Comerciales",
-                new String[]{"Número", "Nombre", "Delegación", "Email"},
-                new Object[][]{{"C01", "Iker", "Gipuzkoa", "iker@ejemplo.com"}}));
-        anadir("Agenda", new ModuloPanel("Agenda",
-                new String[]{"Fecha", "Hora", "Partner", "Comercial", "Notas"},
-                new Object[][]{{"18/12/2026", "10:00", "Deportes Ane", "Iker", "Presentar catálogo"}}));
+        anadir("Inventario", new InventarioPanel());
+        anadir("Comerciales", new ModuloPanel("Comerciales", Comerciales.COLUMNAS, Comerciales.FILAS));
+        anadir("Agenda", new AgendaPanel());
         anadir("Informes", Paginas.informes());
         anadir("Actividad", Paginas.actividad());
         anadir("Configuración", Paginas.configuracion());
