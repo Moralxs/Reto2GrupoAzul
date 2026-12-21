@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Decasport ERP · Tríptico de usuario</title>
+<style>
+  /* A4 apaisado, doble cara: página 1 = exterior (solapa, contraportada, portada), página 2 = interior */
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #2b2b2b; font-size: 10.5pt; line-height: 1.38; background: #888; }
+  .hoja { width: 297mm; height: 210mm; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 210mm; overflow: hidden; background: #fff;
+          margin: 8mm auto; page-break-after: always; break-after: page; }
+  .hoja:last-child { page-break-after: auto; break-after: auto; }
+  .cara { padding: 11mm 10mm; position: relative; overflow: hidden; }
+  .cara + .cara { border-left: 1px dashed #ddd; }
+  h1 { color: #714B67; font-size: 21pt; margin: 4mm 0 2mm; }
+  h2 { color: #714B67; font-size: 13pt; margin: 0 0 3mm; border-bottom: 2px solid #714B67; padding-bottom: 1.5mm; }
+  h3 { font-size: 10.5pt; margin: 3mm 0 1mm; color: #1d5c9c; }
+  p { margin: 0 0 2mm; }
+  ol, ul { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  .portada { padding: 0; display: flex; flex-direction: column; text-align: center; }
+  .portada .arriba { flex: 1; padding: 14mm 10mm 0; }
+  .portada .arriba img { width: 100%; }
+  .portada .abajo { background: #714B67; color: #fff; padding: 12mm 10mm; }
+  .portada .lema { font-size: 15pt; font-weight: bold; margin-bottom: 3mm; }
+  .portada .sub { color: #f3e9f0; font-size: 10pt; }
+  .captura { width: 100%; border: 1px solid #d8d4d8; border-radius: 1.5mm; margin-top: 2mm; }
+  .nota { font-size: 8.5pt; color: #6b6b6b; text-align: center; }
+  .morado { background: #714B67; color: #fff; }
+  .morado h2 { color: #fff; border-color: #fff; }
+  .flujo { display: flex; flex-direction: column; gap: 1.6mm; margin: 2mm 0 3mm; }
+  .paso { border: 1.5px solid #714B67; border-radius: 3mm; padding: 1.8mm 3mm; }
+  .paso b { color: #714B67; }
+  .flecha { text-align: center; color: #714B67; font-size: 12pt; line-height: 1; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin-bottom: 2mm; }
+  td, th { border-bottom: 1px solid #e3dde2; padding: 1.2mm 1.5mm; text-align: left; vertical-align: top; }
+  th { background: #f4eef3; }
+  kbd { background: #f4eef3; border: 1px solid #cdbfca; border-radius: 1mm; padding: 0 1.2mm; font-family: inherit; font-size: 9pt; white-space: nowrap; }
+  .aviso { background: #fff6e0; border-left: 3mm solid #e8a400; padding: 2mm 3mm; font-size: 9.5pt; margin: 2mm 0; }
+  .estado { display: inline-block; background: #714B67; color: #fff; border-radius: 1mm; padding: 0 1.5mm; font-size: 8.5pt; }
+  .pie { position: absolute; bottom: 8mm; left: 10mm; right: 10mm; font-size: 8.5pt; color: #6b6b6b; }
+  .morado .pie { color: #f3e9f0; }
+  @media print { body { background: #fff; } .hoja { margin: 0; } }
+</style>
+</head>
+<body>
+
+<!-- ============ EXTERIOR: solapa interior | contraportada | portada ============ -->
+<section class="hoja">
+  <div class="cara">
+    <h2>Atajos de teclado</h2>
+    <table>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Ir a una opción del menú</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nuevo</td></tr>
+      <tr><td><kbd>F5</kbd></td><td>Actualizar</td></tr>
+      <tr><td><kbd>Intro</kbd> / doble clic</td><td>Abrir la fila o tarjeta</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Guardar presupuesto</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Volver desde una ficha</td></tr>
+      <tr><td><kbd>Alt</kbd>+letra</td><td>Botón con esa letra subrayada</td></tr>
+    </table>
+    <h2>Informes</h2>
+    <p>Menú <b>Informes</b>: elige el informe y las fechas.</p>
+    <ul>
+      <li>Ventas por comercial, cliente, producto o mes.</li>
+      <li>Embudo de oportunidades y presupuestos por estado.</li>
+      <li><b>Exportar CSV</b> (Excel) o <b>HTML</b> (imprimir).</li>
+    </ul>
+    <h2>Si algo no va</h2>
+    <table>
+      <tr><td>● API sin conexión</td><td>El servidor no responde: avisa a soporte. Puedes seguir con oportunidades, presupuestos y agenda.</td></tr>
+      <tr><td>No hay stock suficiente</td><td>Reduce la cantidad o espera a la reposición.</td></tr>
+      <tr><td>Acceso bloqueado 30 s</td><td>3 contraseñas mal seguidas: espera y vuelve a probar.</td></tr>
+    </table>
+  </div>
+
+  <div class="cara morado">
+    <h2>Soporte</h2>
+    <p><b>Decasport · Delegación de Bizkaia</b><br>
+       Gran Vía 1, 48001 Bilbao<br>
+       Tel. 944 000 000<br>
+       bizkaia@decasport.es</p>
+    <h3 style="color:#fff">Antes de llamar, ten a mano</h3>
+    <ul>
+      <li>Tu usuario y la pantalla en la que estabas.</li>
+      <li>El mensaje exacto que ha salido.</li>
+      <li>El número del pedido o presupuesto.</li>
+    </ul>
+    <h3 style="color:#fff">Tus datos</h3>
+    <p>Clientes, productos y pedidos están en el servidor. Oportunidades, presupuestos, seguimiento y agenda se guardan en tu equipo: administración hace copia de seguridad desde <b>Configuración</b>.</p>
+    <div class="pie">Manual completo: <i>docs/manual-usuario.md</i><br>Instalación y soporte: <i>docs/manual-instalacion-soporte.md</i></div>
+  </div>
+
+  <div class="cara portada">
+    <div class="arriba">
+      <img src="img/logo.jpg" alt="Decasport, equipamiento deportivo">
+      <h1>Decasport ERP</h1>
+      <p>Guía rápida para comerciales</p>
+    </div>
+    <div class="abajo">
+      <div class="lema">De la oportunidad al pedido</div>
+      <div class="sub">Oportunidades · Presupuestos · Seguimiento · Pedidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERIOR: tres caras ============ -->
+<section class="hoja">
+  <div class="cara">
+    <h2>1. Entrar</h2>
+    <ol>
+      <li>Abre <b>Decasport ERP</b>.</li>
+      <li>Escribe tu <b>usuario</b> y <b>contraseña</b> y pulsa <b>Entrar</b>.</li>
+      <li>Comprueba que abajo sale <b style="color:#1E7B34">● API conectada</b>.</li>
+    </ol>
+    <h2>2. Moverte</h2>
+    <ul>
+      <li><b>Menú morado</b> a la izquierda: Ventas, Datos maestros y Sistema.</li>
+      <li>Botones de cada pantalla arriba a la derecha; el <b>morado</b> es el principal.</li>
+      <li><b>Buscar</b> filtra la lista mientras escribes; pulsa una cabecera para ordenar.</li>
+      <li>Pasa el ratón por un botón para ver qué hace y su atajo.</li>
+    </ul>
+    <h2>3. Inicio</h2>
+    <p>Tu resumen del día: ventas del mes, pedidos en curso, previsión, presupuestos enviados y <b>las acciones que tienes para hoy</b>.</p>
+    <div class="aviso">Solo ves <b>tus</b> oportunidades, presupuestos y pedidos. Administración ve los de todos.</div>
+    <img class="captura" src="img/inicio.png" alt="Pantalla de inicio con indicadores y gráficos">
+  </div>
+
+  <div class="cara">
+    <h2>4. Ciclo de venta</h2>
+    <div class="flujo">
+      <div class="paso"><b>Oportunidad</b> · Menú Oportunidades → <b>Nueva</b>: cliente, título, importe estimado y probabilidad.</div>
+      <div class="flecha">▼</div>
+      <div class="paso"><b>Presupuesto</b> · Selecciona la tarjeta → <b>Crear presupuesto</b> → <b>Añadir producto</b> → <b>Guardar</b>.</div>
+      <div class="flecha">▼</div>
+      <div class="paso"><b>Enviar</b> · <b>Enviar por email</b> o <b>Exportar HTML</b>. Queda <span class="estado">ENVIADO</span>.</div>
+      <div class="flecha">▼</div>
+      <div class="paso"><b>Seguimiento</b> · <b>Nueva acción</b>: llamada, visita… y la fecha de la próxima.</div>
+      <div class="flecha">▼</div>
+      <div class="paso"><b>Pedido</b> · El cliente acepta: <b>Cambiar estado</b> → <span class="estado">ACEPTADO</span> → <b>Convertir en pedido</b>.</div>
+    </div>
+    <p>La oportunidad pasa sola a <b>GANADA</b> y se descuenta el stock.</p>
+  </div>
+
+  <div class="cara">
+    <h2>5. Oportunidades en kanban</h2>
+    <p>Una columna por etapa: <b>NUEVA → CUALIFICADA → PROPUESTA → NEGOCIACION</b>. <b>Arrastra</b> la tarjeta para cambiarla de etapa. Las estrellas indican la probabilidad.</p>
+    <img class="captura" src="img/oportunidades.png" alt="Oportunidades en vista kanban">
+    <h2>6. Pedido directo</h2>
+    <ol>
+      <li>Pedidos → <b>Nuevo pedido</b>.</li>
+      <li>Cliente, delegación y, si se saben, fechas de envío y pago.</li>
+      <li><b>Añadir producto</b> y cantidad (no más que el stock).</li>
+      <li><b>Confirmar pedido</b>: revisa el <b>resumen</b> y acepta.</li>
+    </ol>
+    <h3>Estados del pedido</h3>
+    <p><span class="estado">BORRADOR</span> → <span class="estado">CONFIRMADA</span> → <span class="estado">ENTREGADA</span> &nbsp;o&nbsp; <span class="estado">ANULADA</span> (devuelve el stock).</p>
+    <h2>7. Agenda</h2>
+    <p><b>Nueva visita</b>: fecha, hora, partner y notas. No deja visitas en el pasado ni dos a la misma hora.</p>
+  </div>
+</section>
+
+</body>
+</html>
