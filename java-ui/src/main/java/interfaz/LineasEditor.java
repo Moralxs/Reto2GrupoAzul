@@ -35,6 +35,10 @@ class LineasEditor extends JPanel {
         setOpaque(false);
         tabla.setAutoCreateRowSorter(false);
         totales.setFont(totales.getFont().deriveFont(Font.BOLD, 16f));
+        UI.ayuda(anadir, "Añadir un producto del catálogo", 'D');
+        UI.ayuda(cantidad, "Cambiar la cantidad de la línea seleccionada", 'R');
+        UI.ayuda(quitar, "Quitar la línea seleccionada", 'Q');
+        tabla.getAccessibleContext().setAccessibleName("Líneas del documento");
         anadir.addActionListener(e -> anadir());
         cantidad.addActionListener(e -> cambiarCantidad());
         quitar.addActionListener(e -> {

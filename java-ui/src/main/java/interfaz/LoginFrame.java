@@ -25,7 +25,7 @@ class LoginFrame extends JFrame {
         usuario.getAccessibleContext().setAccessibleName("Usuario");
         clave.getAccessibleContext().setAccessibleName("Contraseña");
         JButton entrar = UI.boton("Entrar", true);
-        entrar.setMnemonic('E');
+        UI.ayuda(entrar, "Comprobar usuario y contraseña", 'E');
         error.setForeground(UI.ERROR);
         entrar.addActionListener(e -> entrar(usuario, clave));
 

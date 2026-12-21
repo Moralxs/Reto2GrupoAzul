@@ -19,10 +19,6 @@ final class Comerciales {
         return Usuarios.comerciales();
     }
 
-    static List<String> nombres() {
-        return todos().stream().map(Cuenta::nombre).toList();
-    }
-
     static Cuenta porId(long id) {
         return Usuarios.porId(id).orElse(todos().get(0));
     }

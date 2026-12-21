@@ -145,10 +145,6 @@ final class UI {
         return new ImageIcon(original.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH));
     }
 
-    static void pendiente(Component padre) {
-        JOptionPane.showMessageDialog(padre, "Esta función todavía no está conectada.");
-    }
-
     /** Trabajo que puede fallar (llamada a la API o a disco). */
     interface Tarea<R> { R hacer() throws Exception; }
 

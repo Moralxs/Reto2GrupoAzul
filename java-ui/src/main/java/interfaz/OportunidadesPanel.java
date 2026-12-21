@@ -81,7 +81,8 @@ class OportunidadesPanel extends JPanel implements Recargable {
         grupo.add(verLista);
         verKanban.addActionListener(e -> { vistas.show(centroVistas, "kanban"); pintar(); });
         verLista.addActionListener(e -> { vistas.show(centroVistas, "lista"); pintar(); });
-        verKanban.setToolTipText("Vista por etapas: arrastra las tarjetas para cambiarlas de etapa");
+        UI.ayuda(verKanban, "Vista por etapas: arrastra las tarjetas para cambiarlas de etapa", 'K');
+        UI.ayuda(verLista, "Vista en tabla", 'I');
         centroVistas.setOpaque(false);
         JScrollPane scrollKanban = new JScrollPane(kanban);
         scrollKanban.setBorder(null);

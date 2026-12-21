@@ -19,6 +19,8 @@ class InventarioPanel extends JPanel {
 
     InventarioPanel() {
         super(new BorderLayout());
+        UI.ayuda(actualizar, "Volver a cargar los movimientos (F5)", 'A');
+        UI.atajo(this, "F5", this::cargar);
         actualizar.addActionListener(e -> cargar());
         add(UI.pagina("Inventario", new JScrollPane(UI.tabla(modelo)), actualizar));
         cargar();

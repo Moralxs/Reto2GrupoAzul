@@ -16,6 +16,8 @@ class ProductosPanel extends JPanel {
 
     ProductosPanel() {
         super(new BorderLayout());
+        UI.ayuda(actualizar, "Volver a cargar el catálogo de la API (F5)", 'A');
+        UI.atajo(this, "F5", this::cargar);
         actualizar.addActionListener(e -> cargar());
         add(UI.pagina("Productos", new JScrollPane(UI.tabla(modelo)), actualizar));
         cargar();
