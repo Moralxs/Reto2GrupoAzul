@@ -8,7 +8,7 @@ import java.util.List;
 
 /** Registro de uso en texto plano: fecha;usuario;acción */
 public final class Registro {
-    private static final Path FICHERO = Config.CARPETA.resolve("actividad.log");
+    public static final Path FICHERO = Config.CARPETA.resolve("actividad.log");
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public static void anotar(String usuario, String accion) {
