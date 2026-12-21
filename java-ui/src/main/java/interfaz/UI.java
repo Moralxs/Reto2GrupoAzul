@@ -19,12 +19,22 @@ import javax.swing.table.DefaultTableModel;
 final class UI {
     static final Color PRINCIPAL = new Color(0x714B67);
     static final Color FONDO = new Color(0xF6F5F7);
+    static final Color ERROR = new Color(0xB00020);
+    static final Color OK = new Color(0x1E7B34);
+    static final Color GRIS = new Color(0x6B6B6B);
 
     static void instalar() {
         Font f = new Font(Font.SANS_SERIF, Font.PLAIN, 14);
         for (String k : new String[]{"Label", "Button", "TextField", "PasswordField", "Table",
                 "TableHeader", "ComboBox", "TextArea", "TabbedPane"})
             UIManager.put(k + ".font", f);
+        // Contraste suficiente en campos de solo lectura (el gris por defecto apenas se lee)
+        Color desactivado = new Color(0x4A4A4A);
+        for (String k : new String[]{"TextField.inactiveForeground", "FormattedTextField.inactiveForeground",
+                "ComboBox.disabledForeground", "TextArea.inactiveForeground", "Label.disabledForeground",
+                "Spinner.disabledForeground"})
+            UIManager.put(k, desactivado);
+        UIManager.put("ToolTip.font", f.deriveFont(13f));
     }
 
     static JButton boton(String texto, boolean principal) {
@@ -94,6 +104,45 @@ final class UI {
         t.setAutoCreateRowSorter(true);
         t.setFillsViewportHeight(true);
         return t;
+    }
+
+    /** Accesibilidad: tooltip, atajo Alt+letra y descripción para lectores de pantalla. */
+    static void ayuda(AbstractButton b, String texto, char tecla) {
+        b.setToolTipText(texto + " (Alt+" + tecla + ")");
+        b.setMnemonic(tecla);
+        b.getAccessibleContext().setAccessibleDescription(texto);
+    }
+
+    /** Doble clic o Enter sobre una fila de la tabla. */
+    static void alDobleClic(JTable tabla, Runnable accion) {
+        tabla.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2 && tabla.rowAtPoint(e.getPoint()) >= 0) accion.run();
+            }
+        });
+        tabla.getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT).put(KeyStroke.getKeyStroke("ENTER"), "abrir");
+        tabla.getActionMap().put("abrir", new AbstractAction() {
+            @Override public void actionPerformed(java.awt.event.ActionEvent e) { accion.run(); }
+        });
+    }
+
+    /** Atajo de teclado activo mientras la pantalla está visible (p. ej. "ctrl N", "F5"). */
+    static void atajo(JComponent pantalla, String tecla, Runnable accion) {
+        pantalla.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(tecla), tecla);
+        pantalla.getActionMap().put(tecla, new AbstractAction() {
+            @Override public void actionPerformed(java.awt.event.ActionEvent e) {
+                if (pantalla.isShowing()) accion.run();
+            }
+        });
+    }
+
+    /** Logo corporativo escalado al ancho pedido (null si falta el recurso). */
+    static ImageIcon logo(int ancho) {
+        var url = UI.class.getResource("/decasport.jpg");
+        if (url == null) return null;
+        ImageIcon original = new ImageIcon(url);
+        int alto = original.getIconHeight() * ancho / original.getIconWidth();
+        return new ImageIcon(original.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH));
     }
 
     static void pendiente(Component padre) {
