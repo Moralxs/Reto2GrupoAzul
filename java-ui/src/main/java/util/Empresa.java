@@ -7,10 +7,10 @@ public final class Empresa {
     private Empresa() {}
 
     public static String nombre() { return Config.get("empresa.nombre", "Decasport"); }
-    public static String delegacion() { return Config.get("empresa.delegacion", "Bizkaia"); }
-    public static String direccion() { return Config.get("empresa.direccion", "Gran Vía 1, 48001 Bilbao"); }
-    public static String telefono() { return Config.get("empresa.telefono", "944 000 000"); }
-    public static String email() { return Config.get("empresa.email", "bizkaia@decasport.es"); }
+    public static String delegacion() { return Config.get("empresa.delegacion", "Gipuzkoa"); }
+    public static String direccion() { return Config.get("empresa.direccion", "Berio Pasealekua 50, 20018 Donostia / San Sebastián"); }
+    public static String telefono() { return Config.get("empresa.telefono", "943 000 000"); }
+    public static String email() { return Config.get("empresa.email", "gipuzkoa@decasport.example"); }
     public static String cif() { return Config.get("empresa.cif", "B48000000"); }
 
     public static void guardar(String nombre, String delegacion, String direccion, String telefono, String email, String cif)

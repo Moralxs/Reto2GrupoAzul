@@ -34,7 +34,7 @@ class PedidosPanel extends JPanel implements Recargable {
     private final JLabel tituloFicha = new JLabel();
     private final JComboBox<UI.Opcion<Long>> cliente = new JComboBox<>();
     private final JComboBox<Usuarios.Cuenta> comercial = new JComboBox<>(Comerciales.array());
-    private final JTextField delegacion = new JTextField("Bizkaia");
+    private final JTextField delegacion = new JTextField("Gipuzkoa");
     private final JTextField fechaEnvio = new JTextField();
     private final JTextField fechaPago = new JTextField();
     private final LineasEditor lineas = new LineasEditor(true);

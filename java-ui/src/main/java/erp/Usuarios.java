@@ -54,11 +54,11 @@ public final class Usuarios {
 
     // Contraseñas iniciales (cámbialas en Configuración): admin/Admin2026!, iker/Iker2026!, leire/Leire2026!
     private static final List<Cuenta> CUENTAS = new ArrayList<>(List.of(
-            new Cuenta(1, "iker", "Iker", Rol.VENTAS, "Bizkaia", "iker@decasport.es",
+            new Cuenta(1, "iker", "Iker", Rol.VENTAS, "Gipuzkoa", "iker@decasport.example",
                     "WTIwFlfZeVG0EtAPOZ/dXw==", "bpQMd+y8Ky/ukE5971MQRtu6r7dN+ul6cM5HZ6SV2dc=", true),
-            new Cuenta(2, "leire", "Leire", Rol.VENTAS, "Bizkaia", "leire@decasport.es",
+            new Cuenta(2, "leire", "Leire", Rol.VENTAS, "Gipuzkoa", "leire@decasport.example",
                     "AwcpKqFzFRK12ysAA8J/FA==", "+rPEcisl4Kw+TRoE/a51rF3g1Jed4gR9LYfvq9nJF7I=", true),
-            new Cuenta(3, "admin", "Administración", Rol.ADMIN, "Bizkaia", "admin@decasport.es",
+            new Cuenta(3, "admin", "Administración", Rol.ADMIN, "Gipuzkoa", "admin@decasport.example",
                     "TwzdEGNSQUzguHV0mRCpDg==", "zK+0Ps5bMfaQ1ETSHH6AnjAOoVyFMlM7YWeqYsW0jxc=", true)));
 
     private static int fallos;
