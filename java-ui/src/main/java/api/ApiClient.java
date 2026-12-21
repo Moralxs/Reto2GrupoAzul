@@ -25,7 +25,10 @@ import util.Config;
 public class ApiClient {
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     private final ObjectMapper json = new ObjectMapper();
-    private final String base = Config.get("api.url", "http://localhost:3000");
+    /** Las rutas de la API cuelgan de /api (ver API/server.js). */
+    public static final String URL_POR_DEFECTO = "http://localhost:3000/api";
+
+    private final String base = quitarBarra(Config.get("api.url", URL_POR_DEFECTO));
     private final String token = Config.get("api.token", "");
 
     // ---------- Salud ----------
@@ -35,7 +38,7 @@ public class ApiClient {
         try {
             enviar(peticion("/health").GET());
             return true;
-        } catch (IOException e) {
+        } catch (IOException | IllegalArgumentException e) {
             return false;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -117,6 +120,30 @@ public class ApiClient {
      */
     public Venta crearVenta(Object datos) throws IOException, InterruptedException {
         return crear("/ventas", datos, Venta.class);
+    }
+
+    /** Línea que se manda al crear un pedido: la API pone el precio y calcula subtotales e IVA. */
+    public record LineaPedido(long producto_id, int cantidad) {}
+
+    /** POST /ventas con lo que espera la API: cliente_id, usuario_id, lineas y delegacion. */
+    public Venta crearPedido(long clienteId, long usuarioId, List<LineaPedido> lineas, String delegacion)
+            throws IOException, InterruptedException {
+        Map<String, Object> datos = new LinkedHashMap<>();
+        datos.put("cliente_id", clienteId);
+        datos.put("usuario_id", usuarioId);
+        datos.put("lineas", lineas);
+        if (delegacion != null && !delegacion.isBlank()) datos.put("delegacion", delegacion);
+        return crearVenta(datos);
+    }
+
+    /** PUT /ventas/:id: solo fecha_pago, fecha_envio y delegacion (los nulos no se tocan). */
+    public Venta actualizarFechasVenta(long id, String fechaPago, String fechaEnvio, String delegacion)
+            throws IOException, InterruptedException {
+        Map<String, Object> datos = new LinkedHashMap<>();
+        if (fechaPago != null) datos.put("fecha_pago", fechaPago);
+        if (fechaEnvio != null) datos.put("fecha_envio", fechaEnvio);
+        if (delegacion != null) datos.put("delegacion", delegacion);
+        return actualizarVenta(id, datos);
     }
 
     public Venta actualizarVenta(long id, Object datos) throws IOException, InterruptedException {
@@ -215,6 +242,10 @@ public class ApiClient {
         return json.writeValueAsString(campos);
     }
 
+    private static String quitarBarra(String url) {
+        return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
+    }
+
     private static String codificar(String s) {
         return URLEncoder.encode(s, StandardCharsets.UTF_8).replace("+", "%20");
     }
@@ -231,7 +262,8 @@ public class ApiClient {
         String detalle = mensajeDelServidor(r.body());
         throw new IOException(switch (r.statusCode()) {
             case 400 -> "Datos no válidos." + detalle;
-            case 401, 403 -> "No tienes permiso. Revisa el token.";
+            case 401, 403 -> "No tienes permiso. Revisa el token en Configuración.";
+            case 503 -> "La API no tiene token configurado." + detalle;
             case 404 -> "No se ha encontrado el registro." + detalle;
             case 409 -> "La operación choca con el estado actual de los datos." + detalle;
             default -> "Error del servidor: " + r.statusCode();
