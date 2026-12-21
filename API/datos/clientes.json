@@ -1,0 +1,38 @@
+[
+  {
+    "_id": 1,
+    "razon_social": "Marta",
+    "nif": "PRUEBA-MARTA",
+    "email": null,
+    "telefono": null,
+    "direccion": null,
+    "usuario_id": 1
+  },
+  {
+    "_id": 2,
+    "razon_social": "Deportes Bilbao S.L.",
+    "nif": "B48111111",
+    "email": "tienda@deportesbilbao.es",
+    "telefono": "944123456",
+    "direccion": "Gran Vía 12, Bilbao",
+    "usuario_id": 1
+  },
+  {
+    "_id": 3,
+    "razon_social": "Running Getxo S.L.",
+    "nif": "B48222222",
+    "email": "info@runninggetxo.es",
+    "telefono": "944654321",
+    "direccion": "Calle Mayor 3, Getxo",
+    "usuario_id": 1
+  },
+  {
+    "_id": 4,
+    "razon_social": "Montaña Durango S.L.",
+    "nif": "B48555555",
+    "email": "hola@montanadurango.es",
+    "telefono": "946111222",
+    "direccion": "Plaza Ezkurdi 5, Durango",
+    "usuario_id": 1
+  }
+]

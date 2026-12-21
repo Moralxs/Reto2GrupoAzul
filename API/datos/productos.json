@@ -1,0 +1,62 @@
+[
+  {
+    "_id": 1,
+    "sku": "DS-001",
+    "nombre": "Balón de fútbol",
+    "precio_venta": 19.99,
+    "precio_coste": 9.5,
+    "stock_actual": 50,
+    "stock_minimo": 10,
+    "proveedor_id": null,
+    "tipo": "Fútbol",
+    "imagen": "balon_futbol.png"
+  },
+  {
+    "_id": 2,
+    "sku": "DS-002",
+    "nombre": "Botas de fútbol",
+    "precio_venta": 59.9,
+    "precio_coste": 30,
+    "stock_actual": 20,
+    "stock_minimo": 5,
+    "proveedor_id": null,
+    "tipo": "Fútbol",
+    "imagen": "botas_futbol.png"
+  },
+  {
+    "_id": 3,
+    "sku": "DS-003",
+    "nombre": "Zapatillas de running",
+    "precio_venta": 79.5,
+    "precio_coste": 40,
+    "stock_actual": 30,
+    "stock_minimo": 5,
+    "proveedor_id": null,
+    "tipo": "Running",
+    "imagen": "zapatillas_running.png"
+  },
+  {
+    "_id": 4,
+    "sku": "DS-004",
+    "nombre": "Camiseta técnica",
+    "precio_venta": 14.99,
+    "precio_coste": 6,
+    "stock_actual": 100,
+    "stock_minimo": 20,
+    "proveedor_id": null,
+    "tipo": "Running",
+    "imagen": "camiseta_tecnica.png"
+  },
+  {
+    "_id": 5,
+    "sku": "DS-005",
+    "nombre": "Mochila de montaña 30 L",
+    "precio_venta": 44.95,
+    "precio_coste": 22,
+    "stock_actual": 15,
+    "stock_minimo": 3,
+    "proveedor_id": null,
+    "tipo": "Montaña",
+    "imagen": "mochila_montana.png"
+  }
+]

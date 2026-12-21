@@ -1,23 +1,13 @@
 {
-  "name": "reto2grupoazul",
+  "name": "api-decasport",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API REST de DecaSport con persistencia en ficheros JSON",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Moralxs/Reto2GrupoAzul.git"
+    "start": "node --env-file-if-exists=.env server.js"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/Moralxs/Reto2GrupoAzul/issues"
-  },
-  "homepage": "https://github.com/Moralxs/Reto2GrupoAzul#readme",
   "dependencies": {
     "express": "^5.3.0",
     "picocolors": "^1.1.1"
