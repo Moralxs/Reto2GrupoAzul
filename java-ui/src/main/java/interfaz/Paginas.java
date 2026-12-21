@@ -3,26 +3,15 @@ package interfaz;
 import java.awt.*;
 import javax.swing.*;
 import java.io.*;
+import api.ApiClient;
+import util.Config;
 import util.Registro;
+import util.Sesion;
 
 /** Pantallas sencillas. */
 final class Paginas {
     static JPanel inicio() {
-        JPanel tarjetas = new JPanel(new GridLayout(1, 3, 12, 0));
-        tarjetas.setOpaque(false);
-        String[][] kpis = {{"Ventas del mes", "0 €"}, {"Pedidos pendientes", "1"}, {"Productos con poco stock", "0"}};
-        for (String[] k : kpis) {
-            JLabel l = new JLabel("<html><center>" + k[0] + "<br><h1>" + k[1] + "</h1></center></html>",
-                    SwingConstants.CENTER);
-            l.setOpaque(true);
-            l.setBackground(Color.WHITE);
-            l.setPreferredSize(new Dimension(0, 120));
-            tarjetas.add(l);
-        }
-        JPanel c = new JPanel(new BorderLayout());
-        c.setOpaque(false);
-        c.add(tarjetas, BorderLayout.NORTH);
-        return UI.pagina("Inicio", c);
+        return new InicioPanel();
     }
 
     static JPanel informes() {
@@ -66,16 +55,33 @@ final class Paginas {
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.addTab("Empresa", UI.formulario(
                 new String[]{"Nombre", "Delegación", "Dirección", "Teléfono", "Email"},
-                new JComponent[]{new JTextField("Decasport"), new JTextField("Gipuzkoa"),
+                new JComponent[]{new JTextField("Decasport"), new JTextField("Bizkaia"),
                         new JTextField(), new JTextField(), new JTextField()}));
-        pestanas.addTab("Usuarios y roles", new JScrollPane(UI.tabla(UI.modelo(
-                new String[]{"Usuario", "Rol"}, new Object[][]{{"admin", "Administrador"}, {"iker", "Comercial"}}))));
-        pestanas.addTab("Conexión", UI.formulario(new String[]{"URL de la API"},
-                new JComponent[]{new JTextField("http://localhost:3000")}));
-        JButton copia = UI.boton("Copia de seguridad", false);
+        pestanas.addTab("Usuarios y roles", new JScrollPane(UI.tabla(UI.modelo(Comerciales.COLUMNAS, Comerciales.filas()))));
+        JTextField url = new JTextField(Config.get("api.url", ApiClient.URL_POR_DEFECTO), 30);
+        JPasswordField token = new JPasswordField(Config.get("api.token", ""), 30);
+        pestanas.addTab("Conexión", UI.formulario(new String[]{"URL de la API (con /api)", "Token"},
+                new JComponent[]{url, token}));
         JButton probar = UI.boton("Probar conexión", false);
         JButton guardar = UI.boton("Guardar", true);
-        for (JButton b : new JButton[]{copia, probar, guardar}) b.addActionListener(e -> UI.pendiente(b));
-        return UI.pagina("Configuración", pestanas, copia, probar, guardar);
+        guardar.addActionListener(e -> {
+            try {
+                Config.guardar("api.url", url.getText().trim());
+                Config.guardar("api.token", new String(token.getPassword()).trim());
+                Sesion.anotar("Configuración de conexión guardada");
+                JOptionPane.showMessageDialog(guardar, "Guardado en " + Config.CARPETA.resolve("config.properties"));
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(guardar, "No se pudo guardar: " + ex.getMessage());
+            }
+        });
+        probar.addActionListener(e -> {
+            probar.setEnabled(false);
+            UI.enSegundoPlano(probar, "Error", () -> new ApiClient().salud(),
+                    ok -> JOptionPane.showMessageDialog(probar, ok
+                            ? "La API responde en " + Config.get("api.url", ApiClient.URL_POR_DEFECTO)
+                            : "La API no responde. ¿Está encendida? ¿Has guardado la URL?"),
+                    () -> probar.setEnabled(true));
+        });
+        return UI.pagina("Configuración", pestanas, probar, guardar);
     }
 }
