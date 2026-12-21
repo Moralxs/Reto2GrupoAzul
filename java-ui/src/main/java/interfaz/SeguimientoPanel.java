@@ -38,6 +38,11 @@ class SeguimientoPanel extends JPanel implements Recargable {
         JButton actualizar = UI.boton("Actualizar", false);
         JButton nuevo = UI.boton("Nueva acción", true);
         JButton hecha = UI.boton("Marcar hecha", false);
+        UI.ayuda(nuevo, "Apuntar una llamada, email, visita… (Ctrl+N)", 'N');
+        UI.ayuda(hecha, "Dar por hecha la acción seleccionada", 'H');
+        UI.ayuda(actualizar, "Volver a cargar (F5)", 'A');
+        UI.atajo(this, "ctrl N", this::nueva);
+        UI.atajo(this, "F5", this::recargar);
         actualizar.addActionListener(e -> recargar());
         nuevo.addActionListener(e -> nueva());
         hecha.addActionListener(e -> {
@@ -79,9 +84,15 @@ class SeguimientoPanel extends JPanel implements Recargable {
 
     @SuppressWarnings("unchecked")
     private void cargar(Object[] r) {
-        todos = (List<Seguimiento>) r[0];
         oportunidades = (List<Oportunidad>) r[1];
         presupuestos = (List<Presupuesto>) r[2];
+        todos = (List<Seguimiento>) r[0];
+        if (!Sesion.veTodo()) {
+            // Un comercial ve el seguimiento de sus oportunidades y lo que ha apuntado él
+            oportunidades = oportunidades.stream().filter(o -> o.usuarioId() == Sesion.usuarioId()).toList();
+            var mias = oportunidades.stream().map(Oportunidad::id).toList();
+            todos = todos.stream().filter(s -> mias.contains(s.oportunidadId()) || Sesion.usuario().equals(s.usuario())).toList();
+        }
         pintando = true;
         filtro.removeAllItems();
         filtro.addItem(new UI.Opcion<>(null, "Todas"));

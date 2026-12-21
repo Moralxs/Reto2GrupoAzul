@@ -1,5 +1,6 @@
 package interfaz;
 
+import erp.Usuarios;
 import erp.Erp;
 import java.awt.*;
 import java.io.File;
@@ -35,7 +36,7 @@ class PresupuestosPanel extends JPanel implements Recargable {
     private final JLabel tituloFicha = new JLabel();
     private final JComboBox<UI.Opcion<Long>> cliente = new JComboBox<>();
     private final JLabel oportunidad = new JLabel();
-    private final JComboBox<Comerciales.Comercial> comercial = new JComboBox<>(Comerciales.array());
+    private final JComboBox<Usuarios.Cuenta> comercial = new JComboBox<>(Comerciales.array());
     private final JTextField delegacion = new JTextField();
     private JSpinner validoHasta = UI.fecha(LocalDate.now(), LocalDate.now());
     private final JPanel huecoFecha = new JPanel(new BorderLayout());
@@ -43,6 +44,7 @@ class PresupuestosPanel extends JPanel implements Recargable {
     private final LineasEditor lineas = new LineasEditor(false);
     private final JButton guardar = UI.boton("Guardar", true);
     private Presupuesto editando;
+    private final BarraEstados barra = new BarraEstados();
 
     PresupuestosPanel() {
         setLayout(cartas);
@@ -54,6 +56,20 @@ class PresupuestosPanel extends JPanel implements Recargable {
         JButton html = UI.boton("Exportar HTML", false);
         JButton seguimiento = UI.boton("Seguimiento", false);
         JButton eliminar = UI.boton("Eliminar", false);
+        JButton email = UI.boton("Enviar por email", false);
+        UI.ayuda(nuevo, "Nuevo presupuesto sin oportunidad (Ctrl+N)", 'N');
+        UI.ayuda(abrir, "Abrir la ficha (doble clic o Enter)", 'B');
+        UI.ayuda(estado, "Enviado, aceptado, rechazado…", 'T');
+        UI.ayuda(pedido, "Crear el pedido en la API a partir de un presupuesto aceptado", 'P');
+        UI.ayuda(html, "Guardar el presupuesto como HTML para imprimir o adjuntar", 'H');
+        UI.ayuda(email, "Abrir el correo con el presupuesto para el cliente", 'M');
+        UI.ayuda(seguimiento, "Ver el seguimiento de su oportunidad", 'S');
+        UI.ayuda(actualizar, "Volver a cargar (F5)", 'A');
+        email.addActionListener(e -> seleccionado(this::enviarEmail));
+        eliminar.setVisible(Sesion.puede(erp.Usuarios.Permiso.BORRAR) || Sesion.puede(erp.Usuarios.Permiso.CRM));
+        UI.alDobleClic(tabla, () -> seleccionado(this::abrir));
+        UI.atajo(this, "ctrl N", () -> nuevoDesde(null));
+        UI.atajo(this, "F5", this::recargar);
         actualizar.addActionListener(e -> recargar());
         nuevo.addActionListener(e -> nuevoDesde(null));
         abrir.addActionListener(e -> seleccionado(this::abrir));
@@ -65,7 +81,7 @@ class PresupuestosPanel extends JPanel implements Recargable {
 
         JPanel centro = new JPanel(new BorderLayout(0, 8));
         centro.setOpaque(false);
-        centro.add(UI.fila(FlowLayout.LEFT, new JLabel("Buscar"), UI.buscador(tabla), actualizar, html, seguimiento, eliminar),
+        centro.add(UI.fila(FlowLayout.LEFT, new JLabel("Buscar"), UI.buscador(tabla), actualizar, html, email, seguimiento, eliminar),
                 BorderLayout.NORTH);
         centro.add(new JScrollPane(tabla));
         add(UI.pagina("Presupuestos", centro, nuevo, abrir, estado, pedido), "lista");
@@ -80,14 +96,16 @@ class PresupuestosPanel extends JPanel implements Recargable {
 
     @Override public void recargar() {
         UI.enSegundoPlano(this, "No se pudieron cargar los presupuestos",
-                () -> new Object[]{Erp.PRESUPUESTOS.todos(), Erp.OPORTUNIDADES.todos(), Datos.cargar()},
+                () -> new Object[]{Erp.PRESUPUESTOS.todos(), Erp.OPORTUNIDADES.todos(), Datos.cargarOVacio()},
                 this::pintar);
     }
 
     @SuppressWarnings("unchecked")
     private void pintar(Object[] r) {
         registros.clear();
-        registros.addAll((List<Presupuesto>) r[0]);
+        // Un comercial solo ve sus presupuestos
+        ((List<Presupuesto>) r[0]).stream().filter(p -> Sesion.veTodo() || p.usuarioId() == Sesion.usuarioId())
+                .forEach(registros::add);
         registros.sort((a, b) -> Long.compare(b.id(), a.id()));
         oportunidades = (List<Oportunidad>) r[1];
         datos = (Datos) r[2];
@@ -192,6 +210,47 @@ class PresupuestosPanel extends JPanel implements Recargable {
         }, r -> JOptionPane.showMessageDialog(this, "Presupuesto exportado."));
     }
 
+    /** Abre el gestor de correo con destinatario, asunto y cuerpo (mailto no permite adjuntos: se adjunta el HTML a mano). */
+    private void enviarEmail(Presupuesto p) {
+        Cliente c = datos.clientesPorId().get(p.clienteId());
+        if (c == null || c.email() == null || c.email().isBlank()) {
+            JOptionPane.showMessageDialog(this, "El cliente no tiene email. Añádelo en Clientes.");
+            return;
+        }
+        StringBuilder cuerpo = new StringBuilder("Hola,\n\nTe enviamos el presupuesto " + p.numero() + " de "
+                + util.Empresa.nombre() + ", válido hasta el " + UI.fechaCorta(p.validoHasta()) + ":\n\n");
+        for (LineaPresupuesto l : p.lineas())
+            cuerpo.append("- ").append(l.cantidad()).append(" x ").append(l.nombre()).append(" (").append(l.sku())
+                    .append(") a ").append(Dinero.formatear(l.precioUnitario())).append(" = ")
+                    .append(Dinero.formatear(l.subtotal())).append("\n");
+        cuerpo.append("\nBase imponible: ").append(Dinero.formatear(p.baseImponible()))
+                .append("\nTotal con IVA (21 %): ").append(Dinero.formatear(p.total()))
+                .append("\n\nUn saludo,\n").append(Comerciales.nombre(p.usuarioId())).append("\n")
+                .append(util.Empresa.nombre()).append(" · ").append(util.Empresa.telefono()).append(" · ").append(util.Empresa.email());
+        try {
+            String asunto = "Presupuesto " + p.numero() + " - " + util.Empresa.nombre();
+            java.net.URI uri = new java.net.URI("mailto:" + c.email() + "?subject=" + codificar(asunto) + "&body=" + codificar(cuerpo.toString()));
+            if (!java.awt.Desktop.isDesktopSupported() || !java.awt.Desktop.getDesktop().isSupported(java.awt.Desktop.Action.MAIL))
+                throw new UnsupportedOperationException();
+            java.awt.Desktop.getDesktop().mail(uri);
+            Sesion.anotar("Presupuesto " + p.numero() + " preparado para enviar por email a " + c.email());
+            // Al enviarlo, si estaba en borrador se pasa a ENVIADO y queda en el seguimiento
+            if ("BORRADOR".equals(p.estado()) && UI.confirmar(this, "¿Marcar el presupuesto como ENVIADO?"))
+                UI.enSegundoPlano(this, "No se pudo cambiar el estado", () -> { Erp.cambiarEstado(p, "ENVIADO"); return null; },
+                        r -> recargar());
+        } catch (Exception e) {
+            // Sin gestor de correo: se copia el texto para pegarlo
+            java.awt.Toolkit.getDefaultToolkit().getSystemClipboard()
+                    .setContents(new java.awt.datatransfer.StringSelection(cuerpo.toString()), null);
+            JOptionPane.showMessageDialog(this, "No hay gestor de correo configurado. El texto del email se ha copiado "
+                    + "al portapapeles para pegarlo en un correo a " + c.email() + ".");
+        }
+    }
+
+    private static String codificar(String s) {
+        return java.net.URLEncoder.encode(s, java.nio.charset.StandardCharsets.UTF_8).replace("+", "%20");
+    }
+
     static String html(Presupuesto p, Cliente c) {
         StringBuilder h = new StringBuilder("""
                 <!DOCTYPE html>
@@ -200,9 +259,12 @@ class PresupuestosPanel extends JPanel implements Recargable {
                 h1{color:#714B67}table{border-collapse:collapse;width:100%%}
                 td,th{border-bottom:1px solid #ddd;padding:6px 10px;text-align:left}
                 .n{text-align:right}tfoot td{font-weight:bold}</style></head><body>
-                <h1>Decasport · Presupuesto %s</h1>
+                <h1>%s · Presupuesto %s</h1>
+                <p>%s · %s · Tel. %s · %s · CIF %s</p>
                 <p>Fecha: %s · Válido hasta: %s · Comercial: %s · Delegación: %s</p>
-                """.formatted(p.numero(), p.numero(), UI.fechaCorta(p.fecha()), UI.fechaCorta(p.validoHasta()),
+                """.formatted(p.numero(), esc(util.Empresa.nombre()), p.numero(), esc(util.Empresa.delegacion()),
+                esc(util.Empresa.direccion()), esc(util.Empresa.telefono()), esc(util.Empresa.email()), esc(util.Empresa.cif()),
+                UI.fechaCorta(p.fecha()), UI.fechaCorta(p.validoHasta()),
                 esc(Comerciales.nombre(p.usuarioId())), esc(p.delegacion())));
         if (c != null)
             h.append("<p><b>").append(esc(c.razonSocial())).append("</b> · NIF ").append(esc(c.nif()))
@@ -239,15 +301,28 @@ class PresupuestosPanel extends JPanel implements Recargable {
         guardar.addActionListener(e -> guardar());
         JPanel cuerpo = new JPanel(new BorderLayout(0, 8));
         cuerpo.setOpaque(false);
-        cuerpo.add(cabecera, BorderLayout.NORTH);
+        JPanel arriba = new JPanel(new BorderLayout(0, 6));
+        arriba.setOpaque(false);
+        arriba.add(barra, BorderLayout.NORTH);
+        arriba.add(cabecera);
+        cuerpo.add(arriba, BorderLayout.NORTH);
         cuerpo.add(lineas);
-        return UI.pagina(tituloFicha, cuerpo, volver, guardar);
+        UI.ayuda(volver, "Volver al listado (Esc)", 'V');
+        UI.ayuda(guardar, "Guardar el borrador (Ctrl+S)", 'G');
+        JPanel p = UI.pagina(tituloFicha, cuerpo, volver, guardar);
+        UI.atajo(p, "ESCAPE", volver::doClick);
+        UI.atajo(p, "ctrl S", () -> { if (guardar.isVisible()) guardar.doClick(); });
+        return p;
     }
 
     private void mostrarFicha(Presupuesto p, String textoOportunidad) {
         editando = p;
         boolean editable = "BORRADOR".equals(p.estado());
-        tituloFicha.setText(p.id() == 0 ? "Nuevo presupuesto" : "Presupuesto " + p.numero() + " · " + p.estado());
+        tituloFicha.setText(p.id() == 0 ? "Nuevo presupuesto" : "Presupuesto " + p.numero());
+        // Los estados finales alternativos solo se muestran si es el caso
+        List<String> flujo = new java.util.ArrayList<>(List.of("BORRADOR", "ENVIADO", "ACEPTADO", "PEDIDO"));
+        if (List.of("RECHAZADO", "CADUCADO").contains(p.estado())) flujo.set(2, p.estado());
+        barra.mostrar(flujo, p.estado());
         cliente.removeAllItems();
         datos.opcionesClientes().forEach(cliente::addItem);
         for (int i = 0; i < cliente.getItemCount(); i++)
@@ -267,7 +342,7 @@ class PresupuestosPanel extends JPanel implements Recargable {
         lineas.setLineas(p.lineas());
 
         cliente.setEnabled(editable && p.oportunidadId() == null);   // el de la oportunidad no se cambia
-        comercial.setEnabled(editable);
+        comercial.setEnabled(editable && Sesion.veTodo());
         delegacion.setEnabled(editable);
         validoHasta.setEnabled(editable);
         observaciones.setEnabled(editable);
@@ -280,7 +355,7 @@ class PresupuestosPanel extends JPanel implements Recargable {
         Presupuesto p = editando;
         Long clienteId = UI.valor(cliente);
         Presupuesto nuevo = new Presupuesto(p.id(), p.oportunidadId(), clienteId == null ? p.clienteId() : clienteId,
-                ((Comerciales.Comercial) comercial.getSelectedItem()).id(), p.fecha(), UI.leerFecha(validoHasta).toString(),
+                ((Usuarios.Cuenta) comercial.getSelectedItem()).id(), p.fecha(), UI.leerFecha(validoHasta).toString(),
                 p.estado(), lineas.getLineas(), delegacion.getText().trim(), observaciones.getText().trim(), p.ventaId());
         guardar.setEnabled(false);
         UI.enSegundoPlano(this, "No se pudo guardar", () -> Erp.guardarPresupuesto(nuevo), g -> {

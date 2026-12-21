@@ -16,6 +16,18 @@ record Datos(List<Cliente> clientes, List<Producto> productos) {
         return new Datos(api.listarClientes(), api.listarProductos());
     }
 
+    /** Igual, pero si la API no responde devuelve listas vacías: lo local sigue funcionando. */
+    static Datos cargarOVacio() {
+        try {
+            return cargar();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (Exception e) {
+            // API apagada: se muestra «Cliente N» en vez del nombre
+        }
+        return new Datos(List.of(), List.of());
+    }
+
     Map<Long, Cliente> clientesPorId() {
         return clientes.stream().collect(Collectors.toMap(Cliente::id, Function.identity(), (a, b) -> a));
     }
