@@ -70,6 +70,14 @@ class CrudPanel<T> extends JPanel {
         JButton editar = UI.boton("Editar", false);
         JButton eliminar = UI.boton("Eliminar", false);
         botones = new JButton[]{actualizar, nuevo, editar, eliminar};
+        UI.ayuda(actualizar, "Volver a cargar desde la API (F5)", 'A');
+        UI.ayuda(nuevo, "Dar de alta (Ctrl+N)", 'N');
+        UI.ayuda(editar, "Editar el seleccionado (doble clic o Enter)", 'E');
+        UI.ayuda(eliminar, "Borrar el seleccionado", 'L');
+        eliminar.setVisible(util.Sesion.puede(erp.Usuarios.Permiso.BORRAR));   // borrar: solo administración
+        UI.alDobleClic(tabla, () -> seleccionado(this::ficha));
+        UI.atajo(this, "ctrl N", () -> ficha(null));
+        UI.atajo(this, "F5", this::recargar);
         actualizar.addActionListener(e -> recargar());
         nuevo.addActionListener(e -> ficha(null));
         editar.addActionListener(e -> seleccionado(this::ficha));

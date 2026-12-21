@@ -1,5 +1,6 @@
 package interfaz;
 
+import erp.Usuarios;
 import api.ApiClient;
 import java.awt.*;
 import java.util.ArrayList;
@@ -12,6 +13,8 @@ import modelo.Producto;
 import modelo.Venta;
 import util.Dinero;
 import util.Sesion;
+import erp.Usuarios.Permiso;
+import java.time.LocalDate;
 
 /**
  * Pedidos de venta: es la única pantalla que crea datos en la API (POST /ventas).
@@ -30,7 +33,7 @@ class PedidosPanel extends JPanel implements Recargable {
     // Ficha
     private final JLabel tituloFicha = new JLabel();
     private final JComboBox<UI.Opcion<Long>> cliente = new JComboBox<>();
-    private final JComboBox<Comerciales.Comercial> comercial = new JComboBox<>(Comerciales.array());
+    private final JComboBox<Usuarios.Cuenta> comercial = new JComboBox<>(Comerciales.array());
     private final JTextField delegacion = new JTextField("Bizkaia");
     private final JTextField fechaEnvio = new JTextField();
     private final JTextField fechaPago = new JTextField();
@@ -39,6 +42,7 @@ class PedidosPanel extends JPanel implements Recargable {
     private final JButton guardarFechas = UI.boton("Guardar fechas", true);
     /** null = pedido nuevo; si no, el pedido que se está viendo. */
     private Venta abierta;
+    private final BarraEstados barra = new BarraEstados();
 
     PedidosPanel() {
         setLayout(cartas);
@@ -48,6 +52,18 @@ class PedidosPanel extends JPanel implements Recargable {
         JButton estado = UI.boton("Cambiar estado", false);
         JButton eliminar = UI.boton("Eliminar", false);
         botones = new JButton[]{actualizar, nuevo, abrir, estado, eliminar};
+        UI.ayuda(nuevo, "Crear un pedido nuevo (Ctrl+N)", 'N');
+        UI.ayuda(abrir, "Ver el pedido (doble clic o Enter)", 'B');
+        UI.ayuda(estado, "Confirmar, entregar o anular", 'T');
+        UI.ayuda(eliminar, "Borrar un pedido entregado o anulado", 'L');
+        UI.ayuda(actualizar, "Volver a cargar (F5)", 'A');
+        // Almacén consulta y entrega pedidos, pero no los crea; borrar solo administración
+        boolean puedeCrear = Sesion.puede(Permiso.PEDIDOS);
+        nuevo.setVisible(puedeCrear);
+        eliminar.setVisible(Sesion.puede(Permiso.BORRAR));
+        UI.alDobleClic(listaVentas, () -> seleccionada(this::mostrarFicha));
+        if (puedeCrear) UI.atajo(this, "ctrl N", () -> mostrarFicha(null));
+        UI.atajo(this, "F5", this::recargar);
         actualizar.addActionListener(e -> recargar());
         nuevo.addActionListener(e -> mostrarFicha(null));
         abrir.addActionListener(e -> seleccionada(this::mostrarFicha));
@@ -73,8 +89,9 @@ class PedidosPanel extends JPanel implements Recargable {
             JOptionPane.showMessageDialog(this, "El pedido " + v.id() + " está " + v.estado() + " y ya no se puede cambiar.");
             return;
         }
-        // Solo se ofrecen los estados a los que la API deja pasar
-        List<String> opciones = Venta.ESTADOS.stream().filter(e -> !e.equals(v.estado())).toList();
+        // Solo se ofrecen los estados a los que la API deja pasar (y almacén solo entrega)
+        List<String> opciones = Venta.ESTADOS.stream().filter(e -> !e.equals(v.estado()))
+                .filter(e -> Sesion.puede(Permiso.PEDIDOS) || "ENTREGADA".equals(e)).toList();
         Object nuevo = JOptionPane.showInputDialog(this,
                 "Estado actual: " + v.estado() + "\nAl ANULAR, el stock vuelve al almacén.",
                 "Pedido " + v.id(), JOptionPane.PLAIN_MESSAGE, null, opciones.toArray(), opciones.get(0));
@@ -117,7 +134,8 @@ class PedidosPanel extends JPanel implements Recargable {
     private void pintar(Object[] r) {
         datos = (Datos) r[1];
         ventas.clear();
-        ventas.addAll((List<Venta>) r[0]);
+        // Un comercial ve sus pedidos; administración y almacén, todos
+        ((List<Venta>) r[0]).stream().filter(v -> Sesion.veTodo() || v.usuarioId() == Sesion.usuarioId()).forEach(ventas::add);
         ventas.sort((a, b) -> Long.compare(b.id(), a.id()));
         modeloVentas.setRowCount(0);
         for (Venta v : ventas)
@@ -143,9 +161,18 @@ class PedidosPanel extends JPanel implements Recargable {
 
         JPanel cuerpo = new JPanel(new BorderLayout(0, 8));
         cuerpo.setOpaque(false);
-        cuerpo.add(cabecera, BorderLayout.NORTH);
+        JPanel arriba = new JPanel(new BorderLayout(0, 6));
+        arriba.setOpaque(false);
+        arriba.add(barra, BorderLayout.NORTH);
+        arriba.add(cabecera);
+        cuerpo.add(arriba, BorderLayout.NORTH);
         cuerpo.add(lineas);
-        return UI.pagina(tituloFicha, cuerpo, volver, guardarFechas, confirmar);
+        UI.ayuda(volver, "Volver al listado (Esc)", 'V');
+        UI.ayuda(confirmar, "Revisar el resumen y crear el pedido en la API", 'C');
+        UI.ayuda(guardarFechas, "Guardar fechas de envío y pago", 'G');
+        JPanel p = UI.pagina(tituloFicha, cuerpo, volver, guardarFechas, confirmar);
+        UI.atajo(p, "ESCAPE", volver::doClick);
+        return p;
     }
 
     private void mostrarFicha(Venta v) {
@@ -158,9 +185,13 @@ class PedidosPanel extends JPanel implements Recargable {
         datos.opcionesClientes().forEach(cliente::addItem);
         lineas.setProductos(datos.productos());
         boolean nuevo = v == null;
-        tituloFicha.setText(nuevo ? "Nuevo pedido" : "Pedido nº " + v.id() + " · " + v.estado());
+        tituloFicha.setText(nuevo ? "Nuevo pedido · " + UI.fechaCorta(LocalDate.now().toString())
+                : "Pedido nº " + v.id() + " · " + UI.fechaCorta(v.fecha()));
+        barra.mostrar(nuevo || !"ANULADA".equals(v.estado()) ? List.of("BORRADOR", "CONFIRMADA", "ENTREGADA")
+                : List.of("BORRADOR", "ANULADA"), nuevo ? "" : v.estado());
         if (nuevo) {
             comercial.setSelectedItem(Comerciales.porId(Sesion.usuarioId()));
+            comercial.setEnabled(Sesion.veTodo());
             delegacion.setText(Comerciales.porId(Sesion.usuarioId()).delegacion());
             fechaEnvio.setText("");
             fechaPago.setText("");
@@ -181,7 +212,7 @@ class PedidosPanel extends JPanel implements Recargable {
         }
         // Cliente, comercial y líneas no se cambian una vez creado: la API solo deja tocar fechas y delegación
         cliente.setEnabled(nuevo);
-        comercial.setEnabled(nuevo);
+        comercial.setEnabled(nuevo && Sesion.veTodo());
         lineas.setEditable(nuevo);
         boolean fechasEditables = nuevo || !v.cerrada() || "ENTREGADA".equals(v.estado());
         fechaEnvio.setEnabled(fechasEditables);
@@ -207,10 +238,9 @@ class PedidosPanel extends JPanel implements Recargable {
             JOptionPane.showMessageDialog(this, "Elige el cliente y añade al menos un producto.");
             return;
         }
-        if (!UI.confirmar(this, "¿Confirmar el pedido por " + Dinero.formatear(lineas.base().multiply(
-                java.math.BigDecimal.ONE.add(modelo.Presupuesto.IVA))) + " (IVA incl.)?")) return;
-        long usuario = ((Comerciales.Comercial) comercial.getSelectedItem()).id();
+        long usuario = ((Usuarios.Cuenta) comercial.getSelectedItem()).id();
         String deleg = delegacion.getText().trim();
+        if (!resumen(cliente.getSelectedItem().toString(), Comerciales.nombre(usuario), deleg, ls)) return;
         confirmar.setEnabled(false);
         UI.enSegundoPlano(this, "No se pudo crear el pedido", () -> {
             var api = new ApiClient();
@@ -225,6 +255,29 @@ class PedidosPanel extends JPanel implements Recargable {
             cartas.show(this, "lista");
             recargar();
         }, () -> confirmar.setEnabled(true));
+    }
+
+    /** Resumen antes de confirmar: cabecera, líneas (código, cantidad, precio) e importes. */
+    private boolean resumen(String clienteTexto, String comercialTexto, String deleg, List<LineaPresupuesto> ls) {
+        java.math.BigDecimal base = lineas.base();
+        java.math.BigDecimal iva = base.multiply(modelo.Presupuesto.IVA).setScale(2, java.math.RoundingMode.HALF_UP);
+        JPanel cab = UI.formulario(new String[]{"Fecha", "Cliente", "Comercial", "Delegación"},
+                new JComponent[]{new JLabel(UI.fechaCorta(LocalDate.now().toString())), new JLabel(clienteTexto),
+                        new JLabel(comercialTexto), new JLabel(deleg)});
+        DefaultTableModel m = UI.modelo(new String[]{"Código", "Producto", "Cantidad", "Precio", "Subtotal"}, new Object[0][]);
+        for (LineaPresupuesto l : ls)
+            m.addRow(new Object[]{l.sku(), l.nombre(), l.cantidad(), Dinero.formatear(l.precioUnitario()), Dinero.formatear(l.subtotal())});
+        JTable t = UI.tabla(m);
+        JScrollPane sp = new JScrollPane(t);
+        sp.setPreferredSize(new Dimension(560, Math.min(260, 40 + 28 * ls.size())));
+        JLabel tot = new JLabel("<html>Base " + Dinero.formatear(base) + " · IVA 21 % " + Dinero.formatear(iva)
+                + " · <b>Total " + Dinero.formatear(base.add(iva)) + "</b></html>", SwingConstants.RIGHT);
+        JPanel p = new JPanel(new BorderLayout(0, 8));
+        p.add(cab, BorderLayout.NORTH);
+        p.add(sp);
+        p.add(tot, BorderLayout.SOUTH);
+        return JOptionPane.showConfirmDialog(this, p, "Resumen del pedido", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION;
     }
 
     private void guardarFechas() {
