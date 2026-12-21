@@ -1,170 +1,143 @@
 package interfaz;
 
-import java.awt.BorderLayout;
+import api.ApiClient;
+import erp.Usuarios;
+import java.awt.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
-import java.util.regex.Pattern;
 import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableRowSorter;
-import api.ApiClient;
+import modelo.Cita;
 import modelo.Partner;
+import util.Almacen;
+import util.Sesion;
 
 /**
- * Agenda de visitas. Fecha y hora se eligen con selectores (no se admiten fechas pasadas),
- * y partner y comercial se eligen de listas. Las citas se guardan en memoria: la API no tiene agenda.
+ * Agenda de visitas a partners. Las citas se guardan en ~/.decasport/erp/agenda.json.
+ * No se admiten fechas pasadas ni dos citas del mismo comercial a la misma hora.
  */
-class AgendaPanel extends JPanel {
-    private record Cita(LocalDate fecha, LocalTime hora, String partner, String comercial, String notas) {}
+class AgendaPanel extends JPanel implements Recargable {
+    static final Almacen<Cita> AGENDA = new Almacen<>("agenda", Cita.class, Cita::id);
 
-    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final ZoneId ZONA = ZoneId.systemDefault();
-
-    private final List<Cita> citas = new ArrayList<>(List.of(
-            new Cita(LocalDate.now(), LocalTime.of(10, 0), "Deportes Ane", "Iker", "Presentar catálogo")));
+    private final List<Cita> citas = new ArrayList<>();
     private final List<Partner> partners = new ArrayList<>();
     private final DefaultTableModel modelo = UI.modelo(
             new String[]{"Fecha", "Hora", "Partner", "Comercial", "Notas"}, new Object[0][]);
     private final JTable tabla = UI.tabla(modelo);
-    private final JButton actualizar = UI.boton("Actualizar partners", false);
+    private final JCheckBox pasadas = new JCheckBox("Ver pasadas");
 
     AgendaPanel() {
         super(new BorderLayout());
-        TableRowSorter<DefaultTableModel> orden = new TableRowSorter<>(modelo);
-        tabla.setRowSorter(orden);
-
-        JTextField buscar = new JTextField(18);
-        buscar.getDocument().addDocumentListener(new DocumentListener() {
-            void filtrar() { orden.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(buscar.getText()))); }
-            public void insertUpdate(DocumentEvent e) { filtrar(); }
-            public void removeUpdate(DocumentEvent e) { filtrar(); }
-            public void changedUpdate(DocumentEvent e) { filtrar(); }
-        });
-
-        JButton nuevo = UI.boton("Nuevo", true);
+        JButton actualizar = UI.boton("Actualizar", false);
+        JButton nuevo = UI.boton("Nueva visita", true);
         JButton editar = UI.boton("Editar", false);
         JButton eliminar = UI.boton("Eliminar", false);
-        actualizar.addActionListener(e -> cargarPartners());
+        UI.ayuda(actualizar, "Recargar citas y partners (F5)", 'A');
+        UI.ayuda(nuevo, "Programar una visita (Ctrl+N)", 'N');
+        UI.ayuda(editar, "Cambiar la visita (doble clic o Enter)", 'E');
+        UI.ayuda(eliminar, "Anular la visita", 'L');
+        actualizar.addActionListener(e -> recargar());
         nuevo.addActionListener(e -> ficha(null));
         editar.addActionListener(e -> seleccionada(this::ficha));
         eliminar.addActionListener(e -> seleccionada(this::eliminar));
+        pasadas.setOpaque(false);
+        pasadas.addActionListener(e -> recargar());
+        UI.alDobleClic(tabla, () -> seleccionada(this::ficha));
+        UI.atajo(this, "ctrl N", () -> ficha(null));
+        UI.atajo(this, "F5", this::recargar);
 
-        add(UI.pagina("Agenda", new JScrollPane(tabla),
-                new JLabel("Buscar"), buscar, actualizar, nuevo, editar, eliminar));
-        pintar();
-        cargarPartners();
+        JPanel centro = new JPanel(new BorderLayout(0, 8));
+        centro.setOpaque(false);
+        centro.add(UI.fila(FlowLayout.LEFT, new JLabel("Buscar"), UI.buscador(tabla), pasadas, actualizar), BorderLayout.NORTH);
+        centro.add(new JScrollPane(tabla));
+        add(UI.pagina("Agenda", centro, nuevo, editar, eliminar));
+        recargar();
     }
 
     private void seleccionada(java.util.function.Consumer<Cita> accion) {
-        int f = tabla.getSelectedRow();
-        if (f < 0) {
-            JOptionPane.showMessageDialog(this, "Selecciona una fila.");
-            return;
-        }
-        accion.accept(citas.get(tabla.convertRowIndexToModel(f)));
+        int f = UI.seleccion(tabla, "Selecciona una visita.");
+        if (f >= 0) accion.accept(citas.get(f));
+    }
+
+    @Override public void recargar() {
+        UI.enSegundoPlano(this, "No se pudo cargar la agenda", () -> {
+            List<Partner> p;
+            try {
+                p = new ApiClient().listarPartners();
+            } catch (Exception e) {
+                p = List.of();   // sin API se ven las citas, pero no se pueden crear
+            }
+            return new Object[]{AGENDA.todos(), p};
+        }, r -> {
+            @SuppressWarnings("unchecked") List<Cita> todas = (List<Cita>) r[0];
+            @SuppressWarnings("unchecked") List<Partner> ps = (List<Partner>) r[1];
+            partners.clear();
+            partners.addAll(ps);
+            String hoy = LocalDate.now().toString();
+            citas.clear();
+            todas.stream()
+                    .filter(c -> Sesion.veTodo() || c.usuarioId() == Sesion.usuarioId())
+                    .filter(c -> pasadas.isSelected() || c.fecha().compareTo(hoy) >= 0)
+                    .sorted(Comparator.comparing(Cita::fecha).thenComparing(Cita::hora))
+                    .forEach(citas::add);
+            modelo.setRowCount(0);
+            for (Cita c : citas)
+                modelo.addRow(new Object[]{UI.fechaCorta(c.fecha()), c.hora(), c.partner(), Comerciales.nombre(c.usuarioId()), c.notas()});
+        });
     }
 
     private void ficha(Cita original) {
         if (partners.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "No hay partners cargados. Pulsa «Actualizar partners» cuando haya conexión con la API.");
+            JOptionPane.showMessageDialog(this, "No hay partners cargados: la API no responde o no hay ninguno.");
             return;
         }
         LocalDate hoy = LocalDate.now();
-
-        // Selector de fecha: el modelo no deja bajar de hoy ni escribir una fecha anterior
-        LocalDate inicial = original == null || original.fecha().isBefore(hoy) ? hoy : original.fecha();
-        SpinnerDateModel modeloFecha = new SpinnerDateModel(aDate(inicial), aDate(hoy), null, java.util.Calendar.DAY_OF_MONTH);
-        JSpinner fecha = new JSpinner(modeloFecha);
-        fecha.setEditor(new JSpinner.DateEditor(fecha, "dd/MM/yyyy"));
-
-        // Selector de hora: tramos de 15 minutos entre las 07:00 y las 21:00
-        JComboBox<LocalTime> hora = new JComboBox<>();
-        for (LocalTime t = LocalTime.of(7, 0); !t.isAfter(LocalTime.of(21, 0)); t = t.plusMinutes(15)) hora.addItem(t);
-        if (original != null && ((DefaultComboBoxModel<LocalTime>) hora.getModel()).getIndexOf(original.hora()) < 0)
-            hora.addItem(original.hora());
-        hora.setSelectedItem(original == null ? LocalTime.of(9, 0) : original.hora());
-
-        JComboBox<String> partner = new JComboBox<>(partners.stream().map(Partner::nombre).toArray(String[]::new));
-        JComboBox<String> comercial = new JComboBox<>(Comerciales.nombres().toArray(String[]::new));
-        JTextField notas = new JTextField(24);
-        if (original != null) {
-            partner.setSelectedItem(original.partner());
-            comercial.setSelectedItem(original.comercial());
-            notas.setText(original.notas());
-        }
-
-        int r = JOptionPane.showConfirmDialog(this,
+        JSpinner fecha = UI.fecha(original == null ? hoy : LocalDate.parse(original.fecha()), hoy);
+        // Tramos de 15 minutos entre las 07:00 y las 21:00
+        JComboBox<String> hora = new JComboBox<>();
+        for (LocalTime t = LocalTime.of(7, 0); !t.isAfter(LocalTime.of(21, 0)); t = t.plusMinutes(15)) hora.addItem(t.toString());
+        hora.setSelectedItem(original == null ? "09:00" : original.hora());
+        JComboBox<UI.Opcion<Long>> partner = UI.combo(partners.stream()
+                .map(p -> new UI.Opcion<>(p.id(), p.nombre() + " (" + p.cif() + ")")).toList(), original == null ? null : original.partnerId());
+        JComboBox<Usuarios.Cuenta> comercial = new JComboBox<>(Comerciales.array());
+        comercial.setSelectedItem(Comerciales.porId(original == null ? Sesion.usuarioId() : original.usuarioId()));
+        comercial.setEnabled(Sesion.veTodo());
+        JTextField notas = new JTextField(original == null ? "" : original.notas(), 26);
+        if (!UI.dialogo(this, "Agenda" + (original == null ? " - Nueva visita" : " - Edición"),
                 UI.formulario(new String[]{"Fecha", "Hora", "Partner", "Comercial", "Notas"},
-                        new JComponent[]{fecha, hora, partner, comercial, notas}),
-                "Agenda" + (original == null ? " - Alta" : " - Edición"),
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (r != JOptionPane.OK_OPTION) return;
+                        new JComponent[]{fecha, hora, partner, comercial, notas}))) return;
 
-        LocalDate elegida = aLocalDate((Date) fecha.getValue());
-        if (elegida.isBefore(hoy)) { // por si acaso: el selector ya lo impide
-            JOptionPane.showMessageDialog(this, "La fecha no puede ser anterior a hoy.");
+        LocalDate f = UI.leerFecha(fecha);
+        String h = (String) hora.getSelectedItem();
+        if (LocalDateTime.of(f, LocalTime.parse(h)).isBefore(LocalDateTime.now())) {
+            JOptionPane.showMessageDialog(this, "La visita no puede ser en el pasado.");
             return;
         }
-        Cita nueva = new Cita(elegida, (LocalTime) hora.getSelectedItem(),
-                (String) partner.getSelectedItem(), (String) comercial.getSelectedItem(), notas.getText().trim());
-        if (original != null) citas.remove(original);
-        citas.add(nueva);
-        pintar();
+        long usuario = ((Usuarios.Cuenta) comercial.getSelectedItem()).id();
+        Long partnerId = UI.valor(partner);
+        String partnerNombre = partners.stream().filter(p -> p.id() == partnerId).map(Partner::nombre).findFirst().orElse("");
+        UI.enSegundoPlano(this, "No se pudo guardar", () -> {
+            boolean ocupado = AGENDA.todos().stream().anyMatch(c -> c.usuarioId() == usuario && c.fecha().equals(f.toString())
+                    && c.hora().equals(h) && (original == null || c.id() != original.id()));
+            if (ocupado) throw new IllegalArgumentException(Comerciales.nombre(usuario) + " ya tiene una visita ese día a esa hora.");
+            Cita c = new Cita(original == null ? AGENDA.nuevoId() : original.id(), f.toString(), h, partnerId, partnerNombre,
+                    usuario, notas.getText().trim());
+            AGENDA.guardar(c);
+            Sesion.anotar((original == null ? "Visita programada" : "Visita modificada") + " con " + partnerNombre + " el " + f + " " + h);
+            return null;
+        }, r -> recargar());
     }
 
     private void eliminar(Cita c) {
-        if (JOptionPane.showConfirmDialog(this, "¿Eliminar la cita seleccionada?", "Agenda",
-                JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
-        citas.remove(c);
-        pintar();
-    }
-
-    /** Ordena por fecha y hora y rellena la tabla. */
-    private void pintar() {
-        citas.sort(Comparator.comparing(Cita::fecha).thenComparing(Cita::hora));
-        modelo.setRowCount(0);
-        for (Cita c : citas)
-            modelo.addRow(new Object[]{c.fecha().format(FECHA), c.hora(), c.partner(), c.comercial(), c.notas()});
-    }
-
-    private void cargarPartners() {
-        actualizar.setEnabled(false);
-        // La llamada va en segundo plano para no bloquear la ventana
-        new SwingWorker<List<Partner>, Void>() {
-            @Override protected List<Partner> doInBackground() throws Exception {
-                return new ApiClient().listarPartners();
-            }
-
-            @Override protected void done() {
-                actualizar.setEnabled(true);
-                try {
-                    partners.clear();
-                    partners.addAll(get());
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(AgendaPanel.this,
-                            "No se pudieron cargar los partners: " + e.getCause().getMessage());
-                }
-            }
-        }.execute();
-    }
-
-    private static Date aDate(LocalDate d) {
-        return Date.from(d.atStartOfDay(ZONA).toInstant());
-    }
-
-    private static LocalDate aLocalDate(Date d) {
-        return d.toInstant().atZone(ZONA).toLocalDate();
+        if (!UI.confirmar(this, "¿Anular la visita a " + c.partner() + " del " + UI.fechaCorta(c.fecha()) + "?")) return;
+        UI.enSegundoPlano(this, "No se pudo eliminar", () -> {
+            AGENDA.eliminar(c.id());
+            Sesion.anotar("Visita anulada con " + c.partner() + " el " + c.fecha());
+            return null;
+        }, r -> recargar());
     }
 }
