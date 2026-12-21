@@ -1,20 +1,49 @@
 package interfaz;
 
-import java.util.Arrays;
 import java.util.List;
 
 /**
- * Datos de comerciales. La API todavía no tiene endpoint para ellos, así que viven aquí:
- * cuando exista, basta con cambiar FILAS por una llamada a ApiClient.
- * Los selectores (Agenda...) y la pantalla Comerciales leen de esta misma clase.
+ * Comerciales (usuarios de la app). La API todavía no tiene endpoint de usuarios, así que viven aquí.
+ * El id es el usuario_id que se manda a la API al crear clientes y pedidos.
  */
 final class Comerciales {
-    static final String[] COLUMNAS = {"Número", "Nombre", "Delegación", "Email"};
-    static final Object[][] FILAS = {
-            {"C01", "Iker", "Gipuzkoa", "iker@ejemplo.com"},
-            {"C02", "Leire", "Gipuzkoa", "leire@ejemplo.com"}};
+    record Comercial(long id, String usuario, String nombre, String delegacion, String email) {
+        @Override public String toString() { return nombre; }
+    }
+
+    static final List<Comercial> TODOS = List.of(
+            new Comercial(1, "iker", "Iker", "Bizkaia", "iker@ejemplo.com"),
+            new Comercial(2, "leire", "Leire", "Bizkaia", "leire@ejemplo.com"));
+
+    static final String[] COLUMNAS = {"Id", "Usuario", "Nombre", "Delegación", "Email"};
+
+    static Object[][] filas() {
+        return TODOS.stream().map(c -> new Object[]{c.id(), c.usuario(), c.nombre(), c.delegacion(), c.email()})
+                .toArray(Object[][]::new);
+    }
 
     static List<String> nombres() {
-        return Arrays.stream(FILAS).map(f -> String.valueOf(f[1])).toList();
+        return TODOS.stream().map(Comercial::nombre).toList();
     }
+
+    static Comercial porId(long id) {
+        return TODOS.stream().filter(c -> c.id() == id).findFirst().orElse(TODOS.get(0));
+    }
+
+    static String nombre(long id) {
+        return TODOS.stream().filter(c -> c.id() == id).map(Comercial::nombre).findFirst().orElse("Usuario " + id);
+    }
+
+    /** Busca por usuario o nombre (sin mayúsculas). */
+    static java.util.Optional<Comercial> buscar(String texto) {
+        return TODOS.stream().filter(c -> c.usuario().equalsIgnoreCase(texto) || c.nombre().equalsIgnoreCase(texto))
+                .findFirst();
+    }
+
+    static Comercial[] array() {
+        return TODOS.toArray(Comercial[]::new);
+    }
+
+    private Comerciales() {}
+
 }
